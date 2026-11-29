@@ -1,0 +1,8 @@
+class,source,split,originals,objects,negative_images,groups,status,reason
+pothole,RDD2022 Czech India,train,7365,2379,6175,351,podržana za eksperiment,D40
+pothole,RDD2022 Czech India,val,1585,497,1341,75,podržana za eksperiment,D40
+pothole,RDD2022 Czech India,test,1585,508,1335,75,podržana za eksperiment,D40
+alligator_crack,RDD2022 Czech India,all,,,,,samo kvalitativni primjer,Izvorni D20 evidentiran na 1887 slika
+pothole,KS,none,0,0,0,0,nema podataka,Lokalni označeni kadrovi nisu dostupni
+sumnja_na_ulegnut_saht,KS,none,0,0,0,0,nema podataka,Lokalni označeni kadrovi nisu dostupni
+alligator_crack,KS,none,0,0,0,0,nema podataka,Lokalni označeni kadrovi nisu dostupni

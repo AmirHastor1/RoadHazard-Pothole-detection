@@ -1,0 +1,4 @@
+split,images,groups,objects,negative_images
+test,1585,75,508,1335
+train,7365,351,2379,6175
+val,1585,75,497,1341
