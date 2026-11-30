@@ -1,1 +1,0 @@
-"""Reproducible pothole detection experiments."""
