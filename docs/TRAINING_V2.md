@@ -135,6 +135,16 @@ This is still a heuristic. It has not been checked against expert severity label
   its box mAP50 is no more than 0.02 below the detector's on the same images. In V1 it always replaced the detector,
   even though it is trained on SAM-generated masks and could detect worse.
 
+### 2.9 Filter for nested duplicate boxes (added after experiment A)
+
+**Problem:** the visual review (section 4) showed the detector sometimes returns a box for a whole damaged area plus a
+second box inside it. The same pothole is then counted twice, often in two classes (e.g. Critical and Large).
+
+**Change:** if one box lies at least 80 % inside another (`CFG["nested_overlap"]=0.8`), only the more confident box is
+kept. On the 40 Phase 4 photos from experiment A this removes 7 of 105 detections. It runs only in the pipeline
+(Phases 1–4), not in `model.val()`, so the mAP numbers are unchanged. Set `nested_overlap=None` to switch it off.
+A self-test covers it.
+
 ## 3. Experiment plan
 
 Run one experiment at a time and change one thing at a time.
@@ -179,6 +189,34 @@ so the notebook could not find them. Copy that file to `MyDrive/Sarajevo_Pothole
   `infer_imgsz` stays at 640.
 - **Conclusion:** `yolo26n` on this dataset is close to its limit at about 0.78 mAP50. The next step is experiment B (a
   larger model). If that does not help either, the limit is the data, and labelled local photos become the priority.
+
+### Visual review of experiment A (Phase 4 on 40 validation photos)
+
+The metrics above say nothing about how the boxes and size classes look, so the annotated photos and `potholes.csv`
+(105 detections) from Phase 4 were reviewed by hand.
+
+**Detection**
+- The main pothole is found in almost every photo, and the boxes fit well. In crowded street photos most potholes and
+  puddles are found.
+- **Missed faint or shadowed damage:** no detection at all in `pothole_1103` (worn surface in shade), and in
+  `pothole_1085` only a piece at the image edge is found, not the large round depression. This is the 0.70 recall in practice.
+- **Nested duplicate boxes:** in `pothole_10`, `1057`, `1090`, `1100` and `1159` the model returns one box for a whole
+  damaged area and another box inside it. One pothole is then counted twice, often with two different classes.
+  Fixed in V2 by a filter (section 2.9).
+- **Likely false positives:** thin boxes on shadow stripes (`pothole_1037`) and a small box at the grass edge (`pothole_1129`).
+
+**Size (Phase 2)**
+- None of the dataset photos has EXIF data, so the scale always comes from the depth model's own focal-length guess.
+- Where a car is visible, it measures only 0.34–0.53× its expected height, so the depth scale is off by about 2× in those
+  photos. The reliability check catches this correctly and falls back to Phase 1.
+- Close-ups without context get implausibly large sizes (`pothole_1044` 164 cm, `1091` 129 cm, `1003` 124 cm).
+- Only 49 of 105 estimates passed the reliability checks, and the relative and metric classes agree in only 41 % of the
+  cases. The metric class leans high (36 Critical against 14 relative).
+- Final classes lean large: 6 Small, 27 Medium, 50 Large, 22 Critical.
+
+**Conclusion:** the detector is usable on clear potholes and weak on faint and shadowed ones. Centimetre sizes cannot
+be trusted on web photos without EXIF data. Until Phase 2 has been checked against tape measurements, the relative class
+(Phase 1) is the more dependable severity.
 
 How to read it:
 - Compare models on **val**: it holds the same images for V1 and V2.
