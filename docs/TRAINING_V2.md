@@ -156,12 +156,29 @@ Fill this in from `experiments.csv` on Drive after each run.
 | V1 (as logged, 391 val images) | val | 640 | 0.776 | 0.700 | 0.786 | 0.528 | 30 (30) | 0.37 |
 | V1 baseline (re-scored, 396 val images) | val | 640 | | | | | | |
 | V1 baseline (re-scored, 396 val images) | val | 960 | | | | | | |
-| A | val | 640 | | | | | | |
-| A | val | 960 | | | | | | |
-| A | test | 640 | | | | | | |
-| A | test | 960 | | | | | | |
+| A (`V2_yolo26n_e100_640`) | val | 640 | 0.786 | 0.718 | 0.779 | 0.516 | 100 (82) | 1.12 |
+| A | val | 960 | 0.786 | 0.715 | 0.785 | 0.503 | | |
+| A | test | 640 | **0.780** | **0.702** | **0.762** | **0.480** | | |
+| A | test | 960 | 0.752 | 0.693 | 0.767 | 0.482 | | |
 | B | val | 640 | | | | | | |
 | B | test | 640 | | | | | | |
+
+The V1 baseline rows are still empty: the V1 weights (`best_detector.pt`) are on the Drive of the person who trained V1,
+so the notebook could not find them. Copy that file to `MyDrive/Sarajevo_Potholes/weights/` and run the evaluation cell again.
+
+### Findings from experiment A (2026-12-06)
+
+- **Longer training did not improve the detector.** V2 at 100 epochs scores within about 1 point of V1 at 30 epochs
+  (recall +0.02, mAP −0.01). That is within the run-to-run variation seen in V1, and V2 trained on 10 % fewer images.
+- **The model plateaus around epoch 50–60.** mAP50-95 stays at about 0.51 after that. Validation loss flattens and rises
+  slightly near the end while training loss keeps falling, an early sign of overfitting. The best epoch was 82.
+  More epochs will not help this model.
+- **Test (0.762 mAP50) is a little below validation (0.779),** as expected: validation was used to choose the best epoch.
+  The test row is the honest estimate for unseen photos.
+- **Inference at 960 px does not help** (val mAP50 +0.006, mAP50-95 −0.013; test about the same) and is twice as slow.
+  `infer_imgsz` stays at 640.
+- **Conclusion:** `yolo26n` on this dataset is close to its limit at about 0.78 mAP50. The next step is experiment B (a
+  larger model). If that does not help either, the limit is the data, and labelled local photos become the priority.
 
 How to read it:
 - Compare models on **val**: it holds the same images for V1 and V2.
