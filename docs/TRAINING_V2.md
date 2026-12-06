@@ -29,8 +29,9 @@ val:   Scanning .../valid/labels.cache...  391 images, 0 backgrounds,  5 corrupt
 ```
 
 YOLO skipped **21 training images and 5 validation images** as unreadable (`cannot identify image file`), yet the
-notebook's repair step reported "repaired 0 | unreadable 0". The most likely cause is a `labels.cache` file left over from
-an earlier scan: YOLO reused the old result instead of checking the images again.
+notebook's repair step reported "repaired 0 | unreadable 0". The V2 repair step showed why (section 2.4): Pillow cannot
+open these files but OpenCV can. YOLO checks every image with Pillow before training, so it dropped them, while the V1
+repair step did not count a file it could not open as a problem.
 
 ## 2. Changes
 
@@ -67,7 +68,15 @@ plain JPEG/PNG/BMP (e.g. a GIF, HEIF or WEBP with a `.jpg` name), the image is r
 stem, so its label still matches. Files that neither library can read are moved, together with their label, to
 `dataset/_quarantine/`. All `*.cache` files are deleted afterwards so YOLO scans the images again.
 
-**Check:** the training log should now say `0 corrupt`.
+**Result (first V2 run):**
+
+```
+train: converted to JPEG 22 ['pothole_146.jpg (OpenCV only)', 'pothole_184.jpg (OpenCV only)', ...] | removed as unreadable 0
+val  : converted to JPEG  6 ['pothole_129.jpg (OpenCV only)', 'pothole_186.jpg (OpenCV only)', 'pothole_1870.jpg (GIF)'] | removed as unreadable 0
+```
+
+The "OpenCV only" files are exactly the 21 + 5 images that V1 skipped. Each split also had one GIF saved as `.jpg`. All
+were converted and **no image was lost**. The training log should now say `0 corrupt`.
 
 ### 2.5 Held-out test split
 
@@ -80,7 +89,17 @@ We took the test images from train, not from validation, so that **validation st
 V1 and V2 can therefore be compared directly on validation. V1 cannot be scored fairly on the new test split, because
 it was trained on those images, so the notebook scores V1 on validation only.
 
-**Cost:** about 158 fewer training images (≈ 10 %).
+**Cost:** 158 fewer training images (10 %).
+
+| Split | Images | Labelled potholes |
+| --- | --- | --- |
+| train | 1423 | 5349 |
+| val | 396 | 1395 |
+| test | 158 | 593 |
+
+Note: V1 was scored on 391 validation images (1350 potholes) because 5 were skipped. V2 validation has all 396 images
+(1395 potholes), so the V1 numbers in section 1 are not exactly comparable. The notebook therefore scores the V1 model again
+on the full validation split ("V1 baseline" rows). Use those rows for the comparison.
 
 ### 2.6 Evaluation at 640 and 960 px, plus an experiment log
 
@@ -134,7 +153,9 @@ Fill this in from `experiments.csv` on Drive after each run.
 
 | Run | Split | Inference px | Precision | Recall | mAP50 | mAP50-95 | Epochs run (best) | Hours |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| V1 (30 ep, yolo26n) | val | 640 | 0.776 | 0.700 | 0.786 | 0.528 | 30 (30) | 0.37 |
+| V1 (as logged, 391 val images) | val | 640 | 0.776 | 0.700 | 0.786 | 0.528 | 30 (30) | 0.37 |
+| V1 baseline (re-scored, 396 val images) | val | 640 | | | | | | |
+| V1 baseline (re-scored, 396 val images) | val | 960 | | | | | | |
 | A | val | 640 | | | | | | |
 | A | val | 960 | | | | | | |
 | A | test | 640 | | | | | | |
