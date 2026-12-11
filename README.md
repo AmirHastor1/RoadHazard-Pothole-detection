@@ -2,7 +2,16 @@
 
 **Primjena dubokog učenja za automatsko otkrivanje rupa na kolovozu**
 
-Tim: [naziv tima]
+## Pokretanje projekta
+
+
+Za demonstraciju s postojećim modelom postavi se `MODE = "evaluate"`, upišu `WEIGHTS` i po želji postavi `DEMO_DIR` na folder s vlastitim slikama.
+
+## Rezultat Colab treninga
+
+YOLO26n treniran na Colab GPU-u postigao je **mAP50 0,783**, **odziv 0,728** i **mAP50–95 0,490** na 101 izdvojenoj slici javnog Kaggle skupa nakon uklanjanja identičnih slika između podjela. Za postavke treninga, rezultate prethodnih grana i ograničenja lokalne primjene pogledaj [pregled eksperimenata](docs/PREGLED_EKSPERIMENATA.md).
+
+[Metrike evaluacije](rezultati/colab_yolo26n/metrics.csv) · [Graf treninga](rezultati/colab_yolo26n/results.png) · [Krivulja preciznosti i odziva](rezultati/colab_yolo26n/BoxPR_curve.png)
 
 ## 1. Definicija problema
 

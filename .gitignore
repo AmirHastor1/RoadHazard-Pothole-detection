@@ -9,6 +9,7 @@ weights/
 runs/
 /modeli/*
 !/modeli/.gitkeep
+/Results_from_drive_after_run/
 
 # Lokalna podešenja i radni fajlovi AI alata
 /.codex/

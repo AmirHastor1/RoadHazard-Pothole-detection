@@ -1,0 +1,42 @@
+{
+  "run_id": "public_yolo26n_f40105908e99",
+  "notebook": "programi_za_treniranje/03_projekat_colab.ipynb",
+  "dataset": {
+    "source": "anggadwisunarto/potholes-detection-yolov8",
+    "archive_sha256": "74c70f90d0cc68117d2d5b409a4237cd68e85a919bfb528adc15c3a1aac6aee4",
+    "split_manifest": "data/manifests/potholes-kaggle-colab-v1.split.csv",
+    "excluded_duplicates": "data/manifests/potholes-kaggle-colab-v1.duplicates.csv",
+    "test_fraction_before_deduplication": 0.10,
+    "test_split_seed": 42,
+    "rewritten_images": 723
+  },
+  "training": {
+    "initial_weights": "yolo26n.pt",
+    "imgsz": 640,
+    "batch": 16,
+    "seed": 0,
+    "max_epochs": 100,
+    "patience": 25,
+    "resumed_from_epoch": 22,
+    "epochs_completed": 87,
+    "best_epoch": 62,
+    "device": "Tesla T4",
+    "ultralytics_version": "8.4.228",
+    "torch_version": "2.14.1+cu130"
+  },
+  "checkpoint": {
+    "file": "modeli/colab_yolo26n/weights/best.pt",
+    "sha256": "e2c6d9b93fae28b37ea587cedd1ab3ce9185e34cb1705e954570cf4c25314b3f"
+  },
+  "demo": {
+    "split": "val",
+    "image_count": 8,
+    "confidence": 0.25,
+    "nested_overlap": 0.8,
+    "relative_box_area_cutoffs": [
+      0.0038333577292,
+      0.02475039163792004,
+      0.182484646532
+    ]
+  }
+}
