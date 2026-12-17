@@ -47,3 +47,11 @@ Zadatak je težak iz nekoliko razloga. Rupe su često male i daleko od kamere, m
 [6] Skupština Kantona Sarajevo (2023). *Zaključci Skupštine Kantona Sarajevo s Prve hitne sjednice, 9. juni 2023.*, broj 01-04-27085/23. https://ks105.ks.gov.ba/sites/default/files/2024-08/zakljucci_sigurnost_saobracaja.pdf
 
 [7] Redmon, J., Divvala, S., Girshick, R., Farhadi, A. (2016). *You Only Look Once: Unified, real-time object detection.* **Proc. IEEE CVPR 2016**, 779-788. https://doi.org/10.1109/CVPR.2016.91
+
+## 5. Pipeline i iteracije treniranja
+
+Kompletan pipeline (detekcija rupa, relativna i metrička procjena veličine, pravila eskalacije i izvoz rezultata) organizovan je u verzijama notebooka radi ponovljivog poređenja eksperimenata:
+
+- **V1 (`Pothole_detection_new_pipeline_with_size.ipynb`):** početni `yolo26n` detektor (30 epoha, 640 px) sa procjenom veličine (Phase 1 i Phase 2).
+- **V2 (`Pothole_detection_pipeline_v2.ipynb`, detalji u [`docs/TRAINING_V2.md`](docs/TRAINING_V2.md)):** popravka nečitljivih slika, odvojeni `test` skup (10 %, `seed=42`), čuvanje težina na Google Drive nakon svake epohe, filtriranje ugniježđenih duplih okvira i treniranje na 100 epoha (`yolo26n`: test mAP50 = 0.762, Recall = 0.702).
+- **V3 (`Pothole_detection_pipeline_v3.ipynb`, detalji u [`docs/TRAINING_V3.md`](docs/TRAINING_V3.md)):** prva iteracija fine-tuninga detektora — prelazak na veći `yolo26s` model uz detekcijske regularizatore i augmentacije (`cos_lr`, `close_mosaic=15`, `weight_decay=0.001`, `hsv_v=0.55`, `mixup=0.15`, `cutmix=0.10`, `scale=0.6`, `degrees=5.0`), na identičnom `train/val/test` skupu (`val` mAP50 = 0.805, `test` mAP50 = 0.776, `test` mAP50-95 = 0.494).
