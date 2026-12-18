@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Road Annotation Editor</title>
+  <link rel="stylesheet" href="/editor.css">
+  <script src="/editor.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">⌗</span><h1>Road Annotation Editor</h1></div>
+    <div class="header-actions">
+      <button id="open">Open folder</button>
+      <button id="save" disabled>Save annotations</button>
+      <button id="export" class="primary" disabled>Export dataset</button>
+    </div>
+  </header>
+  <main>
+    <aside class="library" aria-label="Photo library">
+      <div class="panel-heading">
+        <div class="section-label">Dataset</div>
+        <h2 id="dataset-name">No folder open</h2>
+        <p id="dataset-description" class="subtle">Open a folder of photos to begin.</p>
+      </div>
+      <label class="search">
+        <span aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="Find a photo" aria-label="Find a photo">
+      </label>
+      <div id="photo-list" class="photo-list"></div>
+    </aside>
+    <section class="workspace" aria-label="Photo workspace">
+      <div class="photo-toolbar">
+        <div class="navigation">
+          <button id="previous" aria-label="Previous photo" title="Previous photo (Left arrow)">‹</button>
+          <span id="position">—</span>
+          <button id="next" aria-label="Next photo" title="Next photo (Right arrow)">›</button>
+        </div>
+        <div class="tools">
+          <div class="segmented" aria-label="Annotation tool">
+            <button id="draw-tool" aria-pressed="true" title="Draw a box (B)">Draw</button>
+            <button id="select-tool" aria-pressed="false" title="Select and move a box (V)">Select</button>
+          </div>
+          <div class="zoom-group" aria-label="Zoom">
+            <button id="zoom-out" aria-label="Zoom out">−</button>
+            <button id="fit" title="Fit photo to view">Fit</button>
+            <button id="zoom-in" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+      </div>
+      <div id="viewport" class="viewport" tabindex="0" aria-label="Annotation canvas">
+        <div id="empty-state" class="empty-state">Open a dataset folder to start labeling photos.</div>
+        <div id="stage" class="stage" hidden>
+          <div id="surface" class="surface" data-tool="draw">
+            <img id="photo" alt="" draggable="false">
+            <div id="overlays" class="overlays"></div>
+          </div>
+        </div>
+      </div>
+      <footer class="photo-footer">
+        <span id="photo-name"></span>
+        <span id="photo-info"></span>
+      </footer>
+    </section>
+    <aside class="inspector" aria-label="Annotations">
+      <div class="panel-heading">
+        <h2>Classification</h2>
+        <p id="class-instructions" class="subtle">Choose a class, then drag over the damage.</p>
+      </div>
+      <div id="classes" class="class-list"></div>
+      <div class="objects-heading"><h2>Boxes</h2><span id="box-count">0</span><button id="undo" disabled title="Undo (Ctrl+Z)">Undo</button></div>
+      <div id="box-list" class="box-list"></div>
+      <div id="selected-tools" class="selected-tools" hidden>
+        <label><input type="checkbox" id="difficult"> Difficult / uncertain</label>
+        <button id="remove" class="danger" title="Delete selected box">Delete box</button>
+      </div>
+    </aside>
+  </main>
+  <footer class="status-bar">
+    <div id="status" role="status" aria-live="polite">Starting editor…</div>
+    <span class="format">Pascal VOC XML</span>
+  </footer>
+  <dialog id="folder-dialog">
+    <form id="folder-form">
+      <h2 id="dialog-title">Open folder</h2>
+      <p id="dialog-help"></p>
+      <label for="folder-path">Folder path</label>
+      <div class="path-input">
+        <input id="folder-path" type="text" spellcheck="false" placeholder="Paste a folder path">
+        <button id="browse" type="button">Browse…</button>
+      </div>
+      <p id="folder-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button id="cancel" type="button">Cancel</button>
+        <button id="confirm" class="primary" type="submit">Open</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
