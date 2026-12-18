@@ -10,5 +10,3 @@ Use **Open folder** to choose a dataset or a folder of JPEGs or PNGs. It recogni
 4. Use **Export dataset** to make a training copy in a destination of your choice. The export contains unmodified photos under `train/images` and a Pascal VOC file per photo under `train/annotations/xmls`. Photos with no XML get empty annotations, so review those photos before treating them as negative examples.
 
 The boxes are drawn over the original photos in the editor. The JPEGs in the Sarajevo dataset’s `pregled` folder are static previews. The exported training copy uses the originals with separate XML files.
-
-The class names are `D00`, `D10`, `D20`, `D40`, and `sunken manhole`.

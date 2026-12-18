@@ -21,6 +21,7 @@ from xml.etree import ElementTree as ET
 APP = Path(__file__).resolve().parent
 PHOTO_EXTENSIONS = {".jpg", ".jpeg", ".png"}
 COORDINATES = ("xmin", "ymin", "xmax", "ymax")
+POTHOLE_CLASS = "D40"
 STATIC = {"/": ("index.html", "text/html"), "/editor.css": ("editor.css", "text/css"),
           "/editor.js": ("editor.js", "text/javascript")}
 TOKEN = secrets.token_urlsafe(24)
@@ -30,9 +31,8 @@ class Conflict(ValueError):
     pass
 
 
-def canonical_class(name):
-    name = name.strip()
-    return "sunken manhole" if name == "road hazard" else name
+def is_pothole(name):
+    return name.strip() in {POTHOLE_CLASS, "sunken manhole", "road hazard"}
 
 
 def natural_order(path):
@@ -171,15 +171,14 @@ class Dataset:
         width, height, _ = photo_size(photo)
         boxes = []
         for number, item in enumerate(root.findall("object")):
+            if not is_pothole(item.findtext("name", "")):
+                continue
             try:
                 coords = [int(item.findtext(f"bndbox/{tag}", "")) for tag in COORDINATES]
-                name = canonical_class(item.findtext("name", ""))
-                if not name:
-                    raise ValueError
                 self.check_box(coords, width, height)
             except ValueError as exc:
                 raise ValueError(f"Invalid bounding box {number + 1} in {self.xml_paths[index].name}.") from exc
-            boxes.append({"ref": number, "name": name, "coords": coords,
+            boxes.append({"ref": number, "name": POTHOLE_CLASS, "coords": coords,
                           "difficult": item.findtext("difficult") == "1"})
         return {"width": width, "height": height, "boxes": boxes, "revision": revision}
 
@@ -206,15 +205,16 @@ class Dataset:
             if not isinstance(edit, dict):
                 raise ValueError("Invalid annotation.")
             name, coords, ref = edit.get("name"), edit.get("coords"), edit.get("ref")
-            if not isinstance(name, str) or not name.strip() or not name.isprintable() or len(name) > 128:
-                raise ValueError("Invalid classification name.")
+            if name != POTHOLE_CLASS:
+                raise ValueError("The only supported classification is Pothole (D40).")
             self.check_box(coords, width, height)
             if ref is None:
                 item = ET.Element("object")
                 set_field(item, "pose", "Unspecified")
                 prior_coords = []
             else:
-                if type(ref) is not int or not 0 <= ref < len(existing) or ref in used:
+                if (type(ref) is not int or not 0 <= ref < len(existing) or ref in used
+                        or not is_pothole(existing[ref].findtext("name", ""))):
                     raise ValueError("Invalid reference to an existing box.")
                 used.add(ref)
                 item = existing[ref]
@@ -222,7 +222,7 @@ class Dataset:
             if coords != prior_coords:
                 set_field(item, "truncated", int(coords[0] <= 1 or coords[1] <= 1
                                                or coords[2] >= width or coords[3] >= height))
-            set_field(item, "name", canonical_class(name))
+            set_field(item, "name", POTHOLE_CLASS)
             set_field(item, "difficult", int(edit.get("difficult") is True))
             bounds = item.find("bndbox")
             if bounds is None:
@@ -259,8 +259,10 @@ class Dataset:
                 self.details(index)
                 root, _ = self.read(index)
                 for item in root.findall("object"):
-                    name = item.find("name")
-                    name.text = canonical_class(name.text or "")
+                    if is_pothole(item.findtext("name", "")):
+                        set_field(item, "name", POTHOLE_CLASS)
+                    else:
+                        root.remove(item)
                 set_field(root, "filename", photo.name)
                 set_field(root, "folder", "images")
                 if root.find("path") is not None:

@@ -1,15 +1,10 @@
 "use strict";
 
 const byId = (id) => document.getElementById(id);
-const standardClasses = [
-  {name: "D00", description: "Longitudinal crack", color: "#2ed3ff"},
-  {name: "D10", description: "Transverse crack", color: "#ffd640"},
-  {name: "D20", description: "Alligator cracking", color: "#61e776"},
-  {name: "D40", description: "Pothole", color: "#ff4d53"},
-  {name: "sunken manhole", description: "Open or recessed cover", color: "#ffa445"},
-];
+const potholeClass = "D40";
+const potholeLabel = "Pothole";
 const state = {
-  token: "", dataset: null, index: -1, photo: null, selected: -1, activeClass: "sunken manhole",
+  token: "", dataset: null, index: -1, photo: null, selected: -1,
   tool: "draw", zoom: 1, scale: 1, history: [], dirty: false, busy: false, gesture: null,
   folderAction: "open",
 };
@@ -94,42 +89,11 @@ function renderLibrary(scroll = false) {
   if (scroll) active?.scrollIntoView({block: "nearest", inline: "nearest"});
 }
 
-function palette() {
-  const names = new Set(standardClasses.map((entry) => entry.name));
-  const classes = [...standardClasses];
-  for (const name of [state.activeClass, ...(state.photo?.boxes.map((box) => box.name) || [])]) {
-    if (!names.has(name)) {
-      names.add(name);
-      classes.push({name, description: "Existing dataset class", color: "#babbf8"});
-    }
-  }
-  return classes;
-}
-
 function renderInspector() {
-  const classes = byId("classes");
   const boxes = state.photo?.boxes || [];
   const chosen = boxes[state.selected];
-  const instructions = chosen ? "Choose a class to relabel the selected box."
-    : state.tool === "draw" ? "Choose a class, then drag over the damage."
+  byId("class-instructions").textContent = state.tool === "draw" ? "Drag over the damage to draw a box."
     : "Click a box to edit it, or drag it to move it.";
-  byId("class-instructions").textContent = instructions;
-  classes.replaceChildren();
-  const entries = palette();
-  entries.forEach((entry, index) => {
-    const row = element("button", "class-button");
-    row.type = "button";
-    row.style.setProperty("--box-color", entry.color);
-    row.setAttribute("aria-pressed", String((chosen ? chosen.name : state.activeClass) === entry.name));
-    row.disabled = !state.photo;
-    const label = element("span", "class-label");
-    label.append(element("strong", "", entry.name), element("small", "", entry.description));
-    row.append(element("span", "swatch"), label);
-    if (index < standardClasses.length) row.append(element("kbd", "", index + 1));
-    row.addEventListener("click", () => chooseClass(entry.name));
-    classes.append(row);
-  });
-
   const list = byId("box-list");
   list.replaceChildren();
   byId("box-count").textContent = boxes.length;
@@ -137,9 +101,8 @@ function renderInspector() {
     const row = element("button", "box-row");
     row.type = "button";
     row.setAttribute("aria-pressed", String(index === state.selected));
-    row.style.setProperty("--box-color", entries.find((entry) => entry.name === box.name).color);
     row.append(element("span", "swatch"),
-               element("span", "row-label", box.difficult ? box.name + "?" : box.name),
+               element("span", "row-label", potholeLabel + (box.difficult ? "?" : "")),
                element("span", "row-number", index + 1));
     row.addEventListener("click", () => selectBox(index));
     list.append(row);
@@ -152,20 +115,19 @@ function renderInspector() {
   updateControls();
 }
 
-function overlay(box, color, width, height, {active = false, preview = false} = {}) {
+function overlay(box, width, height, {active = false, preview = false} = {}) {
   const [left, top, right, bottom] = box.coords;
   const x = Math.max(left - 1, 0);
   const y = Math.max(top - 1, 0);
   const node = element("div", "annotation");
   node.classList.toggle("active", active);
   node.classList.toggle("preview", preview);
-  node.style.setProperty("--box-color", color);
   node.style.left = (x / width) * 100 + "%";
   node.style.top = (y / height) * 100 + "%";
   node.style.width = ((right - x) / width) * 100 + "%";
   node.style.height = ((bottom - y) / height) * 100 + "%";
   const caption = element("span", y * state.scale < 16 ? "caption inside" : "caption",
-                          box.name + (box.difficult ? "?" : ""));
+                          potholeLabel + (box.difficult ? "?" : ""));
   node.append(caption);
   if (active) {
     for (const corner of ["tl", "tr", "bl", "br"]) node.append(element("span", "handle " + corner));
@@ -178,20 +140,18 @@ function renderOverlays() {
   container.replaceChildren();
   if (!state.photo) return;
   const {boxes, width, height} = state.photo;
-  const colors = new Map(palette().map((entry) => [entry.name, entry.color]));
   const gesture = state.gesture;
   boxes.forEach((box, index) => {
     if (index === state.selected) return;
-    container.append(overlay(box, colors.get(box.name), width, height));
+    container.append(overlay(box, width, height));
   });
   const selected = boxes[state.selected];
   if (selected) {
     const coords = gesture?.preview && gesture.type !== "draw" ? gesture.preview : selected.coords;
-    container.append(overlay({...selected, coords}, colors.get(selected.name), width, height, {active: true}));
+    container.append(overlay({...selected, coords}, width, height, {active: true}));
   }
   if (gesture?.type === "draw" && gesture.preview) {
-    const box = {name: state.activeClass, coords: gesture.preview};
-    container.append(overlay(box, colors.get(box.name), width, height, {preview: true}));
+    container.append(overlay({coords: gesture.preview}, width, height, {preview: true}));
   }
 }
 
@@ -317,17 +277,6 @@ function undo() {
   setStatus(state.dirty ? "Change undone. There are unsaved changes." : "All unsaved changes undone.");
 }
 
-function chooseClass(name) {
-  if (!state.photo || state.busy) return;
-  state.activeClass = name;
-  const index = state.selected;
-  if (index >= 0 && state.photo.boxes[index].name !== name) {
-    edit((boxes) => { boxes[index].name = name; });
-  } else {
-    renderInspector();
-  }
-}
-
 function setTool(tool) {
   state.tool = tool;
   surface.dataset.tool = tool;
@@ -415,7 +364,7 @@ function endGesture(event) {
     selectBox(gesture.hit);
   } else if (gesture.type === "draw") {
     edit((boxes) => boxes.push({
-      ref: null, name: state.activeClass, coords: gesture.preview, difficult: false,
+      ref: null, name: potholeClass, coords: gesture.preview, difficult: false,
     }), -1);
   } else if (gesture.preview.some((value, index) => value !== gesture.original[index])) {
     edit((boxes) => { boxes[gesture.hit].coords = gesture.preview; }, gesture.hit);
@@ -529,8 +478,6 @@ document.addEventListener("keydown", (event) => {
     selectBox(-1);
   } else if (key === "b" || key === "v") {
     setTool(key === "b" ? "draw" : "select");
-  } else if (/^[1-5]$/.test(key)) {
-    chooseClass(standardClasses[Number(key) - 1].name);
   }
 });
 

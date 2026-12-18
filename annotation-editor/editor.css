@@ -74,13 +74,10 @@ main { display: grid; grid-template-columns: minmax(180px, 225px) minmax(0, 1fr)
 .photo-footer { border-top: 1px solid var(--border); min-height: 32px; font: 11px ui-monospace, Consolas, monospace; color: var(--muted); }
 #photo-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #photo-info { flex-shrink: 0; }
-.class-list { display: grid; gap: 5px; padding: 0 12px 13px; flex-shrink: 0; }
-.class-button { width: 100%; display: grid; grid-template-columns: 9px minmax(0, 1fr) auto; align-items: center; gap: 8px; text-align: left; background: #202628; padding: 7px 9px; }
-.class-button[aria-pressed="true"] { border-color: var(--box-color); background: #2b3336; }
-.class-button strong { display: block; font-size: 12px; font-weight: 650; }
-.class-button small { display: block; font-size: 11px; color: var(--muted); }
+.annotation, .inspector { --box-color: #ff4d53; }
+.pothole-heading { display: flex; align-items: center; gap: 8px; }
+.pothole-heading small { font-size: 11px; color: var(--muted); }
 .swatch { width: 8px; height: 8px; border-radius: 3px; background: var(--box-color); flex: 0 0 auto; }
-kbd { font: 11px ui-monospace, Consolas, monospace; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 2px 5px; }
 .objects-heading { padding: 10px 13px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
 .objects-heading span { background: var(--raised); border-radius: 4px; padding: 2px 5px; color: var(--muted); font-size: 11px; }
 .objects-heading button { margin-left: auto; padding: 5px 7px; font-size: 12px; }
@@ -115,6 +112,4 @@ dialog p { color: var(--muted); margin: 8px 0 14px; font-size: 13px; }
   .photo-list { display: flex; gap: 4px; overflow-x: auto; }
   .photo-row { max-width: 145px; flex-shrink: 0; }
   .photo-toolbar { flex-wrap: wrap; }
-  .class-button { padding: 5px; gap: 5px; }
-  .class-button kbd { display: none; }
 }
