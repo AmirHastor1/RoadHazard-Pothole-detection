@@ -11,4 +11,4 @@ Use **Open folder** to choose a dataset or a folder of JPEGs or PNGs. It recogni
 
 The boxes are drawn over the original photos in the editor. The JPEGs in the Sarajevo dataset’s `pregled` folder are static previews. The exported training copy uses the originals with separate XML files.
 
-The class names are `D00`, `D10`, `D20`, `D40`, and `sunken manhole`. The first four match RDD2022. The editor displays the former `road hazard` class as `sunken manhole` and uses the new name when saving or exporting. Use `sunken manhole` in your model’s class configuration.
+The class names are `D00`, `D10`, `D20`, `D40`, and `sunken manhole`.
