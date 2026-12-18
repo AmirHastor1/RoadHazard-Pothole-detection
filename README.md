@@ -28,6 +28,8 @@ Zadatak je težak iz nekoliko razloga. Rupe su često male i daleko od kamere, m
 
 **Podaci.** Javni skup RDD2022 (47.420 slika, preko 55.000 označenih oštećenja, među klasama su i rupe) [3] za pretreniranje i poređenje, te vlastiti snimci cesta u Kantonu Sarajevo, snimljeni telefonom iz vozila kao u radu [1]. Vlastite snimke ćemo ručno označiti i pri objavi zamutiti lica i registarske oznake.
 
+[Fotografije cesta u Kantonu Sarajevo (Google Drive)](https://drive.google.com/drive/folders/15MejucQEyMaKB0qGGtpG69T9qI7hT4q6?usp=sharing)
+
 **Pristup.** Detekcija objekata modelima iz porodice YOLO [7] uz transfer learning: polazimo od već pretreniranih težina, fine-tuniramo ih na RDD2022 podacima, a zatim na lokalnim snimcima.
 
 **Provjera na lokalnim cestama.** Model testiramo na našim snimcima da procijenimo koliko su tačnost i primjenjivost očuvani kad se snimci razlikuju od trening podataka (kamera, svjetlo, vrsta kolovoza, stanje cesta).
