@@ -188,7 +188,7 @@ so the notebook could not find them. Copy that file to `MyDrive/Sarajevo_Pothole
 - **Inference at 960 px does not help** (val mAP50 +0.006, mAP50-95 −0.013; test about the same) and is twice as slow.
   `infer_imgsz` stays at 640.
 - **Conclusion:** `yolo26n` on this dataset is close to its limit at about 0.78 mAP50. The next step is experiment B (a
-  larger model). If that does not help either, the limit is the data, and labelled local photos become the priority.
+  larger model). If that does not help either, the limit is the data, and more varied training data becomes the priority.
 
 ### Visual review of experiment A (Phase 4 on 40 validation photos)
 
@@ -231,9 +231,6 @@ How to read it:
   refine the size of potholes already found. Revisit once the detector is good enough.
 - **Water-filled areas graded as one large pothole:** the training data has no separate class for puddles, so this cannot
   be fixed in the code alone. It needs labelled examples.
-- **Local data:** the largest expected gain is still labelled photos from Sarajevo roads and our own cameras (see the
-  README plan). V1 missed a pothole in one of our own photos.
-
 ## 6. How to run
 
 1. Open `Pothole_detection_pipeline_v2.ipynb` in Colab (File → Open notebook → GitHub tab, repository

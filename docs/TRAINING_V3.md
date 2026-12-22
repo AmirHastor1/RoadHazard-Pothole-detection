@@ -70,7 +70,7 @@ Set `CFG["fine_tune"] = False` if you want to run a clean default-hyperparameter
 | `V3-base` (optional ablation) | `base_model="yolo26s.pt"`, `fine_tune=False`, `epochs=100`, `imgsz=640` | How much of the gain comes from `yolo26s` alone vs. the `ft1` hyperparameters? | ~2–3 h |
 | `V3-960` (optional, if `V3-ft1` helps) | `base_model="yolo26s.pt"`, `imgsz=960`, `batch=8`, `fine_tune=True` | Does training at higher resolution catch more small potholes? | ~4–6 h |
 
-**Planned next step after V3 model tuning:** the current Kaggle dataset has **0 background images** (every image contains at least one pothole), which encourages false positives on shadows and road patches. Adding ~10–15 % negative images (clean asphalt, shadows, manholes, patches with empty `.txt` labels) together with labelled local Sarajevo photos is expected to provide the largest accuracy jump beyond hyperparameter tuning.
+**Planned next step after V3 model tuning:** the current Kaggle dataset has **0 background images** (every image contains at least one pothole), which encourages false positives on shadows and road patches. Adding ~10–15 % negative images (clean asphalt, shadows, manholes, patches with empty `.txt` labels) is expected to provide the largest accuracy jump beyond hyperparameter tuning.
 
 ## 5. Results
 
@@ -99,7 +99,7 @@ Recorded from `V3_yolo26s_e100_640_ft1` on Colab T4 (2026-12-17, Ultralytics 8.4
 - **Speed & VRAM:** 1.42 h total on T4 (6.27 GB VRAM), **7.3–7.6 ms inference** at 640 px (~130 FPS).
 - **Recommended next steps:**
   1. **Option 1 (model-side, same dataset):** train `yolo26s.pt` natively at **`imgsz=960`**, `batch=8`, `close_mosaic=5` (helps small distant potholes where 640-trained models struggle).
-  2. **Option 2 (highest expected real-world gain — data-side):** add **10–15 % negative/background images** (clean asphalt, shadows, manholes with empty labels) plus **RDD2022 / local Sarajevo photos**, since train/val losses are now balanced and dataset diversity is the main remaining bottleneck.
+  2. **Option 2 (highest expected real-world gain — data-side):** add **10–15 % negative/background images** (clean asphalt, shadows, manholes with empty labels) , since train/val losses are now balanced and dataset diversity is the main remaining bottleneck.
 
 ## 6. How to run on Google Colab
 
