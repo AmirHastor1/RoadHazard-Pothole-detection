@@ -13,3 +13,6 @@ runs/
 /.aider*
 /AGENTS.local.md
 /CLAUDE.local.md
+/Originalne_slike/**/*.[jJ][pP][gG]
+/Originalne_slike/**/*.[jJ][pP][eE][gG]
+/Originalne_slike/**/*.[pP][nN][gG]
