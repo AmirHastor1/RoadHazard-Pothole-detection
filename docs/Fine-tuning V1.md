@@ -1,4 +1,6 @@
-# Sarajevo pothole detection | YOLO26s fine-tuning
+# Fine-tuning V1
+
+**Author**  Amir
 
 **23 December 2026** · 209 photographs · 21 road sections · 4 dataset versions · 7 completed runs
 
@@ -36,10 +38,10 @@ The split by road section stayed fixed. Training used 109 originals from 11 sect
 
 | Version | Change | Train | Validation | Test | Boxes on originals |
 |---|---|---:|---:|---:|---:|
-| A · `sarajevo` | Full frames captured from the vehicle | 353 | 33 | 67 | 122 |
+| A · `sarajevo_full_frames` | Full frames captured from the vehicle | 353 | 33 | 67 | 122 |
 | B · `sarajevo_cropped` | Cropped frames with remapped boxes | 353 | 33 | 67 | 122 |
-| C · `sarajevo_dorada_yolo` | Revised labels applied to originals and copies | 353 | 33 | 67 | 206 |
-| D · `sarajevo_dorada_originali` | Revised originals with stored copies removed | 109 | 33 | 67 | 206 |
+| C · `sarajevo_revised_augmented` | Revised labels applied to originals and copies | 353 | 33 | 67 | 206 |
+| D · `sarajevo_revised_originals` | Revised originals with stored copies removed | 109 | 33 | 67 | 206 |
 
 ### Full frames and confidence thresholds
 
