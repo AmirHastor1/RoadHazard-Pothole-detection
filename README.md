@@ -75,9 +75,10 @@ This shows how the detector fits into a real process: instead of potholes stayin
 | `training/Pothole_detection_new_pipeline_with_size.ipynb` | V1: detection and severity rating |
 | `training/Pothole_detection_pipeline_v2.ipynb` | V2 |
 | `training/Pothole_detection_pipeline_v3.ipynb` | V3 (best model) |
+| [Training V4](training/Pothole_detection_pipeline_v4.ipynb) | Recall optimisation with Armin's V3 weights. [Kaggle and Sarajevo results](docs/TRAINING_V4.md) |
 | `docs/` | Documentation of the experiments and the course of the work |
 
-The notebooks run in Google Colab with a GPU (T4). Instructions are in the V2 and V3 documents.
+V2 and V3 run in Google Colab with a GPU (T4). For V4, select the local Python 3.12 `.venv` kernel and choose **Run All**. V4 evaluates the selected settings on Kaggle test and Sarajevo without tuning on either test set.
 
 ## 7. References
 

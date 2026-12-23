@@ -1,12 +1,12 @@
 # Implementation Workflow
 
-This document describes how the pothole detection project was carried out: what was done at each stage, why, and who did it. Charts and confusion matrices for the public-dataset runs are in [RESULTS.md](RESULTS.md). Details of individual stages are in [TRAINING_V2.md](TRAINING_V2.md), [TRAINING_V3.md](TRAINING_V3.md) and [FINE_TUNING_V1.md](FINE_TUNING_V1.md).
+This document describes what the team did at each stage, why, and who did it. Charts and confusion matrices for the public-dataset runs are in [RESULTS.md](RESULTS.md). Details of individual stages are in [TRAINING_V2.md](TRAINING_V2.md), [TRAINING_V3.md](TRAINING_V3.md), [FINE_TUNING_V1.md](FINE_TUNING_V1.md) and [TRAINING_V4.md](TRAINING_V4.md).
 
 ## Team
 
 | Name | Main contributions |
 | --- | --- |
-| Amir Hastor | Problem definition, evaluation on deduplicated data, annotation editor, fine-tuning on Sarajevo photos (Fine-tuning V1) |
+| Amir Hastor | Problem definition, evaluation on deduplicated data, annotation editor, fine-tuning on Sarajevo photos (Fine-tuning V1), recall optimisation (V4) |
 | Emina Sirbubalo | First training, full pipeline with pothole size classification (V1), project documentation and results analysis |
 | Amer Mujalo | Training V2: data repair, test split, experiment A and its visual review |
 | Armin Begić | Training V3: larger model and first fine-tuning recipe |
@@ -24,6 +24,7 @@ This document describes how the pothole detection project was carried out: what 
 | 18–22 Dec 2026 | Annotation editor for local photos | Amir |
 | 22–23 Dec 2026 | Documentation, results analysis and testing in the Rupolov app | Emina |
 | 23 Dec 2026 | Fine-tuning V1 on Sarajevo photos | Amir |
+| 23 Dec 2026 | Training V4: recall optimisation on Kaggle and evaluation in Sarajevo | Amir |
 
 ## 1. Problem definition
 
@@ -185,6 +186,36 @@ All seven runs started from the V3 checkpoint and used 640 px inputs, a low lear
 
 The full experiment record and notebook link are in [FINE_TUNING_V1.md](FINE_TUNING_V1.md).
 
+## 10. Training V4: recall optimisation with Armin's V3 model
+
+**Who:** Amir
+
+Amir kept Armin's YOLO26s weights unchanged and tested whether processing each photo in different ways would help the detector find more potholes.
+
+**Why**
+
+At 25% confidence the original model missed 162 of 593 labelled potholes on Kaggle and 43 of 60 in Sarajevo. Lowering the confidence threshold can recover some missed potholes, but it also lets more incorrect boxes through.
+
+**Changes**
+
+- Selected the settings on the original 396 Kaggle validation photos. The search allowed precision to drop by up to five percentage points and required F2 to stay at least as high as the baseline.
+- Compared changing confidence alone with changing the input size, brightness, contrast and crop layout. The selected method combined the original 640 px view with two 768 px views with increased contrast, one of them mirrored.
+- Applied the same settings to the 158 Kaggle test photos and the 67 revised Sarajevo test photos.
+
+**Results**
+
+| Test set | Default recall | V4 recall | Extra potholes found | Extra incorrect boxes |
+| --- | ---: | ---: | ---: | ---: |
+| Kaggle | 72.68% | **75.89%** | 19 | 53 |
+| Sarajevo | 28.33% | **43.33%** | 9 | 52 |
+
+**Findings**
+
+- On Kaggle, V4 found four more potholes and produced 14 fewer incorrect boxes than lowering confidence alone.
+- In Sarajevo, all nine additional detections came from two road sections, `apartments` and `brick`. False alarms on the 30 negative photos rose from 15 to 22. This limits the usefulness of V4 for automatic reporting in Rupolov.
+
+The full experiment record and notebook link are in [TRAINING_V4.md](TRAINING_V4.md).
+
 ## Results summary for the public dataset
 
 | Model | Test mAP50 | Test recall |
@@ -194,8 +225,10 @@ The full experiment record and notebook link are in [FINE_TUNING_V1.md](FINE_TUN
 
 Both models were evaluated on the same 158 test images. The deduplicated evaluation (section 5) used a different, smaller test set, so its numbers are not directly comparable. Charts and confusion matrices for the public-dataset runs are in [RESULTS.md](RESULTS.md).
 
+The table uses the original Ultralytics scores. V4 measured the same V3 weights again at a fixed 25% confidence for its baseline. The recall comparison in section 10 uses that measurement. V4 did not measure mAP.
+
 ## Next steps
 
-1. Improve recall. The public-dataset runs still miss about 3 in 10 potholes, mostly faint or shadowed ones. On the Sarajevo test set, model D missed 42 of 60 annotated potholes at 25% confidence.
+1. Test whether the V4 method can recover more of model D's 42 missed annotations while keeping false alarms low. Select settings on validation photos and measure the cost of processing three views per photo.
 2. Check the centimetre size estimates against tape measurements of real potholes.
 3. Evaluate on photos from a new Sarajevo drive with independently prepared labels and a confidence threshold selected on the validation set.
