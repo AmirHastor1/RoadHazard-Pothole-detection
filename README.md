@@ -48,7 +48,7 @@ We use models from the **YOLO** family [6], in the Ultralytics YOLO26 implementa
 | V2 | Data repair, separate test set, longer training (100 epochs), training saved to Google Drive | 0.762 |
 | V3 | Larger YOLO26s model, with stronger regularisation and data augmentation | **0.776** |
 
-V3 is currently the best model. Details are in [docs/TRAINING_V2.md](docs/TRAINING_V2.md) and [docs/TRAINING_V3.md](docs/TRAINING_V3.md), and the full course of the work, with the authors of each stage, is in [docs/IMPLEMENTATION_WORKFLOW.md](docs/IMPLEMENTATION_WORKFLOW.md).
+V3 is currently the best model. Charts and confusion matrices for every training run are in [docs/RESULTS.md](docs/RESULTS.md). Details are in [docs/TRAINING_V2.md](docs/TRAINING_V2.md) and [docs/TRAINING_V3.md](docs/TRAINING_V3.md), and the full course of the work, with the authors of each stage, is in [docs/IMPLEMENTATION_WORKFLOW.md](docs/IMPLEMENTATION_WORKFLOW.md).
 
 ## 5. Testing in the Rupolov app
 

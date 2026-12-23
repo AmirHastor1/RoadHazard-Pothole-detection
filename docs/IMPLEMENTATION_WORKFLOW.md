@@ -1,13 +1,13 @@
 # Implementation Workflow
 
-This document describes how the pothole detection project was carried out: what was done at each stage, why, and who did it. Detailed results of individual training runs are in [TRAINING_V2.md](TRAINING_V2.md) and [TRAINING_V3.md](TRAINING_V3.md).
+This document describes how the pothole detection project was carried out: what was done at each stage, why, and who did it. Charts and confusion matrices for every training run are in [RESULTS.md](RESULTS.md), and details of individual runs in [TRAINING_V2.md](TRAINING_V2.md) and [TRAINING_V3.md](TRAINING_V3.md).
 
 ## Team
 
 | Name | Main contributions |
 | --- | --- |
 | Amir Hastor | Problem definition, evaluation on deduplicated data, annotation editor |
-| Emina Sirbubalo | First training, full pipeline with pothole size classification (V1) |
+| Emina Sirbubalo | First training, full pipeline with pothole size classification (V1), project documentation and results analysis |
 | Amer Mujalo | Training V2: data repair, test split, experiment A and its visual review |
 | Armin Begić | Training V3: larger model and first fine-tuning recipe |
 
@@ -21,7 +21,8 @@ This document describes how the pothole detection project was carried out: what 
 | 6 Dec 2026 | Training V2 and experiment A | Amer |
 | 11 Dec 2026 | Evaluation on deduplicated data | Amir |
 | 17 Dec 2026 | Training V3: larger model and fine-tuning | Armin |
-| 18 Dec 2026 | Annotation editor for local photos | Amir |
+| 18–22 Dec 2026 | Annotation editor for local photos | Amir |
+| 22–23 Dec 2026 | Documentation, results analysis and testing in the Rupolov app | Emina |
 
 ## 1. Problem definition
 
@@ -35,7 +36,7 @@ The goal is to automatically detect potholes on the roads of Kanton Sarajevo fro
 
 **Why:** potholes damage vehicles and endanger traffic, and the Sarajevo Canton traffic law requires road managers to monitor road condition. Public pothole datasets do not include roads from Bosnia and Herzegovina, so testing how well a model trained elsewhere works on local roads is part of the project.
 
-**Planned approach:** YOLO object detection with transfer learning. Start from pretrained weights, train on public data, then test the model on local photos.
+**Planned approach:** YOLO object detection with transfer learning. Start from pretrained weights, train on public data, then fine-tune and test the model on local photos.
 
 ## 2. First training on a public dataset
 
@@ -128,11 +129,25 @@ This is the best result so far. Test mAP50 rose from 0.762 (V2) to **0.776**.
 
 **Who:** Amir
 
-A simple local tool was built for drawing and correcting pothole boxes on photos. It runs on Windows with a double-click, needs only Python and a browser, and saves boxes in the standard Pascal VOC format. It supports a single class, pothole, to match the detector.
+The team's own road photos from Kanton Sarajevo were collected in a shared Google Drive folder, linked in the README. To use them, every pothole needs a correct box, so a simple local labelling tool was built.
 
-The team's own road photos from Kanton Sarajevo were collected in a shared Google Drive folder, linked in the README.
+- It runs on Windows with a double-click and needs only Python and a browser, with no extra packages or internet access.
+- Boxes are drawn, moved and deleted on the photo and saved in the standard Pascal VOC format. Photos with no potholes can be saved as negative examples.
+- The first version had several damage classes. It was reduced to a single class, pothole, to match the detector.
+- The final version also **estimates the size class** (Small, Medium, Large, Critical) of each box with the same method as Phase 1 of the pipeline. The size limits were set from the 33rd, 66th and 90th percentiles of the boxes in the Sarajevo photos. The estimate can be changed by hand.
+- An optional **car perspective correction** for photos taken from a car: potholes higher in the photo are further away and look smaller, so their size is scaled up.
+- **Export for training:** the labelled photos can be exported as a YOLO dataset with training, validation and test splits. The export checks that the same photo does not appear in two splits.
 
-**Why:** to measure how well the model works on local roads, the Sarajevo photos need correct pothole boxes. The editor is used to label them so they can be used for testing.
+**Why:** to measure, and then improve, how well the model works on local roads, the Sarajevo photos need correct labels in a format YOLO can train on.
+
+## 8. Documentation, results analysis and testing in the Rupolov app
+
+**Who:** Emina
+
+- **README rewritten in English.** It now explains the task, the motivation (including the many unreported potholes in Sarajevo), the data used, the model versions and the structure of the repository, with an updated list of references.
+- **Results analysis.** A new [RESULTS.md](RESULTS.md) compares all training runs with charts. Since the original confusion matrices were not saved, they were calculated from the reported precision, recall and number of labelled potholes. They show that in every run the model misses more potholes than it reports falsely, so recall is the main thing to improve.
+- **Testing in the Rupolov app.** The model was tested in real use through Rupolov, a web app for reporting potholes, which is in a separate repository. A citizen photographs a pothole and enters its location, the model rates its size and confidence, and an inspector reviews the report, creates a work order and sends a repair crew. The citizen follows the status until the pothole is repaired.
+- **Repository cleanup.** The notebooks were moved to the `training/` folder, and earlier data-preparation files that were no longer used were removed.
 
 ## Results summary
 
@@ -141,10 +156,9 @@ The team's own road photos from Kanton Sarajevo were collected in a shared Googl
 | V2: YOLO26n, 100 epochs | 0.762 | 0.702 |
 | V3: YOLO26s with fine-tuning | **0.776** | 0.673 |
 
-Both models were evaluated on the same 158 test images. The deduplicated evaluation (section 5) used a different, smaller test set, so its numbers are not directly comparable.
+Both models were evaluated on the same 158 test images. The deduplicated evaluation (section 5) used a different, smaller test set, so its numbers are not directly comparable. Charts and confusion matrices for all runs are in [RESULTS.md](RESULTS.md).
 
 ## Next steps
 
-1. Label the Sarajevo photos and use them as a local test set.
-2. Add images without potholes to reduce false alarms.
-3. Check the centimetre size estimates against tape measurements of real potholes.
+1. Improve recall: about 3 in 10 potholes are still missed, mostly faint or shadowed ones.
+2. Check the centimetre size estimates against tape measurements of real potholes.
