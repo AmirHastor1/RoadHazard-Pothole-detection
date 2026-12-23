@@ -6,7 +6,7 @@ const potholeLabel = "Pothole";
 const state = {
   token: "", dataset: null, index: -1, photo: null, selected: -1,
   tool: "draw", zoom: 1, scale: 1, history: [], dirty: false, busy: false, gesture: null,
-  folderAction: "open", sizes: [], sizeThresholds: [],
+  sizes: [], sizeThresholds: [],
 };
 const viewport = byId("viewport");
 const surface = byId("surface");
@@ -408,31 +408,22 @@ function removeBox() {
   if (index >= 0) edit((boxes) => boxes.splice(index, 1), -1);
 }
 
-function showFolderDialog(action) {
-  state.folderAction = action;
-  const opening = action === "open";
-  byId("dialog-title").textContent = opening ? "Open folder" : "Export dataset";
-  byId("folder-path-label").textContent = opening ? "Folder path" : "Destination folder path";
-  byId("export-options").hidden = opening;
-  if (opening) {
-    byId("dialog-help").textContent = "Choose a dataset root or a folder containing JPEG or PNG photos.";
-  } else {
-    updateExportOptions();
-  }
+function showFolderDialog() {
+  byId("dialog-help").textContent = "Choose a dataset root or a folder containing JPEG or PNG photos.";
   byId("folder-path").value = "";
   byId("folder-error").textContent = "";
-  byId("confirm").textContent = opening ? "Open" : "Export";
   dialog.showModal();
 }
 
-function updateExportOptions() {
-  const yolo = byId("export-format").value === "yolo";
-  byId("yolo-splits").hidden = !yolo;
-  const unreviewed = state.dataset.photos.filter((photo) => !photo.hasXml).length;
-  byId("dialog-help").textContent = yolo
-    ? "Exports YOLO labels and data.yaml. Save annotations for every photo. Review automatic size estimates before training."
-    : "Exports photos and XML annotations. Save annotations for every photo.";
-  if (unreviewed) byId("dialog-help").textContent += " Photos without XML: " + unreviewed + ".";
+async function exportDataset() {
+  if (state.dirty) await savePhoto();
+  setStatus("Choose where to export the YOLO dataset.");
+  const result = await request("/api/export", {dataset: state.dataset.dataset, path: null});
+  if (!result) {
+    setStatus("Export canceled.");
+    return;
+  }
+  setStatus("Exported " + result.count + " photos with YOLO labels to " + result.folder);
 }
 
 async function submitFolder(browse) {
@@ -441,35 +432,17 @@ async function submitFolder(browse) {
     byId("folder-error").textContent = "Enter a folder path or choose Browse.";
     return;
   }
-  const action = state.folderAction;
-  const data = {dataset: state.dataset?.dataset, path: browse ? null : path};
-  if (action === "export") {
-    data.format = byId("export-format").value;
-    if (data.format === "yolo") {
-      data.validation = byId("validation-folder").value.trim();
-      data.test = byId("test-folder").value.trim();
-      if (!data.validation || !data.test) {
-        byId("folder-error").textContent = "Enter the validation and test folder paths.";
-        return;
-      }
-    }
-  }
+  const data = {path: browse ? null : path};
   await run(async () => {
     byId("folder-error").textContent = "";
     const controls = Array.from(dialog.querySelectorAll("button, input, select"));
     controls.forEach((control) => { control.disabled = true; });
     try {
       if (state.dirty) await savePhoto();
-      const result = await request("/api/" + action, data);
+      const result = await request("/api/open", data);
       if (!result) return;
       dialog.close();
-      if (action === "open") {
-        await showDataset(result);
-      } else {
-        setStatus(result.yaml
-          ? "Exported " + result.count + " photos. Use " + result.yaml + " for YOLO fine-tuning."
-          : "Exported " + result.count + " photos and XML annotations to " + result.folder);
-      }
+      await showDataset(result);
     } catch (error) {
       if (dialog.open) byId("folder-error").textContent = error.message;
       else throw error;
@@ -479,10 +452,9 @@ async function submitFolder(browse) {
   });
 }
 
-byId("open").addEventListener("click", () => showFolderDialog("open"));
-byId("export").addEventListener("click", () => showFolderDialog("export"));
+byId("open").addEventListener("click", showFolderDialog);
+byId("export").addEventListener("click", () => run(exportDataset));
 byId("save").addEventListener("click", () => run(savePhoto));
-byId("export-format").addEventListener("change", updateExportOptions);
 byId("folder-form").addEventListener("submit", (event) => { event.preventDefault(); submitFolder(false); });
 byId("browse").addEventListener("click", () => submitFolder(true));
 byId("cancel").addEventListener("click", () => dialog.close());
