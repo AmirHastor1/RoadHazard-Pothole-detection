@@ -2,7 +2,7 @@
 
 **Author**  Amir
 
-**23 December 2026** · 209 photographs · 21 road sections · 4 dataset versions · 7 completed runs
+**23 December 2026** - 209 photographs - 21 road sections - 4 dataset versions - 7 completed runs
 
 Model D, trained on the 109 cropped originals with revised labels, had the highest test mAP@50–95 at **16.13%**. At 25% confidence it localized **18 of 60 annotated potholes** and produced **10 incorrect boxes**, compared with 17 correct detections and 58 incorrect boxes for Armin’s baseline. Model B found two more potholes than D at the same threshold and produced five more incorrect boxes.
 
