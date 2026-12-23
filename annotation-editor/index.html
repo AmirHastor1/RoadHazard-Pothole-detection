@@ -97,20 +97,6 @@
     <form id="folder-form">
       <h2 id="dialog-title">Open folder</h2>
       <p id="dialog-help"></p>
-      <div id="export-options" hidden>
-        <label for="export-format">Format</label>
-        <select id="export-format">
-          <option value="yolo">YOLO (four size classes)</option>
-          <option value="voc">Pascal VOC XML</option>
-        </select>
-        <div id="yolo-splits">
-          <p>The open folder is the training set. Use separate validation and test folders. Keep photos from the same drive together.</p>
-          <label for="validation-folder">Validation folder path</label>
-          <input id="validation-folder" type="text" spellcheck="false">
-          <label for="test-folder">Test folder path</label>
-          <input id="test-folder" type="text" spellcheck="false">
-        </div>
-      </div>
       <label id="folder-path-label" for="folder-path">Folder path</label>
       <div class="path-input">
         <input id="folder-path" type="text" spellcheck="false" placeholder="Paste a folder path">

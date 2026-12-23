@@ -2,6 +2,7 @@
 
 import argparse
 from bisect import bisect_right
+import csv
 import hashlib
 import json
 import mimetypes
@@ -342,21 +343,47 @@ class Dataset:
             output.rename(target)
         return {"folder": str(target), "count": len(self.photos)}
 
-    def export_yolo(self, parent, validation, test):
+    def yolo_splits(self):
+        manifest = self.folder / "manifest.csv"
+        if manifest.is_file() and self.photos[0].parent == self.folder / "images":
+            with manifest.open(encoding="utf-8-sig", newline="") as stream:
+                assignments = {row["image"]: row["split"] for row in csv.DictReader(stream)}
+            splits = {}
+            for index, photo in enumerate(self.photos):
+                split = assignments.get(photo.name)
+                if split not in ("train", "val", "test"):
+                    raise ValueError(f"{photo.name} has no valid split in manifest.csv.")
+                splits.setdefault(split, []).append((self, index))
+            return splits
+
+        splits = {"train": [(self, index) for index in range(len(self.photos))]}
+        if self.photos[0].parent == self.folder / "train" / "images":
+            for split in ("val", "test"):
+                if (self.folder / split / "images").is_dir():
+                    dataset = Dataset(self.folder / split)
+                    splits[split] = [(dataset, index) for index in range(len(dataset.photos))]
+        return splits
+
+    def export_yolo(self, parent):
         parent = Path(parent).resolve(strict=True)
-        splits = {"train": self, "val": Dataset(validation), "test": Dataset(test)}
+        splits = self.yolo_splits()
         target = self.export_target(parent, "_yolo")
         seen = {}
         photo_count = 0
         with tempfile.TemporaryDirectory(dir=parent) as temp:
             output = Path(temp) / target.name
-            for split, dataset in splits.items():
+            for split, entries in splits.items():
                 images = output / split / "images"
                 labels = output / split / "labels"
                 images.mkdir(parents=True)
                 labels.mkdir()
-                box_count = 0
-                for index, photo in enumerate(dataset.photos):
+                stems = set()
+                for dataset, index in entries:
+                    photo = dataset.photo(index)
+                    stem = photo.stem.casefold()
+                    if stem in stems:
+                        raise ValueError(f"Multiple photos in {split} use the label name {photo.stem}.txt.")
+                    stems.add(stem)
                     fingerprint = hashlib.sha256(photo.read_bytes()).digest()
                     previous_split = seen.setdefault(fingerprint, split)
                     if previous_split != split:
@@ -369,20 +396,20 @@ class Dataset:
                     rows = []
                     for box in details["boxes"]:
                         rows.append(yolo_line(box["coords"], width, height, POTHOLE_SIZES.index(box["size"])))
-                    box_count += len(rows)
                     shutil.copy2(photo, images / photo.name)
                     (labels / (photo.stem + ".txt")).write_text("".join(rows), encoding="utf-8")
                     photo_count += 1
-                if split == "train" and not box_count:
-                    raise ValueError("The training folder must contain at least one labeled pothole.")
-            paths = "".join(f"{split}: {split}/images\n" for split in splits)
-            names = "".join(f"  {index}: {name}\n" for index, name in enumerate(POTHOLE_SIZES))
-            (output / "data.yaml").write_text(
-                f"path: {json.dumps(target.as_posix(), ensure_ascii=False)}\n{paths}names:\n{names}",
-                encoding="utf-8",
-            )
+            yaml_path = None
+            if "train" in splits and "val" in splits:
+                paths = "".join(f"{split}: {split}/images\n" for split in splits)
+                names = "".join(f"  {index}: {name}\n" for index, name in enumerate(POTHOLE_SIZES))
+                yaml_path = target / "data.yaml"
+                (output / "data.yaml").write_text(
+                    f"path: {json.dumps(target.as_posix(), ensure_ascii=False)}\n{paths}names:\n{names}",
+                    encoding="utf-8",
+                )
             output.rename(target)
-        return {"folder": str(target), "count": photo_count, "yaml": str(target / "data.yaml")}
+        return {"folder": str(target), "count": photo_count, "yaml": str(yaml_path) if yaml_path else None}
 
 
 def directory_dialog(title, initial):
@@ -472,19 +499,13 @@ class EditorHandler(BaseHTTPRequestHandler):
             return dataset.save(args.get("index"), args.get("boxes"), args.get("revision"),
                                 args.get("carPerspective"))
         if self.path == "/api/export":
-            mode = args.get("format", "voc")
-            if mode not in ("voc", "yolo"):
-                raise ValueError("Choose Pascal VOC or YOLO export.")
-            if mode == "yolo":
-                validation, test = args.get("validation"), args.get("test")
-                if not all(isinstance(path, str) and path.strip() for path in (validation, test)):
-                    raise ValueError("Enter the validation and test folder paths.")
-            parent = args.get("path") or directory_dialog("Choose where to export the dataset", dataset.folder.parent)
+            parent = args.get("path") or directory_dialog(
+                "Choose where to export the dataset", dataset.folder.parent)
             if not parent:
                 return None
-            if mode == "yolo":
-                return dataset.export_yolo(parent, validation, test)
-            return dataset.export(parent)
+            if args.get("format") == "voc":
+                return dataset.export(parent)
+            return dataset.export_yolo(parent)
         raise ValueError("Unknown action.")
 
     def log_message(self, *_):

@@ -14,9 +14,6 @@ Turn on **Car photo perspective** for photos taken looking down the road from a 
 
 ## Export for fine-tuning
 
-1. Prepare separate training, validation, and test folders. Keep photos from the same drive in the same split. Open each folder in the editor and save the annotations for every photo.
-2. Open the training folder and choose **Export dataset** → **YOLO (four size classes)**. Enter the validation and test folder paths, then select a destination. The export includes the original images, normalized YOLO box labels, and a `data.yaml` that points to all three splits. YOLO class IDs are `0 Small`, `1 Medium`, `2 Large`, and `3 Critical`.
+Click **Export dataset** and choose a destination folder. The editor saves the current edits and creates a folder named `<dataset>_yolo` inside that destination with photos and normalized YOLO labels. Save an annotation for each photo before exporting. An empty saved annotation exports as an empty label file.
 
-For a Pascal VOC copy, select **Pascal VOC XML**. It includes unmodified photos under `train/images` and XML under `train/annotations/xmls`. Both exports require saved XML. Save an empty annotation only after checking that the photo contains no potholes.
-
-The editor draws boxes over the original photos without changing them. The folder export checks for identical files across splits. Keep different views of the same road section together.
+The editor uses an existing `manifest.csv` with `image` and `split` columns or an existing `train/images`, `val/images`, and `test/images` layout. A plain image folder exports under `train`. When both train and validation are available, the export includes `data.yaml`. YOLO class IDs are `0 Small`, `1 Medium`, `2 Large`, and `3 Critical`.
