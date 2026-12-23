@@ -1,12 +1,12 @@
 # Implementation Workflow
 
-This document describes how the pothole detection project was carried out: what was done at each stage, why, and who did it. Charts and confusion matrices for every training run are in [RESULTS.md](RESULTS.md), and details of individual runs in [TRAINING_V2.md](TRAINING_V2.md) and [TRAINING_V3.md](TRAINING_V3.md).
+This document describes how the pothole detection project was carried out: what was done at each stage, why, and who did it. Charts and confusion matrices for the public-dataset runs are in [RESULTS.md](RESULTS.md). Details of individual stages are in [TRAINING_V2.md](TRAINING_V2.md), [TRAINING_V3.md](TRAINING_V3.md) and [FINE_TUNING_V1.md](FINE_TUNING_V1.md).
 
 ## Team
 
 | Name | Main contributions |
 | --- | --- |
-| Amir Hastor | Problem definition, evaluation on deduplicated data, annotation editor |
+| Amir Hastor | Problem definition, evaluation on deduplicated data, annotation editor, fine-tuning on Sarajevo photos (Fine-tuning V1) |
 | Emina Sirbubalo | First training, full pipeline with pothole size classification (V1), project documentation and results analysis |
 | Amer Mujalo | Training V2: data repair, test split, experiment A and its visual review |
 | Armin Begić | Training V3: larger model and first fine-tuning recipe |
@@ -23,6 +23,7 @@ This document describes how the pothole detection project was carried out: what 
 | 17 Dec 2026 | Training V3: larger model and fine-tuning | Armin |
 | 18–22 Dec 2026 | Annotation editor for local photos | Amir |
 | 22–23 Dec 2026 | Documentation, results analysis and testing in the Rupolov app | Emina |
+| 23 Dec 2026 | Fine-tuning V1 on Sarajevo photos | Amir |
 
 ## 1. Problem definition
 
@@ -149,16 +150,52 @@ The team's own road photos from Kanton Sarajevo were collected in a shared Googl
 - **Testing in the Rupolov app.** The model was tested in real use through Rupolov, a web app for reporting potholes, which is in a separate repository. A citizen photographs a pothole and enters its location, the model rates its size and confidence, and an inspector reviews the report, creates a work order and sends a repair crew. The citizen follows the status until the pothole is repaired.
 - **Repository cleanup.** The notebooks were moved to the `training/` folder, and earlier data-preparation files that were no longer used were removed.
 
-## Results summary
+## 9. Fine-tuning V1 on Sarajevo photos
+
+**Who:** Amir
+
+Armin's V3 **YOLO26s** checkpoint was fine-tuned on the team's 209 Sarajevo road photos. The split was fixed by road section across all four dataset versions, with 109 original photos for training, 33 for validation and 67 for testing.
+
+**Why**
+
+The public dataset did not include Sarajevo roads. The first local evaluation also showed that the baseline sometimes marked parts of the recording vehicle as potholes.
+
+**Changes**
+
+| Version | Training data |
+| --- | --- |
+| A | Full frames with the initial labels |
+| B | Cropped frames with the initial labels, with boxes adjusted to match the crops |
+| C | Cropped frames with revised labels and augmented copies |
+| D | Cropped originals with revised labels, using higher patience |
+
+All seven runs started from the V3 checkpoint and used 640 px inputs, a low learning rate and validation-based early stopping.
+
+**Results** on the same 67 cropped Sarajevo test photos with revised labels, including 60 annotated potholes. Box counts use 25% confidence.
+
+| Model | mAP50 | mAP50-95 | Potholes found | Incorrect boxes |
+| --- | ---: | ---: | ---: | ---: |
+| V3 baseline | 15.93% | 5.59% | 17 | 58 |
+| Fine-tuning V1, model D | 42.71% | **16.13%** | 18 | 10 |
+
+**Findings**
+
+- Model D had the highest mAP50-95. At 25% confidence, model B found two more potholes and produced five more incorrect boxes than D.
+- Two road sections accounted for 36 of model D's 42 missed annotations. The test labels were revised during the experiments.
+
+The full experiment record and notebook link are in [FINE_TUNING_V1.md](FINE_TUNING_V1.md).
+
+## Results summary for the public dataset
 
 | Model | Test mAP50 | Test recall |
 | --- | --- | --- |
 | V2: YOLO26n, 100 epochs | 0.762 | 0.702 |
 | V3: YOLO26s with fine-tuning | **0.776** | 0.673 |
 
-Both models were evaluated on the same 158 test images. The deduplicated evaluation (section 5) used a different, smaller test set, so its numbers are not directly comparable. Charts and confusion matrices for all runs are in [RESULTS.md](RESULTS.md).
+Both models were evaluated on the same 158 test images. The deduplicated evaluation (section 5) used a different, smaller test set, so its numbers are not directly comparable. Charts and confusion matrices for the public-dataset runs are in [RESULTS.md](RESULTS.md).
 
 ## Next steps
 
-1. Improve recall: about 3 in 10 potholes are still missed, mostly faint or shadowed ones.
+1. Improve recall. The public-dataset runs still miss about 3 in 10 potholes, mostly faint or shadowed ones. On the Sarajevo test set, model D missed 42 of 60 annotated potholes at 25% confidence.
 2. Check the centimetre size estimates against tape measurements of real potholes.
+3. Evaluate on photos from a new Sarajevo drive with independently prepared labels and a confidence threshold selected on the validation set.
