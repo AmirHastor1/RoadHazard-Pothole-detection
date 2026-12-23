@@ -113,4 +113,6 @@ The table reports each run’s original test results. A used full frames with in
 | D · originals, patience 5 | 1 / 6 | 1:25 | 42.71% | 16.13% |
 | D · originals, patience 12 | 1 / 13 | 3:05 | 42.71% | 16.13% |
 
-The local `Drive_upload` package contains the plots, per-image counts, dataset manifests, review galleries, and checkpoints. The notebook on this branch expects the revised original dataset and Armin’s checkpoint in the repository layout. [Fine-tuning notebook](../training/Pothole_detection_sarajevo_fine_tuning.ipynb)
+The archive contains all dataset variants, Armin’s baseline and fine-tuned checkpoints, and the experiment results, including plots and per-image counts. [View the fine-tuning archive on Google Drive](https://drive.google.com/drive/folders/1NmKFJtkinfnBzPto3SAl1-eRpKnIUmnt?usp=sharing)
+
+The notebook expects the revised original dataset and Armin’s checkpoint in the repository layout. [Fine-tuning notebook](../training/Pothole_detection_sarajevo_fine_tuning.ipynb)
