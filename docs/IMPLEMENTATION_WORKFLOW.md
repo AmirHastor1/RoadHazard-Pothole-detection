@@ -1,6 +1,6 @@
 # Implementation Workflow
 
-This document describes how the pothole detection project was carried out: what was done at each stage, why, and who did it. Charts and confusion matrices for the public-dataset runs are in [RESULTS.md](RESULTS.md). Details of individual stages are in [TRAINING_V2.md](TRAINING_V2.md), [TRAINING_V3.md](TRAINING_V3.md) and [FINE_TUNING_V1.md](FINE_TUNING_V1.md).
+This document describes how the pothole detection project was carried out: what was done at each stage, why, and who did it. Charts and confusion matrices for the public-dataset runs are in [RESULTS.md](RESULTS.md). Details of individual stages are in [TRAINING_V2.md](TRAINING_V2.md), [TRAINING_V3.md](TRAINING_V3.md), [FINE_TUNING_V1.md](FINE_TUNING_V1.md) and [FINE_TUNING_V2.md](FINE_TUNING_V2.md).
 
 ## Team
 
@@ -9,7 +9,7 @@ This document describes how the pothole detection project was carried out: what 
 | Amir Hastor | Problem definition, evaluation on deduplicated data, annotation editor, fine-tuning on Sarajevo photos (Fine-tuning V1) |
 | Emina Sirbubalo | First training, full pipeline with pothole size classification (V1), project documentation and results analysis |
 | Amer Mujalo | Training V2: data repair, test split, experiment A and its visual review |
-| Armin Begić | Training V3: larger model and first fine-tuning recipe |
+| Armin Begić | Training V3: larger model and first fine-tuning recipe; Fine-tuning V2 on Sarajevo photos (higher-resolution frozen-backbone tuning and validation threshold selection) |
 
 ## Overview
 
@@ -24,6 +24,7 @@ This document describes how the pothole detection project was carried out: what 
 | 18–22 Dec 2026 | Annotation editor for local photos | Amir |
 | 22–23 Dec 2026 | Documentation, results analysis and testing in the Rupolov app | Emina |
 | 23 Dec 2026 | Fine-tuning V1 on Sarajevo photos | Amir |
+| 23 Dec 2026 | Fine-tuning V2 on Sarajevo photos | Armin |
 
 ## 1. Problem definition
 
@@ -185,6 +186,40 @@ All seven runs started from the V3 checkpoint and used 640 px inputs, a low lear
 
 The full experiment record and notebook link are in [FINE_TUNING_V1.md](FINE_TUNING_V1.md).
 
+## 10. Fine-tuning V2 on Sarajevo photos
+
+**Who:** Armin
+
+Fine-tuning V2 started from the same V3 **YOLO26s** checkpoint and the same 209 cropped Sarajevo photos (`sarajevo_revised_originals`: 109 train / 33 val / 67 test) as Fine-tuning V1, addressing the recall bottleneck and Epoch-1 overfitting observed in V1 Model D.
+
+**Why**
+
+In Fine-tuning V1, local 4 GB GPU memory required `batch=2` and training all 9.5 M parameters at `lr0=0.001` caused Model D to peak at epoch 1, missing 42 of 60 test potholes at 25% confidence (mostly small or textured potholes in the `apartments` and `brick` sections).
+
+**Changes**
+
+- **Google Colab T4 training at higher resolution and batch size:** `imgsz=960`, `batch=8` (stable BatchNorm statistics and sharper detail on small distant potholes).
+- **Two-stage anti-forgetting schedule:** Stage 1 froze the backbone (`freeze=10`) with a gentler learning rate (`lr0=0.0002`, `weight_decay=0.001`, cosine LR, `patience=15`) and online augmentations (`mosaic=0.5`, `close_mosaic=10`, `hsv_v=0.45`, `scale=0.5`, `degrees=3.0`). Stage 2 briefly unfroze all layers (`lr0=0.00005`); an automatic validation gate kept Stage 1 (`val` mAP50-95 15.67% vs 15.43%).
+- **Validation-selected thresholds and per-section error audit:** swept confidence thresholds on the 33 validation photos for max-F1 (`0.21`) and recall-weighted max-F2 (`0.11`), and broke down test recall by road section.
+
+**Results** on the same 67 cropped Sarajevo test photos (60 annotated potholes, 30 negative photos):
+
+| Model | `conf` | mAP50 | mAP50-95 | Potholes found | Incorrect boxes | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| V3 baseline (640) | 0.25 | 15.29% | 5.34% | 17 | 58 | 28.33% | 25.19% |
+| Fine-tuning V1, model D (640) | 0.25 | 42.71% | 16.13% | 18 | **10** | 30.00% | 40.91% |
+| **Fine-tuning V2, Stage 1 (960)** | **0.25** | **45.53%** | **18.95%** | **34** | 36 | **56.67%** | **52.31%** |
+| Fine-tuning V2, Stage 1 (960, `val` max-F1) | 0.21 | 45.53% | 18.95% | 38 | 50 | 63.33% | 51.35% |
+| Fine-tuning V2, Stage 1 (960, `val` max-F2) | 0.11 | 45.53% | 18.95% | **47** | 105 | **78.33%** | 44.34% |
+
+**Findings**
+
+- Stage 1 trained cleanly through epoch 7 (avoiding V1's Epoch-1 collapse), lifting test **mAP50** to **45.53%** (+2.82 pp), **mAP50-95** to **18.95%** (+2.82 pp), **F1** to **52.31%** (+11.40 pp), and nearly doubling localized potholes at 25% confidence (18 → **34 of 60**, positive-photo hits 15/37 → **27/37**).
+- Hard sections improved substantially (`apartments`: 5/30 → **14/30** at `0.25`, 17/30 at `val` max-F1; `brick`: 1/12 → **4/12**), and four sections (`crossing`, `parking`, `taxi`, `taxi-parking`) reached **100% recall**.
+- Higher recall came with more false alarms than V1 Model D at `0.25` (36 vs 10 incorrect boxes; 14/30 vs 5/30 negative photos with an alarm). Tightening `conf` slightly (around `0.29–0.33`) or adding more negative local road examples is the clearest next improvement.
+
+The full experiment record and Colab notebook link are in [FINE_TUNING_V2.md](FINE_TUNING_V2.md).
+
 ## Results summary for the public dataset
 
 | Model | Test mAP50 | Test recall |
@@ -196,6 +231,6 @@ Both models were evaluated on the same 158 test images. The deduplicated evaluat
 
 ## Next steps
 
-1. Improve recall. The public-dataset runs still miss about 3 in 10 potholes, mostly faint or shadowed ones. On the Sarajevo test set, model D missed 42 of 60 annotated potholes at 25% confidence.
-2. Check the centimetre size estimates against tape measurements of real potholes.
-3. Evaluate on photos from a new Sarajevo drive with independently prepared labels and a confidence threshold selected on the validation set.
+1. **Balance false alarms with recall on local roads:** Fine-tuning V2 nearly doubled Sarajevo recall (30.0% → 56.7% at 25% confidence, 63.3% at `val` max-F1) but increased false alarms on negative photos (14/30 vs 5/30 in V1). Test a slightly higher operating threshold (`0.29–0.33`), optional Kaggle experience replay, and more negative/hard-section (`brick`, `apartments`, `mosque`) local photos.
+2. **Check the centimetre size estimates** against tape measurements of real potholes.
+3. **Evaluate on photos from a new Sarajevo drive** with independently prepared labels using the validation-selected confidence threshold.

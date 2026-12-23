@@ -74,7 +74,10 @@ This shows how the detector fits into a real process: instead of potholes stayin
 | `training/Pothole_detection_initial_training.ipynb` | First training on the Kaggle dataset |
 | `training/Pothole_detection_new_pipeline_with_size.ipynb` | V1: detection and severity rating |
 | `training/Pothole_detection_pipeline_v2.ipynb` | V2 |
-| `training/Pothole_detection_pipeline_v3.ipynb` | V3 (best model) |
+| `training/Pothole_detection_pipeline_v3.ipynb` | V3 (best public-dataset model) |
+| `training/Pothole_detection_sarajevo_fine_tuning.ipynb` | Fine-tuning V1 on Sarajevo road photos |
+| `training/Pothole_detection_sarajevo_fine_tuning_v2.ipynb` | Fine-tuning V2 on Sarajevo road photos (960 px, frozen backbone, val threshold sweep) |
+| `annotation-editor/` | Local tool for annotating Sarajevo road photos |
 | `docs/` | Documentation of the experiments and the course of the work |
 
 The notebooks run in Google Colab with a GPU (T4). Instructions are in the V2 and V3 documents.
