@@ -73,3 +73,5 @@ The increase from 15 to 22 negative photos with alarms makes the current setting
 The [V4 notebook](../training/Pothole_detection_pipeline_v4.ipynb) ran locally on an NVIDIA GeForce RTX 3050 Ti Laptop GPU with PyTorch 2.6.0+cu124, Ultralytics 8.4.244 and OpenCV 4.11.0. The experiment produced no new weights. Reproducing the result requires Armin's `best_model_armin.pt`, the settings in `selection.json` and the notebook's image processing and merging steps.
 
 The notebook saves the original split, validation curves, selected settings, test summaries and per-photo counts in `runs/v4_kaggle/`. The files `Kaggle_photos.csv` and `Sarajevo_photos.csv` contain counts for each method. The Sarajevo manifest links filenames to road sections.
+
+The [V4 experiment archive on Google Drive](https://drive.google.com/drive/folders/1bgqZKGPftkWJf-P7iEcmgAJ4T_xWZuZL?usp=sharing) includes the original V3 checkpoint, the executed notebook, dataset labels, selected settings and full validation and test results. The archive excludes the source photographs.
