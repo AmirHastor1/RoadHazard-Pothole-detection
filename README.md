@@ -75,12 +75,13 @@ This shows how the detector fits into a real process: instead of potholes stayin
 | `training/Pothole_detection_new_pipeline_with_size.ipynb` | V1: detection and severity rating |
 | `training/Pothole_detection_pipeline_v2.ipynb` | V2 |
 | `training/Pothole_detection_pipeline_v3.ipynb` | V3 (best public-dataset model) |
+| `training/Pothole_detection_pipeline_v4.ipynb` | V4 recall optimisation with the V3 model |
 | `training/Pothole_detection_sarajevo_fine_tuning.ipynb` | Fine-tuning V1 on Sarajevo road photos |
 | `training/Pothole_detection_sarajevo_fine_tuning_v2.ipynb` | Fine-tuning V2 on Sarajevo road photos (960 px, frozen backbone, val threshold sweep) |
-| `annotation-editor/` | Local tool for annotating Sarajevo road photos |
+| `annotation-editor/` | Local tool for labelling potholes and exporting YOLO datasets |
 | `docs/` | Documentation of the experiments and the course of the work |
 
-The notebooks run in Google Colab with a GPU (T4). Instructions are in the V2 and V3 documents.
+Training V2, Training V3 and Fine-tuning V2 run in Google Colab with a T4 GPU. Training V4 and Fine-tuning V1 run locally. See the [V4 results](docs/TRAINING_V4.md), [Fine-tuning V1 results](docs/FINE_TUNING_V1.md), [Fine-tuning V2 results](docs/FINE_TUNING_V2.md) and [annotation editor guide](annotation-editor/README.md).
 
 ## 7. References
 
