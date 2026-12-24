@@ -142,4 +142,4 @@ The public split retains the [known cross-split duplicates](IMPLEMENTATION_WORKF
 
 ## Experiment files
 
-The experiment archive contains the CSV results and PDF figures.
+The archive contains the completed YOLOv8 V1 and V2 runs, model checkpoints, datasets, CSV results, and PDF figures. [YOLOv8 experiment archive on Google Drive](https://drive.google.com/drive/folders/1tV3S_e0Fvsy-TJ13BHHso1RGc7w23FyR?usp=sharing)
