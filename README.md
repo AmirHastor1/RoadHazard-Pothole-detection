@@ -83,7 +83,7 @@ This shows how the detector fits into a real process: instead of potholes stayin
 | `annotation-editor/` | Local tool for labelling potholes and exporting YOLO datasets |
 | `docs/` | Documentation of the experiments and the course of the work |
 
-Training V2, Training V3 and Fine-tuning V2 run in Google Colab with a T4 GPU. Training V3 Recall Optimization, Fine-tuning V1 and both YOLOv8 notebooks run locally. [YOLOv8 Version 1](docs/YOLOV8_V1.md) and [Version 2](docs/YOLOV8_V2.md) include a [side-by-side comparison with Fine-tuning V2](docs/YOLOV8_V2.md#sarajevo-comparison). See the [Training V3 Recall Optimization results](docs/TRAINING_V3_RECALL_OPTIMIZATION.md), [Fine-tuning V1 results](docs/FINE_TUNING_V1.md), [Fine-tuning V2 results](docs/FINE_TUNING_V2.md) and [annotation editor guide](annotation-editor/README.md).
+Training V2, Training V3 and Fine-tuning V2 run in Google Colab with a T4 GPU. Training V3 Recall Optimization, Fine-tuning V1 and both YOLOv8 notebooks run locally. [The YOLOv8 report](docs/YOLOV8.md) covers both versions and compares them with Fine-tuning V2. See the [Training V3 Recall Optimization results](docs/TRAINING_V3_RECALL_OPTIMIZATION.md), [Fine-tuning V1 results](docs/FINE_TUNING_V1.md), [Fine-tuning V2 results](docs/FINE_TUNING_V2.md) and [annotation editor guide](annotation-editor/README.md).
 
 ## 7. References
 

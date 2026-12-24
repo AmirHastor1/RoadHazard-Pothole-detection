@@ -1,6 +1,6 @@
 # Implementation Workflow
 
-This document describes what the team did at each stage, why, and who did it. Charts and confusion matrices for the public-dataset runs are in [RESULTS.md](RESULTS.md). Details of individual stages are in [TRAINING_V2.md](TRAINING_V2.md), [TRAINING_V3.md](TRAINING_V3.md), [FINE_TUNING_V1.md](FINE_TUNING_V1.md), [FINE_TUNING_V2.md](FINE_TUNING_V2.md), [TRAINING_V3_RECALL_OPTIMIZATION.md](TRAINING_V3_RECALL_OPTIMIZATION.md), [YOLOv8 Version 1](YOLOV8_V1.md) and [YOLOv8 Version 2](YOLOV8_V2.md).
+This document describes what the team did at each stage, why, and who did it. Charts and confusion matrices for the public-dataset runs are in [RESULTS.md](RESULTS.md). Details of individual stages are in [TRAINING_V2.md](TRAINING_V2.md), [TRAINING_V3.md](TRAINING_V3.md), [FINE_TUNING_V1.md](FINE_TUNING_V1.md), [FINE_TUNING_V2.md](FINE_TUNING_V2.md), [TRAINING_V3_RECALL_OPTIMIZATION.md](TRAINING_V3_RECALL_OPTIMIZATION.md), [YOLOv8 Versions 1 and 2](YOLOV8.md).
 
 ## Team
 
@@ -263,7 +263,7 @@ The full experiment record and notebook link are in [TRAINING_V3_RECALL_OPTIMIZA
 
 **Results.** At 25% confidence the model found 434 of 593 Kaggle boxes. On Sarajevo at 960 px it found 25 of 60 potholes. Armin's Fine-tuning V2 found 35 with the same 34 false detections. This motivated a second experiment with a dedicated local training stage.
 
-[Version 1 training history, confusion matrices and road sections](YOLOV8_V1.md)
+[Version 1 training history, confusion matrices and road sections](YOLOV8.md#version-1-diagnostics)
 
 ## 13. Pothole Detection YOLOv8 Version 2
 
@@ -283,7 +283,7 @@ The full experiment record and notebook link are in [TRAINING_V3_RECALL_OPTIMIZA
 
 Version 2 found four more potholes than Fine-tuning V2 at the cost of 12 more incorrect boxes. The small test set leaves the F1 difference inconclusive.
 
-[Version 2 training and comparison plots](YOLOV8_V2.md)
+[Version 2 training and comparison plots](YOLOV8.md#version-2-kaggle-training-and-sarajevo-fine-tuning)
 
 ## Results summary for the public dataset
 
