@@ -4,7 +4,7 @@
 
 Team: Amir Hastor, Emina Sirbubalo, Amer Mujalo, Armin Begić
 
-Project journal: [Google_Docs](https://docs.google.com/document/d/1_OgQjzoGcBOIHnUtnlJXDWU63KY9wT9o/edit?usp=sharing&ouid=109065811350450648840&rtpof=true&sd=true)
+Project journal: [Google Drive](https://drive.google.com/drive/folders/1og4wYMJOKf1eTFbt8V65yV9iZigZ5Xt-?usp=drive_link)
 
 ## 1. Task
 
@@ -34,25 +34,63 @@ The task is hard because potholes are often small and far from the camera, light
 | Dataset | Description | Role in the project |
 | --- | --- | --- |
 | Kaggle Potholes Detection [7] | About 2,000 photos with one class (pothole), already in YOLO format | Training and evaluating the models |
-| Own photos from Kanton Sarajevo | Road photos taken by the team ([Google Drive](https://drive.google.com/drive/folders/1SxX-tdxKzlUZd1wmjlcispqJCvmiWaoN?usp=sharing)) | Checking the model on local roads |
+| Own photos from Kanton Sarajevo | Road photos taken by the team ([Google Drive](https://drive.google.com/drive/folders/1SxX-tdxKzlUZd1wmjlcispqJCvmiWaoN?usp=sharing)) | Fine-tuning and testing the model on local roads |
 
-The Kaggle dataset is split into training (1,423 images), validation (396) and test (158). The test set is never used during training, so it gives an honest estimate of accuracy on new images. Before training, images that YOLO could not read were repaired, so that no image was lost.
+| Dataset | Training | Validation | Test |
+| --- | ---: | ---: | ---: |
+| Kaggle | 1,423 | 396 | 158 (593 potholes) |
+| Sarajevo | 109 | 33 | 67 (60 potholes, plus 30 photos of roads without potholes) |
 
-A simple tool for drawing boxes around potholes was built to label the team's own photos.
+The test sets are never used during training, so they give an honest estimate of accuracy on new photos. The Sarajevo photos are split **by road section**, so photos of the same street never appear in both training and test. They were labelled with the team's own [annotation editor](annotation-editor/README.md).
 
 ## 4. Approach
 
-We use models from the **YOLO** family [6], in the Ultralytics YOLO26 implementation [8], with transfer learning: we start from pretrained weights and fine-tune them for one class, pothole. The work went through three versions:
+We use models from the **YOLO** family [6], in the Ultralytics implementation [8], with transfer learning: we start from pretrained weights and train them for one class, pothole. The work had three steps.
 
-| Version | What was done | Test mAP50 |
+**1. Training on the public Kaggle dataset (YOLO26)**
+
+| Version | What was done | Kaggle test mAP50 |
 | --- | --- | --- |
 | V1 | YOLO26n (30 epochs) and pothole severity from box size | (validation only: 0.786) |
-| V2 | Data repair, separate test set, longer training (100 epochs), training saved to Google Drive | 0.762 |
+| V2 | Data repair, separate test set, longer training (100 epochs) | 0.762 |
 | V3 | Larger YOLO26s model, with stronger regularisation and data augmentation | **0.776** |
 
-V3 is currently the best model. Charts and confusion matrices for every training run are in [docs/RESULTS.md](docs/RESULTS.md). Details are in [docs/TRAINING_V2.md](docs/TRAINING_V2.md) and [docs/TRAINING_V3.md](docs/TRAINING_V3.md), and the full course of the work, with the authors of each stage, is in [docs/IMPLEMENTATION_WORKFLOW.md](docs/IMPLEMENTATION_WORKFLOW.md).
+**2. Fine-tuning on Sarajevo photos**
 
-## 5. Testing in the Rupolov app
+V3 found only 17 of 60 potholes on Sarajevo roads, so it was fine-tuned on the team's own labelled photos.
+
+| Version | What was done | Sarajevo test: potholes found / 60 |
+| --- | --- | --- |
+| V3 without fine-tuning | Trained on Kaggle only | 17 |
+| Fine-tuning V1 | Corrected labels, 640 px | 18 |
+| Fine-tuning V2 | 960 px, first layers frozen, threshold chosen on validation | **34** (42 at the validation threshold) |
+
+**3. Comparison with YOLOv8**
+
+To check whether another architecture does better, YOLOv8s was trained in two ways:
+
+| Version | What was done | Sarajevo test: potholes found / 60 |
+| --- | --- | --- |
+| YOLOv8 V1 | Kaggle and Sarajevo photos trained together | 38 |
+| YOLOv8 V2 | Kaggle first, then fine-tuned on Sarajevo | **46** |
+
+The YOLOv8 numbers use each model's validation-selected threshold. Training on Kaggle first and then on Sarajevo works better than mixing both datasets.
+
+**Also tested: recall optimization.** Without retraining, V3 was run on several processed versions of each photo (higher contrast, mirrored). On Sarajevo, recall rose from 28% to 43%, but false alarms rose as well.
+
+## 5. Results
+
+| Data | Best model | Result |
+| --- | --- | --- |
+| Kaggle | V3 (YOLO26s) | Test mAP50 **0.776** |
+| Sarajevo | Fine-tuning V2 (YOLO26s) | **42 of 60** potholes found, best F1 (best balance) |
+| Sarajevo | YOLOv8 V2 | **46 of 60** potholes found, with more false alarms |
+
+A model trained only on public data found 17 of 60 potholes on Sarajevo roads. Fine-tuning on local photos more than doubled that. The main remaining problem is false alarms on roads without potholes.
+
+> **All results, charts and confusion matrices are in [docs/RESULTS.md](docs/RESULTS.md).** Who did what at each stage is in [docs/IMPLEMENTATION_WORKFLOW.md](docs/IMPLEMENTATION_WORKFLOW.md).
+
+## 6. Testing in the Rupolov app
 
 The model was tested in real use through **Rupolov**, a web app for reporting potholes, which is in a separate repository. In Rupolov the model runs on new photos sent by citizens, outside the training notebooks, and its output decides which reports the road service handles first.
 
@@ -69,25 +107,36 @@ The model was tested in real use through **Rupolov**, a web app for reporting po
 
 This shows how the detector fits into a real process: instead of potholes staying unreported, citizens can report them in a few steps, and the model's size rating helps the road service decide what to repair first.
 
-## 6. Repository structure
+## 7. Repository structure
 
-| Path | Contents |
-| --- | --- |
-| `training/Pothole_detection_initial_training.ipynb` | First training on the Kaggle dataset |
-| `training/Pothole_detection_new_pipeline_with_size.ipynb` | V1: detection and severity rating |
-| `training/Pothole_detection_pipeline_v2.ipynb` | V2 |
-| `training/Pothole_detection_pipeline_v3.ipynb` | V3 (best public-dataset model) |
-| `training/Pothole_detection_training_v3_recall_optimization.ipynb` | Training V3 Recall Optimization |
-| `training/Pothole_detection_YOLOv8_v1.ipynb` | Pothole Detection YOLOv8 Version 1, joint Kaggle and Sarajevo training |
-| `training/Pothole_detection_YOLOv8_v2.ipynb` | Pothole Detection YOLOv8 Version 2, Kaggle training followed by Sarajevo fine-tuning |
-| `training/Pothole_detection_sarajevo_fine_tuning.ipynb` | Fine-tuning V1 on Sarajevo road photos |
-| `training/Pothole_detection_sarajevo_fine_tuning_v2.ipynb` | Fine-tuning V2 on Sarajevo road photos (960 px, frozen backbone, val threshold sweep) |
-| `annotation-editor/` | Local tool for labelling potholes and exporting YOLO datasets |
-| `docs/` | Documentation of the experiments and the course of the work |
+```
+training/                        Notebooks, in the order they were made
+  1. Kaggle training
+    Pothole_detection_initial_training.ipynb            First baseline
+    Pothole_detection_new_pipeline_with_size.ipynb      V1: detection + size rating
+    Pothole_detection_pipeline_v2.ipynb                 V2
+    Pothole_detection_pipeline_v3.ipynb                 V3, best on Kaggle
+    Pothole_detection_training_v3_recall_optimization.ipynb   V3 recall optimization
+  2. Sarajevo fine-tuning
+    Pothole_detection_sarajevo_fine_tuning.ipynb        Fine-tuning V1
+    Pothole_detection_sarajevo_fine_tuning_v2.ipynb     Fine-tuning V2, best balance
+  3. YOLOv8 comparison
+    Pothole_detection_YOLOv8_v1.ipynb                   Kaggle + Sarajevo together
+    Pothole_detection_YOLOv8_v2.ipynb                   Kaggle, then Sarajevo
 
-Training V2, Training V3 and Fine-tuning V2 run in Google Colab with a T4 GPU. Training V3 Recall Optimization, Fine-tuning V1 and both YOLOv8 notebooks run locally. [The YOLOv8 report](docs/YOLOV8.md) covers both versions and compares them with Fine-tuning V2. See the [Training V3 Recall Optimization results](docs/TRAINING_V3_RECALL_OPTIMIZATION.md), [Fine-tuning V1 results](docs/FINE_TUNING_V1.md), [Fine-tuning V2 results](docs/FINE_TUNING_V2.md) and [annotation editor guide](annotation-editor/README.md).
+docs/
+  RESULTS.md                     All results, charts and confusion matrices
+  IMPLEMENTATION_WORKFLOW.md     Course of the work: what, why and who
+  TRAINING_V2.md, TRAINING_V3.md, TRAINING_V3_RECALL_OPTIMIZATION.md
+  FINE_TUNING_V1.md, FINE_TUNING_V2.md, YOLOV8.md     Details of each stage
+  images/                        Charts and screenshots
 
-## 7. References
+annotation-editor/               Local tool for labelling potholes (start: Start Editor.cmd)
+```
+
+All notebooks are in the `training/` folder; the grouping above is only for reading. V2, V3 and Fine-tuning V2 run in Google Colab with a T4 GPU, the others run locally.
+
+## 8. References
 
 [1] Maeda, H., Sekimoto, Y., Seto, T., Kashiyama, T., Omata, H. (2018). *Road damage detection using deep neural networks with images captured through a smartphone.* arXiv:1801.09454. https://arxiv.org/abs/1801.09454
 
