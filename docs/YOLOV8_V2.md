@@ -3,7 +3,6 @@
 **Author** Amir Hastor  
 **Date** 24 December 2026  
 **Notebook** [Kaggle training and Sarajevo fine-tuning](../training/Pothole_detection_YOLOv8_v2.ipynb)  
-**Results** [Comparison figures (PDF)](YOLOv8_comparison.pdf) · [Combined measurements (CSV)](data/yolov8_comparison.csv)
 
 **Version 2 found 46 of 60 Sarajevo potholes** at the confidence threshold selected by validation F1. [Version 1](YOLOV8_V1.md) found 38 and [Armin’s Fine-tuning V2](FINE_TUNING_V2.md) found 42. The extra coverage came with more false detections. At a fixed 25% confidence, Armin’s model had the highest recall.
 
@@ -18,9 +17,9 @@ Version 1 mixed Kaggle and Sarajevo images from the first epoch. Version 2 start
 
 | Training stage | Resolution | Batch | Epochs completed | Best logged validation mAP50–95 | Peak epoch |
 |---|---:|---:|---:|---:|---:|
-| [Kaggle](data/yolov8_v2/kaggle_yolov8s.csv) | 640 | 4 | 100/100 | 49.02% | 92 |
-| [Sarajevo Stage 1](data/yolov8_v2/sarajevo_stage1.csv) | 960 | 2 | 28/50 | 16.31% | 13 |
-| [Sarajevo Stage 2](data/yolov8_v2/sarajevo_stage2.csv) | 960 | 2 | 10/20 | 16.50% | 2 |
+| Kaggle | 640 | 4 | 100/100 | 49.02% | 92 |
+| Sarajevo Stage 1 | 960 | 2 | 28/50 | 16.31% | 13 |
+| Sarajevo Stage 2 | 960 | 2 | 10/20 | 16.50% | 2 |
 
 Stage 1 froze the first ten layers and used AdamW with an initial learning rate of 0.0002 and mosaic probability 0.5. Stage 2 unfroze the model, lowered the learning rate to 0.00005 and disabled mosaic.
 
@@ -28,7 +27,7 @@ Stage 1 froze the first ten layers and used AdamW with an initial learning rate 
 
 ### Checkpoint selection
 
-The [separate validation pass](data/yolov8_v2/stage_validation.csv) ranked the saved checkpoints differently from the peak training logs. Stage 1 scored 32.49% mAP50 and 16.00% mAP50–95. Stage 2 scored 31.80% and 14.99%. The notebook selected **Stage 1** by validation mAP50–95 and copied its weights to `runs/yolov8_v2/selected/best.pt`.
+The separate validation pass ranked the saved checkpoints differently from the peak training logs. Stage 1 scored 32.49% mAP50 and 16.00% mAP50–95. Stage 2 scored 31.80% and 14.99%. The notebook selected **Stage 1** by validation mAP50–95 and copied its weights to `runs/yolov8_v2/selected/best.pt`.
 
 ## Kaggle test before local fine-tuning
 
@@ -82,4 +81,4 @@ Training resolution, batch size and local adaptation differed across runs. The c
 
 ## Experiment files
 
-[Notebook results](data/yolov8_v2/test_comparison.csv) · [Per-photo counts](data/yolov8_v2/test_photos.csv) · [Road sections](data/yolov8_v2/test_sections.csv) · [Fine validation sweep](data/yolov8_v2/fine_validation.csv) · [Fine test results](data/yolov8_v2/fine_test.csv) · [Version 1 follow-up](data/yolov8_v1/fine_test.csv)
+The experiment archive contains the CSV results and PDF figures.

@@ -3,7 +3,7 @@
 **Author** Amir Hastor  
 **Date** 24 December 2026
 
-[Training notebook](../training/Pothole_detection_YOLOv8_v1.ipynb) · [Five figures in PDF](YOLOv8_V1_results.pdf) · [Verified metrics](data/yolov8_v1/verified_metrics.csv)
+[Training notebook](../training/Pothole_detection_YOLOv8_v1.ipynb) ·
 
 YOLOv8 V1 found three more annotated potholes than V3 on Kaggle at 25% confidence. On Sarajevo roads, Fine-tuning V2 found **10 more potholes at 960 px with the same 34 incorrect boxes**. Of those ten additional matches, seven came from the apartments section.
 
@@ -32,7 +32,7 @@ Precision, recall, F1 and F2 use confidence 0.25 and one-to-one matching at IoU 
 
 ## Confusion matrices
 
-The box counts below come directly from the [per-photo records](data/yolov8_v1/test_photos.csv). In descending confidence order, each prediction can match one remaining annotation. Unmatched predictions include duplicates and incorrectly located boxes. Unmatched annotations are misses. There is no fixed number of possible background boxes, so true negatives are undefined at this level.
+The box counts below come directly from the per-photo records. In descending confidence order, each prediction can match one remaining annotation. Unmatched predictions include duplicates and incorrectly located boxes. Unmatched annotations are misses. There is no fixed number of possible background boxes, so true negatives are undefined at this level.
 
 ![Detection confusion matrices for both datasets](images/yolov8_v1/detection_matrix.png)
 
@@ -61,7 +61,7 @@ At the same 80% recall, FT2 at 640 px produced **105 fewer incorrect boxes** tha
 
 ![Correct boxes by Sarajevo road section](images/yolov8_v1/sections.png)
 
-At 640 px, YOLOv8 V1 missed 21 of 30 annotations in `apartments` and eight of 12 in `brick`. Together these sections accounted for 29 of 38 misses. Increasing resolution recovered three annotations overall, with no gain in `apartments`. The [section table](data/yolov8_v1/test_sections.csv) covers every evaluated threshold.
+At 640 px, YOLOv8 V1 missed 21 of 30 annotations in `apartments` and eight of 12 in `brick`. Together these sections accounted for 29 of 38 misses. Increasing resolution recovered three annotations overall, with no gain in `apartments`. The section table covers every evaluated threshold.
 
 **Conclusion.** Fine-tuning V2 remains the stronger Sarajevo reference. YOLOv8 V1 changed architecture, training sequence, batch size and training resolution together. These results cannot isolate the cause of the difference. The [Version 2 comparison](YOLOV8_V2.md#sarajevo-comparison) measures the staged approach on the same test files. A follow-up sweep at 960 px selected 0.154 by validation F1. It retained 38 matches and reduced incorrect boxes from 59 to 56 compared with 0.15.
 
@@ -69,4 +69,4 @@ The public split retains the [known cross-split duplicates](IMPLEMENTATION_WORKF
 
 ## Experiment files
 
-[Training history](data/yolov8_v1/training_history.csv) · [Validation threshold sweep](data/yolov8_v1/validation_thresholds.csv) · [Selected settings](data/yolov8_v1/selection.json) · [Original test summary](data/yolov8_v1/test_comparison.csv)
+The experiment archive contains the CSV results and PDF figures.

@@ -23,3 +23,6 @@ runs/
 /209_Sarajevo_photos_with_annotations/
 /Armins_new_models_from_finetuning_v2_weights/
 /best_model_armin.pt
+
+/docs/data/
+/docs/*.pdf
