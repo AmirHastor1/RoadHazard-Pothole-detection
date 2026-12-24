@@ -32,7 +32,7 @@ The task is hard because potholes are often small and far from the camera, light
 | Dataset | Description | Role in the project |
 | --- | --- | --- |
 | Kaggle Potholes Detection [7] | About 2,000 photos with one class (pothole), already in YOLO format | Training and evaluating the models |
-| Own photos from Kanton Sarajevo | Road photos taken by the team ([Google Drive](https://drive.google.com/drive/folders/15MejucQEyMaKB0qGGtpG69T9qI7hT4q6?usp=sharing)) | Checking the model on local roads |
+| Own photos from Kanton Sarajevo | Road photos taken by the team ([Google Drive](https://drive.google.com/drive/folders/1SxX-tdxKzlUZd1wmjlcispqJCvmiWaoN?usp=sharing)) | Checking the model on local roads |
 
 The Kaggle dataset is split into training (1,423 images), validation (396) and test (158). The test set is never used during training, so it gives an honest estimate of accuracy on new images. Before training, images that YOLO could not read were repaired, so that no image was lost.
 
