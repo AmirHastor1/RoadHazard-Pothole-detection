@@ -7,7 +7,7 @@ Results of the model trained on the public Kaggle dataset, then fine-tuned on th
 1. [Kaggle dataset](#part-1-kaggle-dataset)
    - [Training runs](#training-runs) · [Metrics](#metrics) · [Training progress](#training-progress) · [Confusion matrices](#confusion-matrices)
 2. [Sarajevo photos (Fine-tuning V2)](#part-2-sarajevo-photos-fine-tuning-v2)
-   - [Comparison](#comparison-on-the-sarajevo-test-set) · [Training curves](#training-curves-fine-tuning-v2) · [Confidence threshold](#choosing-the-confidence-threshold) · [Confusion matrices](#confusion-matrices-1) · [Road sections](#results-per-road-section)
+   - [Comparison](#comparison-on-the-sarajevo-test-set) · [Training curves](#training-curves-fine-tuning-v2) · [Confidence threshold](#choosing-the-confidence-threshold) · [Confusion matrices](#confusion-matrices-1) · [Road sections](#results-per-road-section) · [Size classification](#pothole-size-classification-fine-tuning-v2)
 3. [YOLOv8 comparison](#part-3-yolov8-comparison)
    - [Kaggle test set](#kaggle-test-set) · [Sarajevo test set](#sarajevo-test-set)
 4. [Final results](#final-results)
@@ -81,15 +81,18 @@ Fine-tuning V2 **doubled the number of potholes found** and has the best overall
 
 ### Training curves (Fine-tuning V2)
 
-All charts from here to the end of Part 2 show **Fine-tuning V2** only. These curves were saved by Ultralytics during its training, with metrics measured on the Sarajevo validation photos.
+All charts from here to the end of Part 2 show **Fine-tuning V2** (Stage 1) only. These curves were saved by Ultralytics during training at `960 px` (`batch=8`, first 10 backbone layers frozen, `lr0=2e-4`), with metrics measured on the 33 Sarajevo validation photos.
 
 ![Fine-tuning V2 training curves](images/results/fine_tuning_v2/ultralytics_results.svg)
 
-The best result came at epoch 7. After that the model started to overfit the small training set, and training stopped at epoch 22.
+- **Stage 1 (`freeze=10`):** validation metrics climbed cleanly to **epoch 7** (validation mAP50 **32.1%** on the PR curve / 30.8% fused, mAP50-95 **15.7%**), avoiding the epoch-1 collapse seen in Fine-tuning V1. After epoch 7 the model began to overfit the 109 training photos, and early stopping ended Stage 1 at **epoch 22** (4.14 min on T4).
+- **Stage 2 (`freeze=0`, `lr0=5e-5`):** unfreezing the full network immediately peaked at epoch 1 with lower validation mAP50-95 (15.4% vs. 15.7%), so the automatic validation gate kept **Stage 1**.
 
 | Precision–recall curve (Fine-tuning V2) | F1 vs. confidence (Fine-tuning V2) |
 | --- | --- |
 | ![Precision-recall curve](images/results/fine_tuning_v2/ultralytics_BoxPR_curve.svg) | ![F1 vs confidence](images/results/fine_tuning_v2/ultralytics_BoxF1_curve.svg) |
+
+On the validation curves, Ultralytics' PR curve reaches **32.1% mAP50** and the F1 curve peaks at **39.9%** around confidence **0.335** (the separate greedy IoU ≥ 0.50 sweep below tests finer thresholds down to 0.05 to favour recall).
 
 ### Choosing the confidence threshold
 
@@ -116,6 +119,23 @@ At 0.11 the model finds almost 8 of 10 potholes, but makes two incorrect boxes f
 ![Potholes found per road section](images/results/fine_tuning_v2/recall_by_section.png)
 
 Every pothole was found in four sections. Most misses are in `apartments` and `brick`, where potholes are small or blend into the road texture. Both improved on Fine-tuning V1: `apartments` from 5 to 14 of 30, `brick` from 1 to 4 of 12.
+
+### Pothole size classification (Fine-tuning V2)
+
+To validate severity grading (**Small, Medium, Large, Critical**) on the 34 test potholes correctly localized by Fine-tuning V2 at `conf=0.25` (IoU ≥ 0.50), predicted boxes were classified using the Sarajevo Phase 1 area-share cutoffs (`0.304% / 0.740% / 1.439%`, matching `annotation-editor/editor.py`) and compared against the ground-truth boxes. Because no manual `<pothole_size>` XML labels were included in the exported test split, ground-truth size classes were computed from the human-drawn YOLO `.txt` boxes (measuring how accurately predicted box geometry preserves the severity tier); predicted Pascal VOC `.xml` files with `<pothole_size>` tags were also exported for direct review in the Annotation Editor.
+
+![Size classification confusion matrix (Fine-tuning V2)](images/results/fine_tuning_v2/size_confusion_matrix.png)
+
+| Size class | Support | Predicted | Correct | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Small | 8 | 11 | 7 | 63.6% | 87.5% | 73.7% |
+| Medium | 23 | 20 | 18 | 90.0% | 78.3% | 83.7% |
+| Large | 3 | 3 | 2 | 66.7% | 66.7% | 66.7% |
+| Critical | 0 | 0 | 0 | — | — | — |
+
+- **Exact size-class accuracy:** **79.4%** (27 of 34 matched potholes), with **74.7% macro-F1** across the three present classes.
+- **Within ±1 size class:** **100.0%** (34 of 34) — no matched pothole was misclassified by more than one severity tier (mean absolute tier error: **0.21 classes**).
+- The small bias leans slightly conservative (4 of 7 errors placed a Medium pothole into Small, reflecting slightly tighter predicted boxes around faint edges). Real-world centimetre accuracy still requires tape-measure validation (Phase 2) or manual `<pothole_size>` XML ground truth.
 
 ## Part 3. YOLOv8 comparison
 
@@ -174,7 +194,7 @@ Adapting V3 to 209 Sarajevo photos cut false boxes from 58 to 10. Correcting the
 
 **Fine-tuning V2: best balance on Sarajevo roads**
 
-Training at 960 px with the first layers frozen **doubled the potholes found to 34 of 60**, with the best F1. At a threshold chosen on validation it finds 42 of 60.
+Training at 960 px with the first layers frozen **doubled the potholes found to 34 of 60**, with the best F1. At a threshold chosen on validation it finds 42 of 60. On the 34 matched test potholes at 25% confidence, Phase 1 size classification achieved **79.4% exact accuracy** and **100% within ±1 severity class** (macro-F1 74.7%).
 
 **Recall optimization: more found, more false alarms**
 

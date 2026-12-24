@@ -84,6 +84,22 @@ Recorded from `FT2_yolo26s_s960_f10` on Google Colab Tesla T4 (2026-12-23, Ultra
 | `taxi` | 7 | 6 | **6** (100.0%) | 6 (100.0%) | 6 (100.0%) | — |
 | `taxi-parking` | 5 | 1 | **1** (100.0%) | 1 (100.0%) | 1 (100.0%) | — |
 
+### Size classification validation on matched test potholes (Section 7, `conf=0.25`)
+
+Evaluated on the 34 matched (`TP`, IoU ≥ 0.50) test potholes using the Sarajevo Phase 1 area-share thresholds (`0.304% / 0.740% / 1.439%`; GT from YOLO `.txt` boxes since no manual XML size labels were supplied yet):
+
+![Size classification confusion matrix](images/results/fine_tuning_v2/size_confusion_matrix.png)
+
+| Size class | Support | Predicted | Correct | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Small | 8 | 11 | 7 | 63.6% | 87.5% | 73.7% |
+| Medium | 23 | 20 | 18 | 90.0% | 78.3% | 83.7% |
+| Large | 3 | 3 | 2 | 66.7% | 66.7% | 66.7% |
+| Critical | 0 | 0 | 0 | — | — | — |
+
+- **Exact accuracy:** **79.4%** (27/34) | **Within ±1 class:** **100.0%** (34/34) | **Macro-F1 (present classes):** **74.7%** | **Mean abs tier error:** **0.21 classes**.
+- Predicted Pascal VOC `.xml` files (`pred_xmls/`, 67 files) were also exported to Drive for direct inspection in `annotation-editor/`.
+
 ### Key findings from Fine-tuning V2 (2026-12-23)
 
 - **Best overall Sarajevo detector so far:** Stage 1 (`FT2_yolo26s_s960_f10`) raised test **mAP@50** from 42.71% to **45.53% (+2.82 pp)** and **mAP@50–95** from 16.13% to **18.95% (+2.82 pp)** over Fine-tuning V1 Model D.
@@ -102,4 +118,4 @@ Recorded from `FT2_yolo26s_s960_f10` on Google Colab Tesla T4 (2026-12-23, Ultra
    - simply run all cells and upload `sarajevo_revised_originals.zip` when cell 2 prompts you (it will also cache a copy on your Drive automatically).
 4. Your V3 weights are picked up automatically from `MyDrive/Sarajevo_Potholes/runs/V3_yolo26s_e100_640_ft1/weights/best.pt`.
 5. Run all cells (~8–12 minutes total on T4). All checkpoints, plots, and `compare_v2.json` are backed up automatically to `MyDrive/Sarajevo_Potholes/runs/FT2_yolo26s_s960_f10_s1/` (and `_s2/`).
-6. Paste the printed test tables, validation threshold sweep, and per-road-section breakdown back to update Section 4 and add **Section 10 (Armin — Fine-tuning V2)** to [`docs/IMPLEMENTATION_WORKFLOW.md`](IMPLEMENTATION_WORKFLOW.md).
+6. **Standalone size-classification validation (Section 7):** you can run **only** Cell 1 (`pip install`) and **Section 7** (without re-training!) to classify matched test potholes into `Small / Medium / Large / Critical`. It automatically reads `<pothole_size>` and `<car_perspective>` from Annotation Editor Pascal VOC `.xml` files if present (or via `UPLOAD_XML_ZIP = True`), falls back to Sarajevo Phase 1 thresholds (`0.304% / 0.740% / 1.439%`) on YOLO `.txt` labels otherwise, and exports a 4×4 confusion matrix (`size_confusion_matrix.png`), `size_validation.csv`, and predicted Pascal VOC XMLs (`pred_xmls/`) to `MyDrive/Sarajevo_Potholes/runs/FT2_yolo26s_s960_f10_stage1/`.
