@@ -4,6 +4,8 @@
 
 Team: Amir Hastor, Emina Sirbubalo, Amer Mujalo, Armin Begić
 
+Project journal: [Google_Docs](https://docs.google.com/document/d/1_OgQjzoGcBOIHnUtnlJXDWU63KY9wT9o/edit?usp=sharing&ouid=109065811350450648840&rtpof=true&sd=true)
+
 ## 1. Task
 
 The goal of the project is a model that takes a photo of a road and **finds every pothole and marks where it is**.
