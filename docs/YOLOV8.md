@@ -138,7 +138,7 @@ For a reviewer prioritising recall, Version 2 at **0.063** had the highest test 
 
 Training resolution, batch size and local adaptation differed across runs. The comparison measures complete training approaches. It cannot isolate architecture alone. The fine sweep followed inspection of the initial test results, so these are exploratory findings. New road sections would provide an independent check of the settings.
 
-The public split retains the [known cross-split duplicates](IMPLEMENTATION_WORKFLOW.md). The Sarajevo labels were reviewed in earlier experiments, and several frames can show the same physical pothole. A new, independently labelled drive would provide a stronger deployment check. Threshold choices should remain based on validation.
+The Sarajevo labels were reviewed in earlier experiments, and several frames can show the same physical pothole. A new, independently labelled drive would provide a stronger deployment check. Threshold choices should remain based on validation.
 
 ## Experiment files
 

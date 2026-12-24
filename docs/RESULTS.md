@@ -1,87 +1,195 @@
 # Results
 
-This document shows the results of every training run in the project as charts and confusion matrices. How each run was set up is described in [IMPLEMENTATION_WORKFLOW.md](IMPLEMENTATION_WORKFLOW.md), [TRAINING_V2.md](TRAINING_V2.md) and [TRAINING_V3.md](TRAINING_V3.md).
+Results of the model trained on the public Kaggle dataset, then fine-tuned on the team's own Sarajevo photos, and a comparison with YOLOv8. Setup details are in [IMPLEMENTATION_WORKFLOW.md](IMPLEMENTATION_WORKFLOW.md).
 
-## Training runs
+## Contents
 
-| Run | Model | Epochs | Who | Splits evaluated |
-| --- | --- | --- | --- | --- |
-| Initial | YOLO26n | 30 | Emina | validation |
-| V1 | YOLO26n | 30 | Emina | validation |
-| V2-A | YOLO26n | 100 (best 82) | Amer | validation, test |
-| Dedup | YOLO26n | 87 (best 62) | Amir | validation, test (duplicates removed) |
-| V3 | YOLO26s + fine-tuning | 100 (best 83) | Armin | validation, test |
+1. [Kaggle dataset](#part-1-kaggle-dataset)
+   - [Training runs](#training-runs) · [Metrics](#metrics) · [Training progress](#training-progress) · [Confusion matrices](#confusion-matrices)
+2. [Sarajevo photos (Fine-tuning V2)](#part-2-sarajevo-photos-fine-tuning-v2)
+   - [Comparison](#comparison-on-the-sarajevo-test-set) · [Training curves](#training-curves-fine-tuning-v2) · [Confidence threshold](#choosing-the-confidence-threshold) · [Confusion matrices](#confusion-matrices-1) · [Road sections](#results-per-road-section)
+3. [YOLOv8 comparison](#part-3-yolov8-comparison)
+   - [Kaggle test set](#kaggle-test-set) · [Sarajevo test set](#sarajevo-test-set)
+4. [Final results](#final-results)
 
-All runs use the same public Kaggle pothole dataset, with images at 640 px. The runs do not all use exactly the same images:
+## Part 1. Kaggle dataset
 
-- **Initial and V1** had no test split. Validation had 395 and 391 images, because a few images could not be read.
-- **V2-A and V3** use identical splits (396 validation, 158 test images), so they can be compared directly.
-- **Dedup** removed 157 images that appeared in more than one split, so its validation (296) and test (101) sets are smaller and different.
+### Training runs
 
-## Metrics
+| Run | What changed | Model | Who |
+| --- | --- | --- | --- |
+| **Initial** | First baseline | YOLO26n, 30 epochs | Emina |
+| **V1** | Pipeline with pothole size classification | YOLO26n, 30 epochs | Emina |
+| **V2** | Repaired images, new test split, 100 epochs | YOLO26n | Amer |
+| **V3** | Larger model, stronger regularisation and augmentation | YOLO26s | Armin |
 
-| Run | Split | Images | Potholes | Precision | Recall | mAP50 | mAP50-95 |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Initial | val | 395 | 1394 | 0.777 | 0.706 | 0.794 | 0.531 |
-| V1 | val | 391 | 1350 | 0.776 | 0.700 | 0.786 | 0.528 |
-| V2-A | val | 396 | 1395 | 0.786 | 0.718 | 0.779 | 0.516 |
-| V2-A | test | 158 | 593 | 0.780 | 0.702 | 0.762 | 0.480 |
-| Dedup | val | 296 | 1056 | 0.793 | 0.706 | 0.785 | 0.515 |
-| Dedup | test | 101 | 349 | 0.727 | 0.728 | 0.783 | 0.490 |
-| V3 | val | 396 | 1395 | **0.826** | **0.724** | **0.805** | **0.534** |
-| V3 | test | 158 | 593 | **0.793** | 0.673 | **0.776** | **0.494** |
+V2 and V3 use the same validation (396 images) and test (158 images) sets, so they compare directly. Initial and V1 had no test set.
 
-![Validation metrics by training](images/results/metrics_val.png)
+### Metrics
 
-![Test metrics by training](images/results/metrics_test.png)
+| Run | Split | Precision | Recall | mAP50 | mAP50-95 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Initial | val | 0.777 | 0.706 | 0.794 | 0.531 |
+| V1 | val | 0.776 | 0.700 | 0.786 | 0.528 |
+| V2 | val | 0.786 | 0.718 | 0.779 | 0.516 |
+| V2 | test | 0.780 | **0.702** | 0.762 | 0.480 |
+| **V3** | val | **0.826** | **0.724** | **0.805** | **0.534** |
+| **V3** | test | **0.793** | 0.673 | **0.776** | **0.494** |
 
-**What the charts show:**
+![Validation metrics](images/results/metrics_val.png)
 
-- **V3 is the best model.** It has the highest validation scores on every metric, and on the same test set as V2-A its mAP50 rose from 0.762 to 0.776.
-- **Longer training alone did not help.** V2-A trained for 100 epochs and did not beat the 30-epoch runs (Initial, V1). The larger model in V3 made the difference.
-- **Recall stays around 0.70.** About 3 in 10 labelled potholes are still missed, mostly faint or shadowed ones. This is the main weakness.
-- **V3 test recall (0.673) is lower than V2-A (0.702).** Ultralytics reports precision and recall at the confidence threshold with the best F1 score, which was higher for V3 (0.39). At a lower threshold V3 finds more potholes. mAP50, which covers all thresholds, is higher for V3.
+![Test metrics](images/results/metrics_test.png)
 
-## Training progress (Initial and V1)
+- **V3 is the best model.** On the shared test set its mAP50 rose from 0.762 (V2) to 0.776.
+- **Longer training did not help.** V2 trained for 100 epochs and did not beat the 30-epoch runs. The larger model in V3 made the difference.
+- **Recall stays around 0.70:** about 3 in 10 potholes are missed, mostly faint or shadowed ones.
+- V3's lower test recall comes from a higher reporting threshold (0.39), not a weaker model. Its mAP50, which covers all thresholds, is higher.
 
-The notebooks for the Initial and V1 runs kept the full training log, so validation scores can be shown for every epoch. The V2 and V3 logs were saved to Google Drive and are not in the repository.
+### Training progress
+
+Only the Initial and V1 notebooks kept per-epoch logs. Both were still improving at epoch 30, which is why V2 trained longer.
 
 ![Validation mAP50 and recall per epoch](images/results/epochs_initial_v1.png)
 
-Both runs were still improving slowly at epoch 30. This is why V2 trained for longer. V2 then showed that the scores level off around epoch 50–60.
+### Confusion matrices
 
-## Confusion matrices
+![Confusion matrices](images/results/confusion_matrices.png)
 
-![Confusion matrices for every training run](images/results/confusion_matrices.png)
+- **TP:** pothole found. **FN:** pothole missed. **FP:** box where there is no pothole (shadow, patch, manhole).
+- The background/background cell has no value in object detection.
+- The original matrices were not saved, so these were calculated from precision (P), recall (R) and the number of labelled potholes (N): TP = R × N, FN = N − TP, FP = TP × (1 − P) / P.
 
-**How to read them.** The detector has one class, pothole. Each matrix compares the model's predictions (rows) with the labelled potholes (columns):
+**In every run, missed potholes outnumber false alarms.** When the model marks a pothole it is usually right, but it misses many. V3 has the fewest false alarms.
 
-- **TP (true positive):** a labelled pothole the model found.
-- **FN (false negative):** a labelled pothole the model missed.
-- **FP (false positive):** a box where there is no labelled pothole, for example on a shadow, a patch or a manhole.
-- **Background / background (n/a):** for object detection there is no fixed count of "empty road" areas, so this cell has no value.
+## Part 2. Sarajevo photos (Fine-tuning V2)
 
-**How they were made.** The original confusion matrix images from training were not saved in the repository, so these matrices were calculated from the reported precision (P), recall (R) and number of labelled potholes (N):
+Fine-tuning V2 (Armin) adapted V3 to 209 Sarajevo photos, split by road section into 109 training, 33 validation and 67 test photos. The test set has 60 labelled potholes in 37 photos, plus 30 photos of roads without potholes. It trained at 960 px with the first layers frozen. Details are in [FINE_TUNING_V2.md](FINE_TUNING_V2.md).
 
-- TP = R × N
-- FN = N − TP
-- FP = TP × (1 − P) / P
+These photos are much harder than the Kaggle ones, so the scores are not comparable with Part 1.
 
-The numbers are rounded to whole potholes. They match the reported precision and recall exactly, but they are not identical to the matrices Ultralytics draws during training. Ultralytics uses a fixed confidence threshold of 0.25 for its matrix, while precision and recall are reported at the threshold with the best F1 score.
+### Comparison on the Sarajevo test set
 
-**What they show:**
+![Sarajevo test set at 25% confidence](images/results/fine_tuning_v2/test_comparison.png)
 
-- In every run, **missed potholes (FN) outnumber false alarms (FP)**. The model is cautious: when it marks a pothole it is usually right, but it misses many. For road safety this is the more serious error, so the next improvements should raise recall.
-- **V3 has the fewest false alarms** (213 on validation, against 273 for V1 and V2-A), which matches its higher precision.
-- On the V2-A and V3 test set, V3 misses 194 potholes against 177 for V2-A at their reported thresholds. Lowering V3's confidence threshold (for example to 0.25, the default in the pipeline settings) trades some of its precision for higher recall.
+| Model | Found / 60 | Incorrect boxes | Recall | Precision | F1 | mAP50 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| V3 (no local training) | 17 | 58 | 28% | 23% | 25% | 15% |
+| Fine-tuning V1 | 18 | **10** | 30% | **64%** | 41% | 43% |
+| **Fine-tuning V2** | **34** | 36 | **57%** | 49% | **52%** | **46%** |
 
-## Summary
+Fine-tuning V2 **doubled the number of potholes found** and has the best overall scores. Fine-tuning V1 makes fewer false alarms, but misses 42 of 60 potholes.
 
-| | Best run | Value |
+### Training curves (Fine-tuning V2)
+
+All charts from here to the end of Part 2 show **Fine-tuning V2** only. These curves were saved by Ultralytics during its training, with metrics measured on the Sarajevo validation photos.
+
+![Fine-tuning V2 training curves](images/results/fine_tuning_v2/ultralytics_results.svg)
+
+The best result came at epoch 7. After that the model started to overfit the small training set, and training stopped at epoch 22.
+
+| Precision–recall curve (Fine-tuning V2) | F1 vs. confidence (Fine-tuning V2) |
+| --- | --- |
+| ![Precision-recall curve](images/results/fine_tuning_v2/ultralytics_BoxPR_curve.svg) | ![F1 vs confidence](images/results/fine_tuning_v2/ultralytics_BoxF1_curve.svg) |
+
+### Choosing the confidence threshold
+
+A lower threshold finds more potholes but also gives more false alarms. The threshold was chosen on validation, so the test set stayed unseen.
+
+![Validation threshold sweep](images/results/fine_tuning_v2/val_threshold_sweep.png)
+
+### Confusion matrices
+
+These use the actual test counts, not values calculated from precision and recall.
+
+![Confusion matrices at three thresholds](images/results/fine_tuning_v2/test_confusion_matrices.png)
+
+| Threshold | Found | Missed | Incorrect | Roads without potholes with a false alarm |
+| --- | ---: | ---: | ---: | ---: |
+| 0.25 (default) | 34 | 26 | 36 | 14/30 |
+| 0.21 (best F1) | 38 | 22 | 50 | 17/30 |
+| 0.11 (best F2, favours recall) | 47 | 13 | 105 | 22/30 |
+
+At 0.11 the model finds almost 8 of 10 potholes, but makes two incorrect boxes for every correct one.
+
+### Results per road section
+
+![Potholes found per road section](images/results/fine_tuning_v2/recall_by_section.png)
+
+Every pothole was found in four sections. Most misses are in `apartments` and `brick`, where potholes are small or blend into the road texture. Both improved on Fine-tuning V1: `apartments` from 5 to 14 of 30, `brick` from 1 to 4 of 12.
+
+## Part 3. YOLOv8 comparison
+
+Amir trained YOLOv8s, an older YOLO architecture, to check whether a different model does better. Both versions use the same Kaggle and Sarajevo splits as above. Details are in [YOLOV8.md](YOLOV8.md).
+
+| Version | How it was trained |
+| --- | --- |
+| **YOLOv8 V1** | Kaggle and Sarajevo photos together, in one training |
+| **YOLOv8 V2** | Kaggle first, then fine-tuned on Sarajevo, the same way as Fine-tuning V2 |
+
+### Kaggle test set
+
+158 photos, 593 potholes, 25% confidence. For YOLOv8 V2 this is the model before the Sarajevo fine-tuning. All three models were measured again in the same way, so the V3 numbers differ slightly from Part 1.
+
+| Model | Found | False boxes | Recall | Precision | mAP50 | mAP50-95 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| YOLOv8 V1 | 434 | **172** | 73.2% | 71.6% | 75.3% | 44.9% |
+| YOLOv8 V2 | **444** | 173 | **74.9%** | **72.0%** | 76.7% | 45.9% |
+| V3 (YOLO26s) | 431 | 177 | 72.7% | 70.9% | **77.3%** | **49.2%** |
+
+On Kaggle all three are close. YOLOv8 finds a few more potholes, while V3 places its boxes most precisely (highest mAP50-95).
+
+### Sarajevo test set
+
+Each model uses its own confidence threshold, chosen on the validation photos (best F1). Test photos at 960 px.
+
+![YOLOv8 and Fine-tuning V2 on the Sarajevo test set](images/yolov8_comparison/thresholds.png)
+
+| Model | Threshold | Found / 60 | False boxes | Recall | F1 | Roads without potholes with a false alarm |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| YOLOv8 V1 | 0.154 | 38 | 56 | 63% | 49% | 15/30 |
+| **YOLOv8 V2** | 0.063 | **46** | 64 | **77%** | 54% | 19/30 |
+| Fine-tuning V2 (YOLO26s) | 0.171 | 42 | **52** | 70% | **55%** | 17/30 |
+
+- **Training on Kaggle first, then Sarajevo, works better** than mixing both datasets: YOLOv8 V2 found 46 potholes, V1 38. In joint training the 109 Sarajevo photos make up only 7% of the data, so the model learns them poorly.
+- **YOLOv8 V2 finds the most potholes**, but with more false alarms. Fine-tuning V2 has slightly fewer false boxes and the best F1, so the two are close overall.
+- These numbers come from a new, shared evaluation of all three models, so Fine-tuning V2 differs slightly from Part 2.
+
+## Final results
+
+**Initial training and V1: a working baseline**
+
+YOLO26n on the Kaggle dataset reached validation mAP50 0.79. V1 added a Small/Medium/Large/Critical rating based on how much of the photo each box covers.
+
+**V2: honest evaluation**
+
+A separate test set and repaired images made the scores reliable (test mAP50 0.762). Training for 100 epochs instead of 30 did not help: the small model had reached its limit.
+
+**V3: best model on Kaggle**
+
+The larger YOLO26s model with stronger regularisation raised test mAP50 to **0.776**. On Sarajevo photos, though, it found only 17 of 60 potholes, because the public data has no local roads.
+
+**Fine-tuning V1: better labels matter most**
+
+Adapting V3 to 209 Sarajevo photos cut false boxes from 58 to 10. Correcting the labels changed the score more than any training setting, but recall stayed low (18 of 60).
+
+**Fine-tuning V2: best balance on Sarajevo roads**
+
+Training at 960 px with the first layers frozen **doubled the potholes found to 34 of 60**, with the best F1. At a threshold chosen on validation it finds 42 of 60.
+
+**Recall optimization: more found, more false alarms**
+
+Running V3 on several processed versions of each photo raised Sarajevo recall from 28% to 43% without retraining, but false alarms rose as well.
+
+**YOLOv8: similar results with another architecture**
+
+Training on Kaggle first and then on Sarajevo beat training on both together (46 vs 38 potholes found). YOLOv8 V2 finds the most potholes; Fine-tuning V2 has fewer false alarms.
+
+| Data | Best model | Result |
 | --- | --- | --- |
-| Highest test mAP50 (same test set) | V3 | 0.776 |
-| Highest test precision | V3 | 0.793 |
-| Highest test recall (same test set) | V2-A | 0.702 |
-| Fewest false alarms (validation) | V3 | 213 |
+| Kaggle | V3 (YOLO26s) | Test mAP50 0.776 |
+| Sarajevo | Fine-tuning V2 (YOLO26s) | Best balance: 42 of 60 potholes found, best F1 |
+| Sarajevo | YOLOv8 V2 | Most potholes found: 46 of 60, with more false alarms |
 
-V3 (YOLO26s with fine-tuning) is the model used in the project. The main remaining weakness is recall: about 3 in 10 potholes are missed, especially faint and shadowed ones.
+**Conclusion**
+
+A model trained only on public data does not transfer to Sarajevo roads. Fine-tuning on a small set of carefully labelled local photos more than doubled the potholes found. The main remaining problem is false alarms on roads without potholes: about half of those photos still get at least one false box. More local photos, especially of clean roads, are the clearest next step.

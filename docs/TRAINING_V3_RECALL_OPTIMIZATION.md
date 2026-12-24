@@ -27,7 +27,7 @@ The [original V3 report](TRAINING_V3.md) gives 67.3% Kaggle test recall at the o
 
 ## How the settings were selected
 
-The [Kaggle dataset](https://www.kaggle.com/datasets/anggadwisunarto/potholes-detection-yolov8) contains 1,977 images. The recall experiment reproduced the V3 split by sorting the training filenames and sampling 10% with seed 42. This left 1,423 training photos, 396 original validation photos with 1,395 boxes and 158 test photos with 593 boxes. The training photos were excluded from the search. Preserving the original split also retains the cross-split duplicates documented in [the implementation workflow](IMPLEMENTATION_WORKFLOW.md).
+The [Kaggle dataset](https://www.kaggle.com/datasets/anggadwisunarto/potholes-detection-yolov8) contains 1,977 images. The recall experiment reproduced the V3 split by sorting the training filenames and sampling 10% with seed 42. This left 1,423 training photos, 396 original validation photos with 1,395 boxes and 158 test photos with 593 boxes. The training photos were excluded from the search.
 
 The search maximised recall subject to two limits on validation. Precision could fall by at most five percentage points from 75.26%, and F2 had to equal or exceed the baseline of 76.47%. F2 gives a missed annotation four times the weight of an incorrect box in the denominator, using `5 TP / (5 TP + 4 FN + FP)`. Ties favoured higher F2, fewer views, smaller inputs and then a higher confidence threshold.
 

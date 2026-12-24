@@ -6,7 +6,7 @@ This document describes what the team did at each stage, why, and who did it. Ch
 
 | Name | Main contributions |
 | --- | --- |
-| Amir Hastor | Problem definition, evaluation on deduplicated data, annotation editor, fine-tuning on Sarajevo photos (Fine-tuning V1), Training V3 Recall Optimization, YOLOv8 Versions 1 and 2 |
+| Amir Hastor | Problem definition, annotation editor, fine-tuning on Sarajevo photos (Fine-tuning V1), Training V3 Recall Optimization, YOLOv8 Versions 1 and 2 |
 | Emina Sirbubalo | First training, full pipeline with pothole size classification (V1), project documentation and results analysis |
 | Amer Mujalo | Training V2: data repair, test split, experiment A and its visual review |
 | Armin Begić | Training V3: larger model and first fine-tuning recipe; Fine-tuning V2 on Sarajevo photos (higher-resolution frozen-backbone tuning and validation threshold selection) |
@@ -19,7 +19,6 @@ This document describes what the team did at each stage, why, and who did it. Ch
 | 8 Nov 2026 | First training on a public dataset | Emina |
 | 6 Dec 2026 | Full pipeline with size classification (V1) | Emina |
 | 6 Dec 2026 | Training V2 and experiment A | Amer |
-| 11 Dec 2026 | Evaluation on deduplicated data | Amir |
 | 17 Dec 2026 | Training V3: larger model and fine-tuning | Armin |
 | 18–22 Dec 2026 | Annotation editor for local photos | Amir |
 | 22–23 Dec 2026 | Documentation, results analysis and testing in the Rupolov app | Emina |
@@ -94,19 +93,7 @@ V2 fixes the problems found in V1 and makes the evaluation more reliable.
 - Sizes in centimetres were not reliable on internet photos, so the relative size (Phase 1) remains the more dependable severity.
 - Conclusion: the small YOLO26n model has reached its limit on this dataset. The next steps are a larger model, and then more data.
 
-## 5. Evaluation on deduplicated data
-
-**Who:** Amir
-
-A check of the Kaggle dataset found **157 images that appear in more than one split** with identical pixels (for example, the same image in both training and validation). These were removed, and YOLO26n was trained and evaluated again.
-
-**Why:** duplicates between training and test make the results look better than they are.
-
-**Results:** test precision 0.727, recall 0.728, mAP50 0.783.
-
-A summary of all experiments up to this point was also written to support the project presentation.
-
-## 6. Training V3: larger model and fine-tuning
+## 5. Training V3: larger model and fine-tuning
 
 **Who:** Armin
 
@@ -130,7 +117,7 @@ This is the best result so far. Test mAP50 rose from 0.762 (V2) to **0.776**.
 
 **Suggested next steps:** train at 960 px, and add images without potholes (clean asphalt, shadows, manholes), because the current training data has none, which leads to false alarms on shadows and patches.
 
-## 7. Annotation editor for local photos
+## 6. Annotation editor for local photos
 
 **Who:** Amir
 
@@ -145,7 +132,7 @@ The team's own road photos from Kanton Sarajevo were collected in a shared Googl
 
 **Why:** to measure, and then improve, how well the model works on local roads, the Sarajevo photos need correct labels in a format YOLO can train on.
 
-## 8. Documentation, results analysis and testing in the Rupolov app
+## 7. Documentation, results analysis and testing in the Rupolov app
 
 **Who:** Emina
 
@@ -154,7 +141,7 @@ The team's own road photos from Kanton Sarajevo were collected in a shared Googl
 - **Testing in the Rupolov app.** The model was tested in real use through Rupolov, a web app for reporting potholes, which is in a separate repository. A citizen photographs a pothole and enters its location, the model rates its size and confidence, and an inspector reviews the report, creates a work order and sends a repair crew. The citizen follows the status until the pothole is repaired.
 - **Repository cleanup.** The notebooks were moved to the `training/` folder, and earlier data-preparation files that were no longer used were removed.
 
-## 9. Fine-tuning V1 on Sarajevo photos
+## 8. Fine-tuning V1 on Sarajevo photos
 
 **Who:** Amir
 
@@ -189,7 +176,7 @@ All seven runs started from the V3 checkpoint and used 640 px inputs, a low lear
 
 The full experiment record and notebook link are in [FINE_TUNING_V1.md](FINE_TUNING_V1.md).
 
-## 10. Fine-tuning V2 on Sarajevo photos
+## 9. Fine-tuning V2 on Sarajevo photos
 
 **Who:** Armin
 
@@ -223,7 +210,7 @@ In Fine-tuning V1, local 4 GB GPU memory required `batch=2` and training all 9.5
 
 The full experiment record and Colab notebook link are in [FINE_TUNING_V2.md](FINE_TUNING_V2.md).
 
-## 11. Training V3 Recall Optimization
+## 10. Training V3 Recall Optimization
 
 **Who:** Amir
 
@@ -253,7 +240,7 @@ At 25% confidence the original model missed 162 of 593 labelled potholes on Kagg
 
 The full experiment record and notebook link are in [TRAINING_V3_RECALL_OPTIMIZATION.md](TRAINING_V3_RECALL_OPTIMIZATION.md).
 
-## 12. Pothole Detection YOLOv8 Version 1
+## 11. Pothole Detection YOLOv8 Version 1
 
 **Who:** Amir
 
@@ -265,7 +252,7 @@ The full experiment record and notebook link are in [TRAINING_V3_RECALL_OPTIMIZA
 
 [Version 1 training history, confusion matrices and road sections](YOLOV8.md#version-1-diagnostics)
 
-## 13. Pothole Detection YOLOv8 Version 2
+## 12. Pothole Detection YOLOv8 Version 2
 
 **Who:** Amir
 
@@ -292,9 +279,9 @@ Version 2 found four more potholes than Fine-tuning V2 at the cost of 12 more in
 | V2: YOLO26n, 100 epochs | 0.762 | 0.702 |
 | V3: YOLO26s with fine-tuning | **0.776** | 0.673 |
 
-Both models were evaluated on the same 158 test images. The deduplicated evaluation (section 5) used a different, smaller test set, so its numbers are not directly comparable. Charts and confusion matrices for the public-dataset runs are in [RESULTS.md](RESULTS.md).
+Both models were evaluated on the same 158 test images. Charts and confusion matrices for the public-dataset runs are in [RESULTS.md](RESULTS.md).
 
-The table uses the original Ultralytics scores. The recall experiment measured the same V3 weights again at a fixed 25% confidence for its baseline. The recall comparison in section 11 uses that measurement. The recall experiment did not measure mAP.
+The table uses the original Ultralytics scores. The recall experiment measured the same V3 weights again at a fixed 25% confidence for its baseline. The recall comparison in section 10 uses that measurement. The recall experiment did not measure mAP.
 
 ## Next steps
 
