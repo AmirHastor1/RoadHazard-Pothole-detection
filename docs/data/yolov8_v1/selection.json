@@ -1,0 +1,36 @@
+{
+  "checkpoints": {
+    "YOLOv8s joint": "runs\\yolov8_v1\\joint_yolov8s\\weights\\best.pt",
+    "YOLO26s V3": "best_model_armin.pt",
+    "YOLO26s FT2": "Armins_new_models_from_finetuning_v2_weights\\best.pt"
+  },
+  "sarajevo": {
+    "640": {
+      "YOLOv8s joint": {
+        "fixed": 0.25,
+        "val_F1": 0.29,
+        "val_F2": 0.05
+      },
+      "YOLO26s FT2": {
+        "fixed": 0.25,
+        "val_F1": 0.21,
+        "val_F2": 0.09
+      }
+    },
+    "960": {
+      "YOLOv8s joint": {
+        "fixed": 0.25,
+        "val_F1": 0.15,
+        "val_F2": 0.05
+      },
+      "YOLO26s FT2": {
+        "fixed": 0.25,
+        "val_F1": 0.19,
+        "val_F2": 0.13
+      }
+    }
+  },
+  "kaggle_fixed": 0.25,
+  "torch": "2.6.0+cu124",
+  "ultralytics": "8.4.244"
+}

@@ -1,0 +1,1073 @@
+image,section,labels,TP,FP,FN,positive_hit,alarm,model,rule,conf
+IMG_2725.JPG,crossing,1,1,0,0,1,0,YOLOv8 V1,default,0.25
+IMG_2726.JPG,crossing,1,1,0,0,1,0,YOLOv8 V1,default,0.25
+IMG_2727.JPG,crossing,1,1,1,0,1,0,YOLOv8 V1,default,0.25
+IMG_2728.JPG,crossing,2,1,0,1,1,0,YOLOv8 V1,default,0.25
+IMG_2729.JPG,parking,2,1,1,1,1,0,YOLOv8 V1,default,0.25
+IMG_2730.JPG,parking,0,0,0,0,0,0,YOLOv8 V1,default,0.25
+IMG_2731.JPG,parking,1,1,1,0,1,0,YOLOv8 V1,default,0.25
+IMG_2732.JPG,parking,0,0,0,0,0,0,YOLOv8 V1,default,0.25
+IMG_2733.JPG,taxi,2,0,0,2,0,0,YOLOv8 V1,default,0.25
+IMG_2734.JPG,taxi,2,2,0,0,1,0,YOLOv8 V1,default,0.25
+IMG_2735.JPG,taxi,2,2,0,0,1,0,YOLOv8 V1,default,0.25
+IMG_2736.JPG,taxi,0,0,0,0,0,0,YOLOv8 V1,default,0.25
+IMG_2737.JPG,taxi,0,0,2,0,0,1,YOLOv8 V1,default,0.25
+IMG_2738.JPG,taxi,0,0,0,0,0,0,YOLOv8 V1,default,0.25
+IMG_2739.JPG,taxi,0,0,1,0,0,1,YOLOv8 V1,default,0.25
+IMG_2740.JPG,mosque,1,1,0,0,1,0,YOLOv8 V1,default,0.25
+IMG_2741.JPG,mosque,1,0,0,1,0,0,YOLOv8 V1,default,0.25
+IMG_2742.JPG,mosque,0,0,1,0,0,1,YOLOv8 V1,default,0.25
+IMG_2743.JPG,mosque,0,0,4,0,0,1,YOLOv8 V1,default,0.25
+IMG_2744.JPG,mosque,0,0,0,0,0,0,YOLOv8 V1,default,0.25
+IMG_2745.JPG,mosque,0,0,0,0,0,0,YOLOv8 V1,default,0.25
+IMG_2746.JPG,mosque,0,0,0,0,0,0,YOLOv8 V1,default,0.25
+IMG_2747.JPG,mosque,0,0,2,0,0,1,YOLOv8 V1,default,0.25
+IMG_2748.JPG,mosque,1,0,0,1,0,0,YOLOv8 V1,default,0.25
+IMG_2749.JPG,taxi-parking,1,0,0,1,0,0,YOLOv8 V1,default,0.25
+IMG_2750.JPG,taxi-parking,0,0,0,0,0,0,YOLOv8 V1,default,0.25
+IMG_2751.JPG,taxi-parking,0,0,0,0,0,0,YOLOv8 V1,default,0.25
+IMG_2752.JPG,taxi-parking,0,0,0,0,0,0,YOLOv8 V1,default,0.25
+IMG_2753.JPG,taxi-parking,0,0,0,0,0,0,YOLOv8 V1,default,0.25
+IMG_2754.JPG,brick,1,0,0,1,0,0,YOLOv8 V1,default,0.25
+IMG_2755.JPG,brick,3,1,0,2,1,0,YOLOv8 V1,default,0.25
+IMG_2756.JPG,brick,3,1,1,2,1,0,YOLOv8 V1,default,0.25
+IMG_2757.JPG,brick,3,2,0,1,1,0,YOLOv8 V1,default,0.25
+IMG_2758.JPG,brick,2,1,0,1,1,0,YOLOv8 V1,default,0.25
+IMG_2759.JPG,brick,0,0,0,0,0,0,YOLOv8 V1,default,0.25
+IMG_2760.JPG,brick,0,0,0,0,0,0,YOLOv8 V1,default,0.25
+IMG_2761.JPG,brick,0,0,1,0,0,1,YOLOv8 V1,default,0.25
+IMG_2762.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,default,0.25
+IMG_2763.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,default,0.25
+IMG_2764.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,default,0.25
+IMG_2765.JPG,apartments,1,1,2,0,1,0,YOLOv8 V1,default,0.25
+IMG_2766.JPG,apartments,1,0,0,1,0,0,YOLOv8 V1,default,0.25
+IMG_2767.JPG,apartments,2,0,0,2,0,0,YOLOv8 V1,default,0.25
+IMG_2768.JPG,apartments,2,0,0,2,0,0,YOLOv8 V1,default,0.25
+IMG_2769.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,default,0.25
+IMG_2770.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,default,0.25
+IMG_2771.JPG,apartments,2,1,0,1,1,0,YOLOv8 V1,default,0.25
+IMG_2772.JPG,apartments,2,2,0,0,1,0,YOLOv8 V1,default,0.25
+IMG_2773.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,default,0.25
+IMG_2774.JPG,apartments,1,1,0,0,1,0,YOLOv8 V1,default,0.25
+IMG_2775.JPG,apartments,2,1,0,1,1,0,YOLOv8 V1,default,0.25
+IMG_2776.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,default,0.25
+IMG_2777.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,default,0.25
+IMG_2778.JPG,apartments,2,1,1,1,1,0,YOLOv8 V1,default,0.25
+IMG_2779.JPG,apartments,2,1,1,1,1,0,YOLOv8 V1,default,0.25
+IMG_2780.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,default,0.25
+IMG_2781.JPG,apartments,0,0,2,0,0,1,YOLOv8 V1,default,0.25
+IMG_2782.JPG,apartments,2,0,3,2,0,0,YOLOv8 V1,default,0.25
+IMG_2783.JPG,apartments,2,1,0,1,1,0,YOLOv8 V1,default,0.25
+IMG_2784.JPG,apartments,0,0,2,0,0,1,YOLOv8 V1,default,0.25
+IMG_2785.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,default,0.25
+IMG_2786.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,default,0.25
+IMG_2787.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,default,0.25
+IMG_2788.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,default,0.25
+IMG_2789.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,default,0.25
+IMG_2790.JPG,apartments,1,0,0,1,0,0,YOLOv8 V1,default,0.25
+IMG_2791.JPG,apartments,3,0,0,3,0,0,YOLOv8 V1,default,0.25
+IMG_2725.JPG,crossing,1,1,1,0,1,0,YOLOv8 V1,old F1,0.15
+IMG_2726.JPG,crossing,1,1,3,0,1,0,YOLOv8 V1,old F1,0.15
+IMG_2727.JPG,crossing,1,1,1,0,1,0,YOLOv8 V1,old F1,0.15
+IMG_2728.JPG,crossing,2,1,0,1,1,0,YOLOv8 V1,old F1,0.15
+IMG_2729.JPG,parking,2,1,2,1,1,0,YOLOv8 V1,old F1,0.15
+IMG_2730.JPG,parking,0,0,0,0,0,0,YOLOv8 V1,old F1,0.15
+IMG_2731.JPG,parking,1,1,1,0,1,0,YOLOv8 V1,old F1,0.15
+IMG_2732.JPG,parking,0,0,0,0,0,0,YOLOv8 V1,old F1,0.15
+IMG_2733.JPG,taxi,2,0,0,2,0,0,YOLOv8 V1,old F1,0.15
+IMG_2734.JPG,taxi,2,2,0,0,1,0,YOLOv8 V1,old F1,0.15
+IMG_2735.JPG,taxi,2,2,0,0,1,0,YOLOv8 V1,old F1,0.15
+IMG_2736.JPG,taxi,0,0,0,0,0,0,YOLOv8 V1,old F1,0.15
+IMG_2737.JPG,taxi,0,0,2,0,0,1,YOLOv8 V1,old F1,0.15
+IMG_2738.JPG,taxi,0,0,1,0,0,1,YOLOv8 V1,old F1,0.15
+IMG_2739.JPG,taxi,0,0,2,0,0,1,YOLOv8 V1,old F1,0.15
+IMG_2740.JPG,mosque,1,1,1,0,1,0,YOLOv8 V1,old F1,0.15
+IMG_2741.JPG,mosque,1,1,1,0,1,0,YOLOv8 V1,old F1,0.15
+IMG_2742.JPG,mosque,0,0,1,0,0,1,YOLOv8 V1,old F1,0.15
+IMG_2743.JPG,mosque,0,0,4,0,0,1,YOLOv8 V1,old F1,0.15
+IMG_2744.JPG,mosque,0,0,0,0,0,0,YOLOv8 V1,old F1,0.15
+IMG_2745.JPG,mosque,0,0,0,0,0,0,YOLOv8 V1,old F1,0.15
+IMG_2746.JPG,mosque,0,0,0,0,0,0,YOLOv8 V1,old F1,0.15
+IMG_2747.JPG,mosque,0,0,2,0,0,1,YOLOv8 V1,old F1,0.15
+IMG_2748.JPG,mosque,1,0,0,1,0,0,YOLOv8 V1,old F1,0.15
+IMG_2749.JPG,taxi-parking,1,1,0,0,1,0,YOLOv8 V1,old F1,0.15
+IMG_2750.JPG,taxi-parking,0,0,0,0,0,0,YOLOv8 V1,old F1,0.15
+IMG_2751.JPG,taxi-parking,0,0,0,0,0,0,YOLOv8 V1,old F1,0.15
+IMG_2752.JPG,taxi-parking,0,0,1,0,0,1,YOLOv8 V1,old F1,0.15
+IMG_2753.JPG,taxi-parking,0,0,1,0,0,1,YOLOv8 V1,old F1,0.15
+IMG_2754.JPG,brick,1,0,0,1,0,0,YOLOv8 V1,old F1,0.15
+IMG_2755.JPG,brick,3,1,0,2,1,0,YOLOv8 V1,old F1,0.15
+IMG_2756.JPG,brick,3,1,1,2,1,0,YOLOv8 V1,old F1,0.15
+IMG_2757.JPG,brick,3,2,0,1,1,0,YOLOv8 V1,old F1,0.15
+IMG_2758.JPG,brick,2,1,0,1,1,0,YOLOv8 V1,old F1,0.15
+IMG_2759.JPG,brick,0,0,0,0,0,0,YOLOv8 V1,old F1,0.15
+IMG_2760.JPG,brick,0,0,0,0,0,0,YOLOv8 V1,old F1,0.15
+IMG_2761.JPG,brick,0,0,1,0,0,1,YOLOv8 V1,old F1,0.15
+IMG_2762.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,old F1,0.15
+IMG_2763.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,old F1,0.15
+IMG_2764.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,old F1,0.15
+IMG_2765.JPG,apartments,1,1,3,0,1,0,YOLOv8 V1,old F1,0.15
+IMG_2766.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,old F1,0.15
+IMG_2767.JPG,apartments,2,1,0,1,1,0,YOLOv8 V1,old F1,0.15
+IMG_2768.JPG,apartments,2,1,1,1,1,0,YOLOv8 V1,old F1,0.15
+IMG_2769.JPG,apartments,1,1,1,0,1,0,YOLOv8 V1,old F1,0.15
+IMG_2770.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,old F1,0.15
+IMG_2771.JPG,apartments,2,2,0,0,1,0,YOLOv8 V1,old F1,0.15
+IMG_2772.JPG,apartments,2,2,0,0,1,0,YOLOv8 V1,old F1,0.15
+IMG_2773.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,old F1,0.15
+IMG_2774.JPG,apartments,1,1,0,0,1,0,YOLOv8 V1,old F1,0.15
+IMG_2775.JPG,apartments,2,2,0,0,1,0,YOLOv8 V1,old F1,0.15
+IMG_2776.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,old F1,0.15
+IMG_2777.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,old F1,0.15
+IMG_2778.JPG,apartments,2,1,2,1,1,0,YOLOv8 V1,old F1,0.15
+IMG_2779.JPG,apartments,2,1,1,1,1,0,YOLOv8 V1,old F1,0.15
+IMG_2780.JPG,apartments,0,0,2,0,0,1,YOLOv8 V1,old F1,0.15
+IMG_2781.JPG,apartments,0,0,3,0,0,1,YOLOv8 V1,old F1,0.15
+IMG_2782.JPG,apartments,2,1,4,1,1,0,YOLOv8 V1,old F1,0.15
+IMG_2783.JPG,apartments,2,2,1,0,1,0,YOLOv8 V1,old F1,0.15
+IMG_2784.JPG,apartments,0,0,4,0,0,1,YOLOv8 V1,old F1,0.15
+IMG_2785.JPG,apartments,1,0,3,1,0,0,YOLOv8 V1,old F1,0.15
+IMG_2786.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,old F1,0.15
+IMG_2787.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,old F1,0.15
+IMG_2788.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,old F1,0.15
+IMG_2789.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,old F1,0.15
+IMG_2790.JPG,apartments,1,1,0,0,1,0,YOLOv8 V1,old F1,0.15
+IMG_2791.JPG,apartments,3,3,0,0,1,0,YOLOv8 V1,old F1,0.15
+IMG_2725.JPG,crossing,1,1,2,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2726.JPG,crossing,1,1,4,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2727.JPG,crossing,1,1,4,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2728.JPG,crossing,2,2,0,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2729.JPG,parking,2,2,3,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2730.JPG,parking,0,0,1,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2731.JPG,parking,1,1,4,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2732.JPG,parking,0,0,1,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2733.JPG,taxi,2,2,0,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2734.JPG,taxi,2,2,1,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2735.JPG,taxi,2,2,2,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2736.JPG,taxi,0,0,2,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2737.JPG,taxi,0,0,3,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2738.JPG,taxi,0,0,1,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2739.JPG,taxi,0,0,2,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2740.JPG,mosque,1,1,1,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2741.JPG,mosque,1,1,1,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2742.JPG,mosque,0,0,2,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2743.JPG,mosque,0,0,6,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2744.JPG,mosque,0,0,1,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2745.JPG,mosque,0,0,1,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2746.JPG,mosque,0,0,2,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2747.JPG,mosque,0,0,3,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2748.JPG,mosque,1,0,0,1,0,0,YOLOv8 V1,old F2,0.05
+IMG_2749.JPG,taxi-parking,1,1,0,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2750.JPG,taxi-parking,0,0,1,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2751.JPG,taxi-parking,0,0,2,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2752.JPG,taxi-parking,0,0,3,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2753.JPG,taxi-parking,0,0,3,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2754.JPG,brick,1,1,1,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2755.JPG,brick,3,1,6,2,1,0,YOLOv8 V1,old F2,0.05
+IMG_2756.JPG,brick,3,2,4,1,1,0,YOLOv8 V1,old F2,0.05
+IMG_2757.JPG,brick,3,2,3,1,1,0,YOLOv8 V1,old F2,0.05
+IMG_2758.JPG,brick,2,1,2,1,1,0,YOLOv8 V1,old F2,0.05
+IMG_2759.JPG,brick,0,0,1,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2760.JPG,brick,0,0,1,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2761.JPG,brick,0,0,1,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2762.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2763.JPG,apartments,0,0,2,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2764.JPG,apartments,0,0,2,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2765.JPG,apartments,1,1,7,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2766.JPG,apartments,1,0,2,1,0,0,YOLOv8 V1,old F2,0.05
+IMG_2767.JPG,apartments,2,1,2,1,1,0,YOLOv8 V1,old F2,0.05
+IMG_2768.JPG,apartments,2,2,2,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2769.JPG,apartments,1,1,2,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2770.JPG,apartments,1,0,2,1,0,0,YOLOv8 V1,old F2,0.05
+IMG_2771.JPG,apartments,2,2,2,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2772.JPG,apartments,2,2,7,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2773.JPG,apartments,1,1,3,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2774.JPG,apartments,1,1,1,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2775.JPG,apartments,2,2,4,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2776.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,old F2,0.05
+IMG_2777.JPG,apartments,0,0,3,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2778.JPG,apartments,2,2,6,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2779.JPG,apartments,2,1,5,1,1,0,YOLOv8 V1,old F2,0.05
+IMG_2780.JPG,apartments,0,0,4,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2781.JPG,apartments,0,0,5,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2782.JPG,apartments,2,1,5,1,1,0,YOLOv8 V1,old F2,0.05
+IMG_2783.JPG,apartments,2,2,2,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2784.JPG,apartments,0,0,6,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2785.JPG,apartments,1,0,6,1,0,0,YOLOv8 V1,old F2,0.05
+IMG_2786.JPG,apartments,0,0,4,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2787.JPG,apartments,1,1,5,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2788.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2789.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,old F2,0.05
+IMG_2790.JPG,apartments,1,1,2,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2791.JPG,apartments,3,3,3,0,1,0,YOLOv8 V1,old F2,0.05
+IMG_2725.JPG,crossing,1,1,1,0,1,0,YOLOv8 V1,F1,0.154
+IMG_2726.JPG,crossing,1,1,3,0,1,0,YOLOv8 V1,F1,0.154
+IMG_2727.JPG,crossing,1,1,1,0,1,0,YOLOv8 V1,F1,0.154
+IMG_2728.JPG,crossing,2,1,0,1,1,0,YOLOv8 V1,F1,0.154
+IMG_2729.JPG,parking,2,1,2,1,1,0,YOLOv8 V1,F1,0.154
+IMG_2730.JPG,parking,0,0,0,0,0,0,YOLOv8 V1,F1,0.154
+IMG_2731.JPG,parking,1,1,1,0,1,0,YOLOv8 V1,F1,0.154
+IMG_2732.JPG,parking,0,0,0,0,0,0,YOLOv8 V1,F1,0.154
+IMG_2733.JPG,taxi,2,0,0,2,0,0,YOLOv8 V1,F1,0.154
+IMG_2734.JPG,taxi,2,2,0,0,1,0,YOLOv8 V1,F1,0.154
+IMG_2735.JPG,taxi,2,2,0,0,1,0,YOLOv8 V1,F1,0.154
+IMG_2736.JPG,taxi,0,0,0,0,0,0,YOLOv8 V1,F1,0.154
+IMG_2737.JPG,taxi,0,0,2,0,0,1,YOLOv8 V1,F1,0.154
+IMG_2738.JPG,taxi,0,0,1,0,0,1,YOLOv8 V1,F1,0.154
+IMG_2739.JPG,taxi,0,0,2,0,0,1,YOLOv8 V1,F1,0.154
+IMG_2740.JPG,mosque,1,1,1,0,1,0,YOLOv8 V1,F1,0.154
+IMG_2741.JPG,mosque,1,1,1,0,1,0,YOLOv8 V1,F1,0.154
+IMG_2742.JPG,mosque,0,0,1,0,0,1,YOLOv8 V1,F1,0.154
+IMG_2743.JPG,mosque,0,0,4,0,0,1,YOLOv8 V1,F1,0.154
+IMG_2744.JPG,mosque,0,0,0,0,0,0,YOLOv8 V1,F1,0.154
+IMG_2745.JPG,mosque,0,0,0,0,0,0,YOLOv8 V1,F1,0.154
+IMG_2746.JPG,mosque,0,0,0,0,0,0,YOLOv8 V1,F1,0.154
+IMG_2747.JPG,mosque,0,0,2,0,0,1,YOLOv8 V1,F1,0.154
+IMG_2748.JPG,mosque,1,0,0,1,0,0,YOLOv8 V1,F1,0.154
+IMG_2749.JPG,taxi-parking,1,1,0,0,1,0,YOLOv8 V1,F1,0.154
+IMG_2750.JPG,taxi-parking,0,0,0,0,0,0,YOLOv8 V1,F1,0.154
+IMG_2751.JPG,taxi-parking,0,0,0,0,0,0,YOLOv8 V1,F1,0.154
+IMG_2752.JPG,taxi-parking,0,0,1,0,0,1,YOLOv8 V1,F1,0.154
+IMG_2753.JPG,taxi-parking,0,0,0,0,0,0,YOLOv8 V1,F1,0.154
+IMG_2754.JPG,brick,1,0,0,1,0,0,YOLOv8 V1,F1,0.154
+IMG_2755.JPG,brick,3,1,0,2,1,0,YOLOv8 V1,F1,0.154
+IMG_2756.JPG,brick,3,1,1,2,1,0,YOLOv8 V1,F1,0.154
+IMG_2757.JPG,brick,3,2,0,1,1,0,YOLOv8 V1,F1,0.154
+IMG_2758.JPG,brick,2,1,0,1,1,0,YOLOv8 V1,F1,0.154
+IMG_2759.JPG,brick,0,0,0,0,0,0,YOLOv8 V1,F1,0.154
+IMG_2760.JPG,brick,0,0,0,0,0,0,YOLOv8 V1,F1,0.154
+IMG_2761.JPG,brick,0,0,1,0,0,1,YOLOv8 V1,F1,0.154
+IMG_2762.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,F1,0.154
+IMG_2763.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,F1,0.154
+IMG_2764.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,F1,0.154
+IMG_2765.JPG,apartments,1,1,3,0,1,0,YOLOv8 V1,F1,0.154
+IMG_2766.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,F1,0.154
+IMG_2767.JPG,apartments,2,1,0,1,1,0,YOLOv8 V1,F1,0.154
+IMG_2768.JPG,apartments,2,1,1,1,1,0,YOLOv8 V1,F1,0.154
+IMG_2769.JPG,apartments,1,1,1,0,1,0,YOLOv8 V1,F1,0.154
+IMG_2770.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,F1,0.154
+IMG_2771.JPG,apartments,2,2,0,0,1,0,YOLOv8 V1,F1,0.154
+IMG_2772.JPG,apartments,2,2,0,0,1,0,YOLOv8 V1,F1,0.154
+IMG_2773.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,F1,0.154
+IMG_2774.JPG,apartments,1,1,0,0,1,0,YOLOv8 V1,F1,0.154
+IMG_2775.JPG,apartments,2,2,0,0,1,0,YOLOv8 V1,F1,0.154
+IMG_2776.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,F1,0.154
+IMG_2777.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,F1,0.154
+IMG_2778.JPG,apartments,2,1,2,1,1,0,YOLOv8 V1,F1,0.154
+IMG_2779.JPG,apartments,2,1,1,1,1,0,YOLOv8 V1,F1,0.154
+IMG_2780.JPG,apartments,0,0,2,0,0,1,YOLOv8 V1,F1,0.154
+IMG_2781.JPG,apartments,0,0,2,0,0,1,YOLOv8 V1,F1,0.154
+IMG_2782.JPG,apartments,2,1,4,1,1,0,YOLOv8 V1,F1,0.154
+IMG_2783.JPG,apartments,2,2,0,0,1,0,YOLOv8 V1,F1,0.154
+IMG_2784.JPG,apartments,0,0,4,0,0,1,YOLOv8 V1,F1,0.154
+IMG_2785.JPG,apartments,1,0,3,1,0,0,YOLOv8 V1,F1,0.154
+IMG_2786.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,F1,0.154
+IMG_2787.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,F1,0.154
+IMG_2788.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,F1,0.154
+IMG_2789.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,F1,0.154
+IMG_2790.JPG,apartments,1,1,0,0,1,0,YOLOv8 V1,F1,0.154
+IMG_2791.JPG,apartments,3,3,0,0,1,0,YOLOv8 V1,F1,0.154
+IMG_2725.JPG,crossing,1,1,2,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2726.JPG,crossing,1,1,3,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2727.JPG,crossing,1,1,3,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2728.JPG,crossing,2,2,0,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2729.JPG,parking,2,2,3,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2730.JPG,parking,0,0,1,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2731.JPG,parking,1,1,3,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2732.JPG,parking,0,0,0,0,0,0,YOLOv8 V1,F2,0.061
+IMG_2733.JPG,taxi,2,2,0,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2734.JPG,taxi,2,2,1,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2735.JPG,taxi,2,2,2,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2736.JPG,taxi,0,0,0,0,0,0,YOLOv8 V1,F2,0.061
+IMG_2737.JPG,taxi,0,0,3,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2738.JPG,taxi,0,0,1,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2739.JPG,taxi,0,0,2,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2740.JPG,mosque,1,1,1,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2741.JPG,mosque,1,1,1,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2742.JPG,mosque,0,0,2,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2743.JPG,mosque,0,0,6,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2744.JPG,mosque,0,0,1,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2745.JPG,mosque,0,0,1,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2746.JPG,mosque,0,0,2,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2747.JPG,mosque,0,0,2,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2748.JPG,mosque,1,0,0,1,0,0,YOLOv8 V1,F2,0.061
+IMG_2749.JPG,taxi-parking,1,1,0,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2750.JPG,taxi-parking,0,0,1,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2751.JPG,taxi-parking,0,0,2,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2752.JPG,taxi-parking,0,0,3,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2753.JPG,taxi-parking,0,0,3,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2754.JPG,brick,1,1,0,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2755.JPG,brick,3,1,5,2,1,0,YOLOv8 V1,F2,0.061
+IMG_2756.JPG,brick,3,2,3,1,1,0,YOLOv8 V1,F2,0.061
+IMG_2757.JPG,brick,3,2,3,1,1,0,YOLOv8 V1,F2,0.061
+IMG_2758.JPG,brick,2,1,0,1,1,0,YOLOv8 V1,F2,0.061
+IMG_2759.JPG,brick,0,0,1,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2760.JPG,brick,0,0,1,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2761.JPG,brick,0,0,1,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2762.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2763.JPG,apartments,0,0,2,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2764.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2765.JPG,apartments,1,1,7,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2766.JPG,apartments,1,0,2,1,0,0,YOLOv8 V1,F2,0.061
+IMG_2767.JPG,apartments,2,1,2,1,1,0,YOLOv8 V1,F2,0.061
+IMG_2768.JPG,apartments,2,2,1,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2769.JPG,apartments,1,1,1,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2770.JPG,apartments,1,0,2,1,0,0,YOLOv8 V1,F2,0.061
+IMG_2771.JPG,apartments,2,2,1,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2772.JPG,apartments,2,2,6,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2773.JPG,apartments,1,0,2,1,0,0,YOLOv8 V1,F2,0.061
+IMG_2774.JPG,apartments,1,1,1,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2775.JPG,apartments,2,2,2,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2776.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,F2,0.061
+IMG_2777.JPG,apartments,0,0,3,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2778.JPG,apartments,2,2,4,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2779.JPG,apartments,2,1,4,1,1,0,YOLOv8 V1,F2,0.061
+IMG_2780.JPG,apartments,0,0,4,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2781.JPG,apartments,0,0,4,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2782.JPG,apartments,2,1,5,1,1,0,YOLOv8 V1,F2,0.061
+IMG_2783.JPG,apartments,2,2,2,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2784.JPG,apartments,0,0,5,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2785.JPG,apartments,1,0,5,1,0,0,YOLOv8 V1,F2,0.061
+IMG_2786.JPG,apartments,0,0,3,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2787.JPG,apartments,1,1,3,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2788.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,F2,0.061
+IMG_2789.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,F2,0.061
+IMG_2790.JPG,apartments,1,1,1,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2791.JPG,apartments,3,3,1,0,1,0,YOLOv8 V1,F2,0.061
+IMG_2725.JPG,crossing,1,1,1,0,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2726.JPG,crossing,1,1,3,0,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2727.JPG,crossing,1,1,1,0,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2728.JPG,crossing,2,1,0,1,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2729.JPG,parking,2,1,2,1,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2730.JPG,parking,0,0,0,0,0,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2731.JPG,parking,1,1,1,0,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2732.JPG,parking,0,0,0,0,0,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2733.JPG,taxi,2,0,0,2,0,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2734.JPG,taxi,2,2,0,0,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2735.JPG,taxi,2,2,0,0,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2736.JPG,taxi,0,0,0,0,0,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2737.JPG,taxi,0,0,2,0,0,1,YOLOv8 V1,P>=0.3,0.154
+IMG_2738.JPG,taxi,0,0,1,0,0,1,YOLOv8 V1,P>=0.3,0.154
+IMG_2739.JPG,taxi,0,0,2,0,0,1,YOLOv8 V1,P>=0.3,0.154
+IMG_2740.JPG,mosque,1,1,1,0,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2741.JPG,mosque,1,1,1,0,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2742.JPG,mosque,0,0,1,0,0,1,YOLOv8 V1,P>=0.3,0.154
+IMG_2743.JPG,mosque,0,0,4,0,0,1,YOLOv8 V1,P>=0.3,0.154
+IMG_2744.JPG,mosque,0,0,0,0,0,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2745.JPG,mosque,0,0,0,0,0,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2746.JPG,mosque,0,0,0,0,0,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2747.JPG,mosque,0,0,2,0,0,1,YOLOv8 V1,P>=0.3,0.154
+IMG_2748.JPG,mosque,1,0,0,1,0,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2749.JPG,taxi-parking,1,1,0,0,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2750.JPG,taxi-parking,0,0,0,0,0,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2751.JPG,taxi-parking,0,0,0,0,0,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2752.JPG,taxi-parking,0,0,1,0,0,1,YOLOv8 V1,P>=0.3,0.154
+IMG_2753.JPG,taxi-parking,0,0,0,0,0,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2754.JPG,brick,1,0,0,1,0,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2755.JPG,brick,3,1,0,2,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2756.JPG,brick,3,1,1,2,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2757.JPG,brick,3,2,0,1,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2758.JPG,brick,2,1,0,1,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2759.JPG,brick,0,0,0,0,0,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2760.JPG,brick,0,0,0,0,0,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2761.JPG,brick,0,0,1,0,0,1,YOLOv8 V1,P>=0.3,0.154
+IMG_2762.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2763.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,P>=0.3,0.154
+IMG_2764.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,P>=0.3,0.154
+IMG_2765.JPG,apartments,1,1,3,0,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2766.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2767.JPG,apartments,2,1,0,1,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2768.JPG,apartments,2,1,1,1,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2769.JPG,apartments,1,1,1,0,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2770.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2771.JPG,apartments,2,2,0,0,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2772.JPG,apartments,2,2,0,0,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2773.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2774.JPG,apartments,1,1,0,0,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2775.JPG,apartments,2,2,0,0,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2776.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2777.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,P>=0.3,0.154
+IMG_2778.JPG,apartments,2,1,2,1,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2779.JPG,apartments,2,1,1,1,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2780.JPG,apartments,0,0,2,0,0,1,YOLOv8 V1,P>=0.3,0.154
+IMG_2781.JPG,apartments,0,0,2,0,0,1,YOLOv8 V1,P>=0.3,0.154
+IMG_2782.JPG,apartments,2,1,4,1,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2783.JPG,apartments,2,2,0,0,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2784.JPG,apartments,0,0,4,0,0,1,YOLOv8 V1,P>=0.3,0.154
+IMG_2785.JPG,apartments,1,0,3,1,0,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2786.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,P>=0.3,0.154
+IMG_2787.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2788.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2789.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2790.JPG,apartments,1,1,0,0,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2791.JPG,apartments,3,3,0,0,1,0,YOLOv8 V1,P>=0.3,0.154
+IMG_2725.JPG,crossing,1,1,0,0,1,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2726.JPG,crossing,1,1,0,0,1,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2727.JPG,crossing,1,1,0,0,1,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2728.JPG,crossing,2,1,0,1,1,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2729.JPG,parking,2,1,0,1,1,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2730.JPG,parking,0,0,0,0,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2731.JPG,parking,1,1,1,0,1,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2732.JPG,parking,0,0,0,0,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2733.JPG,taxi,2,0,0,2,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2734.JPG,taxi,2,2,0,0,1,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2735.JPG,taxi,2,2,0,0,1,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2736.JPG,taxi,0,0,0,0,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2737.JPG,taxi,0,0,2,0,0,1,YOLOv8 V1,P>=0.4,0.273
+IMG_2738.JPG,taxi,0,0,0,0,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2739.JPG,taxi,0,0,1,0,0,1,YOLOv8 V1,P>=0.4,0.273
+IMG_2740.JPG,mosque,1,0,0,1,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2741.JPG,mosque,1,0,0,1,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2742.JPG,mosque,0,0,1,0,0,1,YOLOv8 V1,P>=0.4,0.273
+IMG_2743.JPG,mosque,0,0,2,0,0,1,YOLOv8 V1,P>=0.4,0.273
+IMG_2744.JPG,mosque,0,0,0,0,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2745.JPG,mosque,0,0,0,0,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2746.JPG,mosque,0,0,0,0,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2747.JPG,mosque,0,0,2,0,0,1,YOLOv8 V1,P>=0.4,0.273
+IMG_2748.JPG,mosque,1,0,0,1,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2749.JPG,taxi-parking,1,0,0,1,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2750.JPG,taxi-parking,0,0,0,0,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2751.JPG,taxi-parking,0,0,0,0,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2752.JPG,taxi-parking,0,0,0,0,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2753.JPG,taxi-parking,0,0,0,0,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2754.JPG,brick,1,0,0,1,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2755.JPG,brick,3,1,0,2,1,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2756.JPG,brick,3,1,1,2,1,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2757.JPG,brick,3,2,0,1,1,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2758.JPG,brick,2,1,0,1,1,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2759.JPG,brick,0,0,0,0,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2760.JPG,brick,0,0,0,0,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2761.JPG,brick,0,0,1,0,0,1,YOLOv8 V1,P>=0.4,0.273
+IMG_2762.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2763.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,P>=0.4,0.273
+IMG_2764.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,P>=0.4,0.273
+IMG_2765.JPG,apartments,1,1,1,0,1,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2766.JPG,apartments,1,0,0,1,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2767.JPG,apartments,2,0,0,2,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2768.JPG,apartments,2,0,0,2,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2769.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2770.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2771.JPG,apartments,2,1,0,1,1,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2772.JPG,apartments,2,2,0,0,1,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2773.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2774.JPG,apartments,1,1,0,0,1,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2775.JPG,apartments,2,0,0,2,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2776.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2777.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2778.JPG,apartments,2,0,1,2,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2779.JPG,apartments,2,1,1,1,1,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2780.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,P>=0.4,0.273
+IMG_2781.JPG,apartments,0,0,2,0,0,1,YOLOv8 V1,P>=0.4,0.273
+IMG_2782.JPG,apartments,2,0,3,2,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2783.JPG,apartments,2,1,0,1,1,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2784.JPG,apartments,0,0,2,0,0,1,YOLOv8 V1,P>=0.4,0.273
+IMG_2785.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2786.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2787.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2788.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2789.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2790.JPG,apartments,1,0,0,1,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2791.JPG,apartments,3,0,0,3,0,0,YOLOv8 V1,P>=0.4,0.273
+IMG_2725.JPG,crossing,1,0,0,1,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2726.JPG,crossing,1,0,0,1,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2727.JPG,crossing,1,0,0,1,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2728.JPG,crossing,2,0,0,2,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2729.JPG,parking,2,0,0,2,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2730.JPG,parking,0,0,0,0,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2731.JPG,parking,1,0,0,1,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2732.JPG,parking,0,0,0,0,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2733.JPG,taxi,2,0,0,2,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2734.JPG,taxi,2,2,0,0,1,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2735.JPG,taxi,2,2,0,0,1,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2736.JPG,taxi,0,0,0,0,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2737.JPG,taxi,0,0,0,0,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2738.JPG,taxi,0,0,0,0,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2739.JPG,taxi,0,0,0,0,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2740.JPG,mosque,1,0,0,1,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2741.JPG,mosque,1,0,0,1,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2742.JPG,mosque,0,0,1,0,0,1,YOLOv8 V1,P>=0.5,0.455
+IMG_2743.JPG,mosque,0,0,1,0,0,1,YOLOv8 V1,P>=0.5,0.455
+IMG_2744.JPG,mosque,0,0,0,0,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2745.JPG,mosque,0,0,0,0,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2746.JPG,mosque,0,0,0,0,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2747.JPG,mosque,0,0,1,0,0,1,YOLOv8 V1,P>=0.5,0.455
+IMG_2748.JPG,mosque,1,0,0,1,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2749.JPG,taxi-parking,1,0,0,1,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2750.JPG,taxi-parking,0,0,0,0,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2751.JPG,taxi-parking,0,0,0,0,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2752.JPG,taxi-parking,0,0,0,0,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2753.JPG,taxi-parking,0,0,0,0,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2754.JPG,brick,1,0,0,1,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2755.JPG,brick,3,0,0,3,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2756.JPG,brick,3,1,1,2,1,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2757.JPG,brick,3,1,0,2,1,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2758.JPG,brick,2,1,0,1,1,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2759.JPG,brick,0,0,0,0,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2760.JPG,brick,0,0,0,0,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2761.JPG,brick,0,0,1,0,0,1,YOLOv8 V1,P>=0.5,0.455
+IMG_2762.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2763.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2764.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,P>=0.5,0.455
+IMG_2765.JPG,apartments,1,0,0,1,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2766.JPG,apartments,1,0,0,1,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2767.JPG,apartments,2,0,0,2,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2768.JPG,apartments,2,0,0,2,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2769.JPG,apartments,1,0,0,1,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2770.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2771.JPG,apartments,2,0,0,2,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2772.JPG,apartments,2,1,0,1,1,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2773.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2774.JPG,apartments,1,0,0,1,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2775.JPG,apartments,2,0,0,2,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2776.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2777.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2778.JPG,apartments,2,0,0,2,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2779.JPG,apartments,2,0,1,2,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2780.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2781.JPG,apartments,0,0,1,0,0,1,YOLOv8 V1,P>=0.5,0.455
+IMG_2782.JPG,apartments,2,0,0,2,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2783.JPG,apartments,2,0,0,2,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2784.JPG,apartments,0,0,2,0,0,1,YOLOv8 V1,P>=0.5,0.455
+IMG_2785.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2786.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2787.JPG,apartments,1,0,1,1,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2788.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2789.JPG,apartments,0,0,0,0,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2790.JPG,apartments,1,0,0,1,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2791.JPG,apartments,3,0,0,3,0,0,YOLOv8 V1,P>=0.5,0.455
+IMG_2725.JPG,crossing,1,1,0,0,1,0,FT2,default,0.25
+IMG_2726.JPG,crossing,1,1,1,0,1,0,FT2,default,0.25
+IMG_2727.JPG,crossing,1,1,1,0,1,0,FT2,default,0.25
+IMG_2728.JPG,crossing,2,2,0,0,1,0,FT2,default,0.25
+IMG_2729.JPG,parking,2,2,1,0,1,0,FT2,default,0.25
+IMG_2730.JPG,parking,0,0,0,0,0,0,FT2,default,0.25
+IMG_2731.JPG,parking,1,1,2,0,1,0,FT2,default,0.25
+IMG_2732.JPG,parking,0,0,0,0,0,0,FT2,default,0.25
+IMG_2733.JPG,taxi,2,2,0,0,1,0,FT2,default,0.25
+IMG_2734.JPG,taxi,2,2,0,0,1,0,FT2,default,0.25
+IMG_2735.JPG,taxi,2,2,0,0,1,0,FT2,default,0.25
+IMG_2736.JPG,taxi,0,0,0,0,0,0,FT2,default,0.25
+IMG_2737.JPG,taxi,0,0,2,0,0,1,FT2,default,0.25
+IMG_2738.JPG,taxi,0,0,0,0,0,0,FT2,default,0.25
+IMG_2739.JPG,taxi,0,0,2,0,0,1,FT2,default,0.25
+IMG_2740.JPG,mosque,1,1,1,0,1,0,FT2,default,0.25
+IMG_2741.JPG,mosque,1,0,0,1,0,0,FT2,default,0.25
+IMG_2742.JPG,mosque,0,0,1,0,0,1,FT2,default,0.25
+IMG_2743.JPG,mosque,0,0,2,0,0,1,FT2,default,0.25
+IMG_2744.JPG,mosque,0,0,0,0,0,0,FT2,default,0.25
+IMG_2745.JPG,mosque,0,0,1,0,0,1,FT2,default,0.25
+IMG_2746.JPG,mosque,0,0,0,0,0,0,FT2,default,0.25
+IMG_2747.JPG,mosque,0,0,0,0,0,0,FT2,default,0.25
+IMG_2748.JPG,mosque,1,0,0,1,0,0,FT2,default,0.25
+IMG_2749.JPG,taxi-parking,1,1,0,0,1,0,FT2,default,0.25
+IMG_2750.JPG,taxi-parking,0,0,0,0,0,0,FT2,default,0.25
+IMG_2751.JPG,taxi-parking,0,0,1,0,0,1,FT2,default,0.25
+IMG_2752.JPG,taxi-parking,0,0,1,0,0,1,FT2,default,0.25
+IMG_2753.JPG,taxi-parking,0,0,2,0,0,1,FT2,default,0.25
+IMG_2754.JPG,brick,1,1,0,0,1,0,FT2,default,0.25
+IMG_2755.JPG,brick,3,0,1,3,0,0,FT2,default,0.25
+IMG_2756.JPG,brick,3,1,0,2,1,0,FT2,default,0.25
+IMG_2757.JPG,brick,3,1,0,2,1,0,FT2,default,0.25
+IMG_2758.JPG,brick,2,0,0,2,0,0,FT2,default,0.25
+IMG_2759.JPG,brick,0,0,0,0,0,0,FT2,default,0.25
+IMG_2760.JPG,brick,0,0,0,0,0,0,FT2,default,0.25
+IMG_2761.JPG,brick,0,0,1,0,0,1,FT2,default,0.25
+IMG_2762.JPG,apartments,0,0,0,0,0,0,FT2,default,0.25
+IMG_2763.JPG,apartments,0,0,0,0,0,0,FT2,default,0.25
+IMG_2764.JPG,apartments,0,0,1,0,0,1,FT2,default,0.25
+IMG_2765.JPG,apartments,1,1,1,0,1,0,FT2,default,0.25
+IMG_2766.JPG,apartments,1,0,0,1,0,0,FT2,default,0.25
+IMG_2767.JPG,apartments,2,1,0,1,1,0,FT2,default,0.25
+IMG_2768.JPG,apartments,2,1,0,1,1,0,FT2,default,0.25
+IMG_2769.JPG,apartments,1,1,0,0,1,0,FT2,default,0.25
+IMG_2770.JPG,apartments,1,0,1,1,0,0,FT2,default,0.25
+IMG_2771.JPG,apartments,2,1,0,1,1,0,FT2,default,0.25
+IMG_2772.JPG,apartments,2,2,0,0,1,0,FT2,default,0.25
+IMG_2773.JPG,apartments,1,1,1,0,1,0,FT2,default,0.25
+IMG_2774.JPG,apartments,1,1,0,0,1,0,FT2,default,0.25
+IMG_2775.JPG,apartments,2,1,0,1,1,0,FT2,default,0.25
+IMG_2776.JPG,apartments,0,0,0,0,0,0,FT2,default,0.25
+IMG_2777.JPG,apartments,0,0,2,0,0,1,FT2,default,0.25
+IMG_2778.JPG,apartments,2,1,0,1,1,0,FT2,default,0.25
+IMG_2779.JPG,apartments,2,0,0,2,0,0,FT2,default,0.25
+IMG_2780.JPG,apartments,0,0,1,0,0,1,FT2,default,0.25
+IMG_2781.JPG,apartments,0,0,2,0,0,1,FT2,default,0.25
+IMG_2782.JPG,apartments,2,1,1,1,1,0,FT2,default,0.25
+IMG_2783.JPG,apartments,2,1,1,1,1,0,FT2,default,0.25
+IMG_2784.JPG,apartments,0,0,1,0,0,1,FT2,default,0.25
+IMG_2785.JPG,apartments,1,0,0,1,0,0,FT2,default,0.25
+IMG_2786.JPG,apartments,0,0,1,0,0,1,FT2,default,0.25
+IMG_2787.JPG,apartments,1,1,0,0,1,0,FT2,default,0.25
+IMG_2788.JPG,apartments,0,0,0,0,0,0,FT2,default,0.25
+IMG_2789.JPG,apartments,0,0,0,0,0,0,FT2,default,0.25
+IMG_2790.JPG,apartments,1,0,1,1,0,0,FT2,default,0.25
+IMG_2791.JPG,apartments,3,2,0,1,1,0,FT2,default,0.25
+IMG_2725.JPG,crossing,1,1,0,0,1,0,FT2,old F1,0.19
+IMG_2726.JPG,crossing,1,1,1,0,1,0,FT2,old F1,0.19
+IMG_2727.JPG,crossing,1,1,1,0,1,0,FT2,old F1,0.19
+IMG_2728.JPG,crossing,2,2,0,0,1,0,FT2,old F1,0.19
+IMG_2729.JPG,parking,2,2,1,0,1,0,FT2,old F1,0.19
+IMG_2730.JPG,parking,0,0,0,0,0,0,FT2,old F1,0.19
+IMG_2731.JPG,parking,1,1,2,0,1,0,FT2,old F1,0.19
+IMG_2732.JPG,parking,0,0,0,0,0,0,FT2,old F1,0.19
+IMG_2733.JPG,taxi,2,2,0,0,1,0,FT2,old F1,0.19
+IMG_2734.JPG,taxi,2,2,0,0,1,0,FT2,old F1,0.19
+IMG_2735.JPG,taxi,2,2,0,0,1,0,FT2,old F1,0.19
+IMG_2736.JPG,taxi,0,0,0,0,0,0,FT2,old F1,0.19
+IMG_2737.JPG,taxi,0,0,2,0,0,1,FT2,old F1,0.19
+IMG_2738.JPG,taxi,0,0,0,0,0,0,FT2,old F1,0.19
+IMG_2739.JPG,taxi,0,0,2,0,0,1,FT2,old F1,0.19
+IMG_2740.JPG,mosque,1,1,1,0,1,0,FT2,old F1,0.19
+IMG_2741.JPG,mosque,1,1,0,0,1,0,FT2,old F1,0.19
+IMG_2742.JPG,mosque,0,0,1,0,0,1,FT2,old F1,0.19
+IMG_2743.JPG,mosque,0,0,2,0,0,1,FT2,old F1,0.19
+IMG_2744.JPG,mosque,0,0,1,0,0,1,FT2,old F1,0.19
+IMG_2745.JPG,mosque,0,0,1,0,0,1,FT2,old F1,0.19
+IMG_2746.JPG,mosque,0,0,0,0,0,0,FT2,old F1,0.19
+IMG_2747.JPG,mosque,0,0,0,0,0,0,FT2,old F1,0.19
+IMG_2748.JPG,mosque,1,0,0,1,0,0,FT2,old F1,0.19
+IMG_2749.JPG,taxi-parking,1,1,1,0,1,0,FT2,old F1,0.19
+IMG_2750.JPG,taxi-parking,0,0,0,0,0,0,FT2,old F1,0.19
+IMG_2751.JPG,taxi-parking,0,0,2,0,0,1,FT2,old F1,0.19
+IMG_2752.JPG,taxi-parking,0,0,3,0,0,1,FT2,old F1,0.19
+IMG_2753.JPG,taxi-parking,0,0,2,0,0,1,FT2,old F1,0.19
+IMG_2754.JPG,brick,1,1,0,0,1,0,FT2,old F1,0.19
+IMG_2755.JPG,brick,3,2,1,1,1,0,FT2,old F1,0.19
+IMG_2756.JPG,brick,3,1,1,2,1,0,FT2,old F1,0.19
+IMG_2757.JPG,brick,3,1,0,2,1,0,FT2,old F1,0.19
+IMG_2758.JPG,brick,2,0,0,2,0,0,FT2,old F1,0.19
+IMG_2759.JPG,brick,0,0,0,0,0,0,FT2,old F1,0.19
+IMG_2760.JPG,brick,0,0,0,0,0,0,FT2,old F1,0.19
+IMG_2761.JPG,brick,0,0,1,0,0,1,FT2,old F1,0.19
+IMG_2762.JPG,apartments,0,0,0,0,0,0,FT2,old F1,0.19
+IMG_2763.JPG,apartments,0,0,2,0,0,1,FT2,old F1,0.19
+IMG_2764.JPG,apartments,0,0,1,0,0,1,FT2,old F1,0.19
+IMG_2765.JPG,apartments,1,1,2,0,1,0,FT2,old F1,0.19
+IMG_2766.JPG,apartments,1,0,0,1,0,0,FT2,old F1,0.19
+IMG_2767.JPG,apartments,2,1,0,1,1,0,FT2,old F1,0.19
+IMG_2768.JPG,apartments,2,2,0,0,1,0,FT2,old F1,0.19
+IMG_2769.JPG,apartments,1,1,1,0,1,0,FT2,old F1,0.19
+IMG_2770.JPG,apartments,1,0,1,1,0,0,FT2,old F1,0.19
+IMG_2771.JPG,apartments,2,1,1,1,1,0,FT2,old F1,0.19
+IMG_2772.JPG,apartments,2,2,0,0,1,0,FT2,old F1,0.19
+IMG_2773.JPG,apartments,1,1,1,0,1,0,FT2,old F1,0.19
+IMG_2774.JPG,apartments,1,1,1,0,1,0,FT2,old F1,0.19
+IMG_2775.JPG,apartments,2,1,1,1,1,0,FT2,old F1,0.19
+IMG_2776.JPG,apartments,0,0,0,0,0,0,FT2,old F1,0.19
+IMG_2777.JPG,apartments,0,0,2,0,0,1,FT2,old F1,0.19
+IMG_2778.JPG,apartments,2,1,0,1,1,0,FT2,old F1,0.19
+IMG_2779.JPG,apartments,2,0,0,2,0,0,FT2,old F1,0.19
+IMG_2780.JPG,apartments,0,0,1,0,0,1,FT2,old F1,0.19
+IMG_2781.JPG,apartments,0,0,2,0,0,1,FT2,old F1,0.19
+IMG_2782.JPG,apartments,2,2,2,0,1,0,FT2,old F1,0.19
+IMG_2783.JPG,apartments,2,1,1,1,1,0,FT2,old F1,0.19
+IMG_2784.JPG,apartments,0,0,1,0,0,1,FT2,old F1,0.19
+IMG_2785.JPG,apartments,1,0,0,1,0,0,FT2,old F1,0.19
+IMG_2786.JPG,apartments,0,0,1,0,0,1,FT2,old F1,0.19
+IMG_2787.JPG,apartments,1,1,0,0,1,0,FT2,old F1,0.19
+IMG_2788.JPG,apartments,0,0,0,0,0,0,FT2,old F1,0.19
+IMG_2789.JPG,apartments,0,0,0,0,0,0,FT2,old F1,0.19
+IMG_2790.JPG,apartments,1,1,1,0,1,0,FT2,old F1,0.19
+IMG_2791.JPG,apartments,3,2,0,1,1,0,FT2,old F1,0.19
+IMG_2725.JPG,crossing,1,1,0,0,1,0,FT2,old F2,0.13
+IMG_2726.JPG,crossing,1,1,1,0,1,0,FT2,old F2,0.13
+IMG_2727.JPG,crossing,1,1,1,0,1,0,FT2,old F2,0.13
+IMG_2728.JPG,crossing,2,2,0,0,1,0,FT2,old F2,0.13
+IMG_2729.JPG,parking,2,2,1,0,1,0,FT2,old F2,0.13
+IMG_2730.JPG,parking,0,0,0,0,0,0,FT2,old F2,0.13
+IMG_2731.JPG,parking,1,1,2,0,1,0,FT2,old F2,0.13
+IMG_2732.JPG,parking,0,0,0,0,0,0,FT2,old F2,0.13
+IMG_2733.JPG,taxi,2,2,1,0,1,0,FT2,old F2,0.13
+IMG_2734.JPG,taxi,2,2,0,0,1,0,FT2,old F2,0.13
+IMG_2735.JPG,taxi,2,2,0,0,1,0,FT2,old F2,0.13
+IMG_2736.JPG,taxi,0,0,0,0,0,0,FT2,old F2,0.13
+IMG_2737.JPG,taxi,0,0,2,0,0,1,FT2,old F2,0.13
+IMG_2738.JPG,taxi,0,0,1,0,0,1,FT2,old F2,0.13
+IMG_2739.JPG,taxi,0,0,2,0,0,1,FT2,old F2,0.13
+IMG_2740.JPG,mosque,1,1,1,0,1,0,FT2,old F2,0.13
+IMG_2741.JPG,mosque,1,1,2,0,1,0,FT2,old F2,0.13
+IMG_2742.JPG,mosque,0,0,2,0,0,1,FT2,old F2,0.13
+IMG_2743.JPG,mosque,0,0,3,0,0,1,FT2,old F2,0.13
+IMG_2744.JPG,mosque,0,0,1,0,0,1,FT2,old F2,0.13
+IMG_2745.JPG,mosque,0,0,1,0,0,1,FT2,old F2,0.13
+IMG_2746.JPG,mosque,0,0,1,0,0,1,FT2,old F2,0.13
+IMG_2747.JPG,mosque,0,0,0,0,0,0,FT2,old F2,0.13
+IMG_2748.JPG,mosque,1,0,0,1,0,0,FT2,old F2,0.13
+IMG_2749.JPG,taxi-parking,1,1,3,0,1,0,FT2,old F2,0.13
+IMG_2750.JPG,taxi-parking,0,0,0,0,0,0,FT2,old F2,0.13
+IMG_2751.JPG,taxi-parking,0,0,2,0,0,1,FT2,old F2,0.13
+IMG_2752.JPG,taxi-parking,0,0,3,0,0,1,FT2,old F2,0.13
+IMG_2753.JPG,taxi-parking,0,0,2,0,0,1,FT2,old F2,0.13
+IMG_2754.JPG,brick,1,1,1,0,1,0,FT2,old F2,0.13
+IMG_2755.JPG,brick,3,2,1,1,1,0,FT2,old F2,0.13
+IMG_2756.JPG,brick,3,2,2,1,1,0,FT2,old F2,0.13
+IMG_2757.JPG,brick,3,2,0,1,1,0,FT2,old F2,0.13
+IMG_2758.JPG,brick,2,1,1,1,1,0,FT2,old F2,0.13
+IMG_2759.JPG,brick,0,0,0,0,0,0,FT2,old F2,0.13
+IMG_2760.JPG,brick,0,0,1,0,0,1,FT2,old F2,0.13
+IMG_2761.JPG,brick,0,0,1,0,0,1,FT2,old F2,0.13
+IMG_2762.JPG,apartments,0,0,1,0,0,1,FT2,old F2,0.13
+IMG_2763.JPG,apartments,0,0,2,0,0,1,FT2,old F2,0.13
+IMG_2764.JPG,apartments,0,0,1,0,0,1,FT2,old F2,0.13
+IMG_2765.JPG,apartments,1,1,4,0,1,0,FT2,old F2,0.13
+IMG_2766.JPG,apartments,1,0,1,1,0,0,FT2,old F2,0.13
+IMG_2767.JPG,apartments,2,1,0,1,1,0,FT2,old F2,0.13
+IMG_2768.JPG,apartments,2,2,1,0,1,0,FT2,old F2,0.13
+IMG_2769.JPG,apartments,1,1,1,0,1,0,FT2,old F2,0.13
+IMG_2770.JPG,apartments,1,0,4,1,0,0,FT2,old F2,0.13
+IMG_2771.JPG,apartments,2,2,2,0,1,0,FT2,old F2,0.13
+IMG_2772.JPG,apartments,2,2,2,0,1,0,FT2,old F2,0.13
+IMG_2773.JPG,apartments,1,1,2,0,1,0,FT2,old F2,0.13
+IMG_2774.JPG,apartments,1,1,1,0,1,0,FT2,old F2,0.13
+IMG_2775.JPG,apartments,2,2,2,0,1,0,FT2,old F2,0.13
+IMG_2776.JPG,apartments,0,0,0,0,0,0,FT2,old F2,0.13
+IMG_2777.JPG,apartments,0,0,2,0,0,1,FT2,old F2,0.13
+IMG_2778.JPG,apartments,2,1,1,1,1,0,FT2,old F2,0.13
+IMG_2779.JPG,apartments,2,1,0,1,1,0,FT2,old F2,0.13
+IMG_2780.JPG,apartments,0,0,2,0,0,1,FT2,old F2,0.13
+IMG_2781.JPG,apartments,0,0,4,0,0,1,FT2,old F2,0.13
+IMG_2782.JPG,apartments,2,2,3,0,1,0,FT2,old F2,0.13
+IMG_2783.JPG,apartments,2,1,2,1,1,0,FT2,old F2,0.13
+IMG_2784.JPG,apartments,0,0,1,0,0,1,FT2,old F2,0.13
+IMG_2785.JPG,apartments,1,0,0,1,0,0,FT2,old F2,0.13
+IMG_2786.JPG,apartments,0,0,2,0,0,1,FT2,old F2,0.13
+IMG_2787.JPG,apartments,1,1,1,0,1,0,FT2,old F2,0.13
+IMG_2788.JPG,apartments,0,0,0,0,0,0,FT2,old F2,0.13
+IMG_2789.JPG,apartments,0,0,0,0,0,0,FT2,old F2,0.13
+IMG_2790.JPG,apartments,1,1,1,0,1,0,FT2,old F2,0.13
+IMG_2791.JPG,apartments,3,2,0,1,1,0,FT2,old F2,0.13
+IMG_2725.JPG,crossing,1,1,0,0,1,0,FT2,F1,0.171
+IMG_2726.JPG,crossing,1,1,1,0,1,0,FT2,F1,0.171
+IMG_2727.JPG,crossing,1,1,1,0,1,0,FT2,F1,0.171
+IMG_2728.JPG,crossing,2,2,0,0,1,0,FT2,F1,0.171
+IMG_2729.JPG,parking,2,2,1,0,1,0,FT2,F1,0.171
+IMG_2730.JPG,parking,0,0,0,0,0,0,FT2,F1,0.171
+IMG_2731.JPG,parking,1,1,2,0,1,0,FT2,F1,0.171
+IMG_2732.JPG,parking,0,0,0,0,0,0,FT2,F1,0.171
+IMG_2733.JPG,taxi,2,2,0,0,1,0,FT2,F1,0.171
+IMG_2734.JPG,taxi,2,2,0,0,1,0,FT2,F1,0.171
+IMG_2735.JPG,taxi,2,2,0,0,1,0,FT2,F1,0.171
+IMG_2736.JPG,taxi,0,0,0,0,0,0,FT2,F1,0.171
+IMG_2737.JPG,taxi,0,0,2,0,0,1,FT2,F1,0.171
+IMG_2738.JPG,taxi,0,0,0,0,0,0,FT2,F1,0.171
+IMG_2739.JPG,taxi,0,0,2,0,0,1,FT2,F1,0.171
+IMG_2740.JPG,mosque,1,1,1,0,1,0,FT2,F1,0.171
+IMG_2741.JPG,mosque,1,1,0,0,1,0,FT2,F1,0.171
+IMG_2742.JPG,mosque,0,0,1,0,0,1,FT2,F1,0.171
+IMG_2743.JPG,mosque,0,0,2,0,0,1,FT2,F1,0.171
+IMG_2744.JPG,mosque,0,0,1,0,0,1,FT2,F1,0.171
+IMG_2745.JPG,mosque,0,0,1,0,0,1,FT2,F1,0.171
+IMG_2746.JPG,mosque,0,0,0,0,0,0,FT2,F1,0.171
+IMG_2747.JPG,mosque,0,0,0,0,0,0,FT2,F1,0.171
+IMG_2748.JPG,mosque,1,0,0,1,0,0,FT2,F1,0.171
+IMG_2749.JPG,taxi-parking,1,1,1,0,1,0,FT2,F1,0.171
+IMG_2750.JPG,taxi-parking,0,0,0,0,0,0,FT2,F1,0.171
+IMG_2751.JPG,taxi-parking,0,0,2,0,0,1,FT2,F1,0.171
+IMG_2752.JPG,taxi-parking,0,0,3,0,0,1,FT2,F1,0.171
+IMG_2753.JPG,taxi-parking,0,0,2,0,0,1,FT2,F1,0.171
+IMG_2754.JPG,brick,1,1,0,0,1,0,FT2,F1,0.171
+IMG_2755.JPG,brick,3,2,1,1,1,0,FT2,F1,0.171
+IMG_2756.JPG,brick,3,1,1,2,1,0,FT2,F1,0.171
+IMG_2757.JPG,brick,3,1,0,2,1,0,FT2,F1,0.171
+IMG_2758.JPG,brick,2,1,0,1,1,0,FT2,F1,0.171
+IMG_2759.JPG,brick,0,0,0,0,0,0,FT2,F1,0.171
+IMG_2760.JPG,brick,0,0,0,0,0,0,FT2,F1,0.171
+IMG_2761.JPG,brick,0,0,1,0,0,1,FT2,F1,0.171
+IMG_2762.JPG,apartments,0,0,0,0,0,0,FT2,F1,0.171
+IMG_2763.JPG,apartments,0,0,2,0,0,1,FT2,F1,0.171
+IMG_2764.JPG,apartments,0,0,1,0,0,1,FT2,F1,0.171
+IMG_2765.JPG,apartments,1,1,2,0,1,0,FT2,F1,0.171
+IMG_2766.JPG,apartments,1,0,0,1,0,0,FT2,F1,0.171
+IMG_2767.JPG,apartments,2,1,0,1,1,0,FT2,F1,0.171
+IMG_2768.JPG,apartments,2,2,0,0,1,0,FT2,F1,0.171
+IMG_2769.JPG,apartments,1,1,1,0,1,0,FT2,F1,0.171
+IMG_2770.JPG,apartments,1,0,2,1,0,0,FT2,F1,0.171
+IMG_2771.JPG,apartments,2,1,1,1,1,0,FT2,F1,0.171
+IMG_2772.JPG,apartments,2,2,0,0,1,0,FT2,F1,0.171
+IMG_2773.JPG,apartments,1,1,1,0,1,0,FT2,F1,0.171
+IMG_2774.JPG,apartments,1,1,1,0,1,0,FT2,F1,0.171
+IMG_2775.JPG,apartments,2,1,1,1,1,0,FT2,F1,0.171
+IMG_2776.JPG,apartments,0,0,0,0,0,0,FT2,F1,0.171
+IMG_2777.JPG,apartments,0,0,2,0,0,1,FT2,F1,0.171
+IMG_2778.JPG,apartments,2,1,0,1,1,0,FT2,F1,0.171
+IMG_2779.JPG,apartments,2,0,0,2,0,0,FT2,F1,0.171
+IMG_2780.JPG,apartments,0,0,1,0,0,1,FT2,F1,0.171
+IMG_2781.JPG,apartments,0,0,2,0,0,1,FT2,F1,0.171
+IMG_2782.JPG,apartments,2,2,3,0,1,0,FT2,F1,0.171
+IMG_2783.JPG,apartments,2,1,1,1,1,0,FT2,F1,0.171
+IMG_2784.JPG,apartments,0,0,1,0,0,1,FT2,F1,0.171
+IMG_2785.JPG,apartments,1,0,0,1,0,0,FT2,F1,0.171
+IMG_2786.JPG,apartments,0,0,2,0,0,1,FT2,F1,0.171
+IMG_2787.JPG,apartments,1,1,1,0,1,0,FT2,F1,0.171
+IMG_2788.JPG,apartments,0,0,0,0,0,0,FT2,F1,0.171
+IMG_2789.JPG,apartments,0,0,0,0,0,0,FT2,F1,0.171
+IMG_2790.JPG,apartments,1,1,1,0,1,0,FT2,F1,0.171
+IMG_2791.JPG,apartments,3,2,0,1,1,0,FT2,F1,0.171
+IMG_2725.JPG,crossing,1,1,0,0,1,0,FT2,F2,0.16
+IMG_2726.JPG,crossing,1,1,1,0,1,0,FT2,F2,0.16
+IMG_2727.JPG,crossing,1,1,1,0,1,0,FT2,F2,0.16
+IMG_2728.JPG,crossing,2,2,0,0,1,0,FT2,F2,0.16
+IMG_2729.JPG,parking,2,2,1,0,1,0,FT2,F2,0.16
+IMG_2730.JPG,parking,0,0,0,0,0,0,FT2,F2,0.16
+IMG_2731.JPG,parking,1,1,2,0,1,0,FT2,F2,0.16
+IMG_2732.JPG,parking,0,0,0,0,0,0,FT2,F2,0.16
+IMG_2733.JPG,taxi,2,2,1,0,1,0,FT2,F2,0.16
+IMG_2734.JPG,taxi,2,2,0,0,1,0,FT2,F2,0.16
+IMG_2735.JPG,taxi,2,2,0,0,1,0,FT2,F2,0.16
+IMG_2736.JPG,taxi,0,0,0,0,0,0,FT2,F2,0.16
+IMG_2737.JPG,taxi,0,0,2,0,0,1,FT2,F2,0.16
+IMG_2738.JPG,taxi,0,0,0,0,0,0,FT2,F2,0.16
+IMG_2739.JPG,taxi,0,0,2,0,0,1,FT2,F2,0.16
+IMG_2740.JPG,mosque,1,1,1,0,1,0,FT2,F2,0.16
+IMG_2741.JPG,mosque,1,1,0,0,1,0,FT2,F2,0.16
+IMG_2742.JPG,mosque,0,0,1,0,0,1,FT2,F2,0.16
+IMG_2743.JPG,mosque,0,0,3,0,0,1,FT2,F2,0.16
+IMG_2744.JPG,mosque,0,0,1,0,0,1,FT2,F2,0.16
+IMG_2745.JPG,mosque,0,0,1,0,0,1,FT2,F2,0.16
+IMG_2746.JPG,mosque,0,0,0,0,0,0,FT2,F2,0.16
+IMG_2747.JPG,mosque,0,0,0,0,0,0,FT2,F2,0.16
+IMG_2748.JPG,mosque,1,0,0,1,0,0,FT2,F2,0.16
+IMG_2749.JPG,taxi-parking,1,1,2,0,1,0,FT2,F2,0.16
+IMG_2750.JPG,taxi-parking,0,0,0,0,0,0,FT2,F2,0.16
+IMG_2751.JPG,taxi-parking,0,0,2,0,0,1,FT2,F2,0.16
+IMG_2752.JPG,taxi-parking,0,0,3,0,0,1,FT2,F2,0.16
+IMG_2753.JPG,taxi-parking,0,0,2,0,0,1,FT2,F2,0.16
+IMG_2754.JPG,brick,1,1,0,0,1,0,FT2,F2,0.16
+IMG_2755.JPG,brick,3,2,1,1,1,0,FT2,F2,0.16
+IMG_2756.JPG,brick,3,1,1,2,1,0,FT2,F2,0.16
+IMG_2757.JPG,brick,3,1,0,2,1,0,FT2,F2,0.16
+IMG_2758.JPG,brick,2,1,0,1,1,0,FT2,F2,0.16
+IMG_2759.JPG,brick,0,0,0,0,0,0,FT2,F2,0.16
+IMG_2760.JPG,brick,0,0,0,0,0,0,FT2,F2,0.16
+IMG_2761.JPG,brick,0,0,1,0,0,1,FT2,F2,0.16
+IMG_2762.JPG,apartments,0,0,0,0,0,0,FT2,F2,0.16
+IMG_2763.JPG,apartments,0,0,2,0,0,1,FT2,F2,0.16
+IMG_2764.JPG,apartments,0,0,1,0,0,1,FT2,F2,0.16
+IMG_2765.JPG,apartments,1,1,3,0,1,0,FT2,F2,0.16
+IMG_2766.JPG,apartments,1,0,0,1,0,0,FT2,F2,0.16
+IMG_2767.JPG,apartments,2,1,0,1,1,0,FT2,F2,0.16
+IMG_2768.JPG,apartments,2,2,0,0,1,0,FT2,F2,0.16
+IMG_2769.JPG,apartments,1,1,1,0,1,0,FT2,F2,0.16
+IMG_2770.JPG,apartments,1,0,3,1,0,0,FT2,F2,0.16
+IMG_2771.JPG,apartments,2,1,2,1,1,0,FT2,F2,0.16
+IMG_2772.JPG,apartments,2,2,1,0,1,0,FT2,F2,0.16
+IMG_2773.JPG,apartments,1,1,1,0,1,0,FT2,F2,0.16
+IMG_2774.JPG,apartments,1,1,1,0,1,0,FT2,F2,0.16
+IMG_2775.JPG,apartments,2,1,1,1,1,0,FT2,F2,0.16
+IMG_2776.JPG,apartments,0,0,0,0,0,0,FT2,F2,0.16
+IMG_2777.JPG,apartments,0,0,2,0,0,1,FT2,F2,0.16
+IMG_2778.JPG,apartments,2,1,0,1,1,0,FT2,F2,0.16
+IMG_2779.JPG,apartments,2,0,0,2,0,0,FT2,F2,0.16
+IMG_2780.JPG,apartments,0,0,1,0,0,1,FT2,F2,0.16
+IMG_2781.JPG,apartments,0,0,3,0,0,1,FT2,F2,0.16
+IMG_2782.JPG,apartments,2,2,3,0,1,0,FT2,F2,0.16
+IMG_2783.JPG,apartments,2,1,2,1,1,0,FT2,F2,0.16
+IMG_2784.JPG,apartments,0,0,1,0,0,1,FT2,F2,0.16
+IMG_2785.JPG,apartments,1,0,0,1,0,0,FT2,F2,0.16
+IMG_2786.JPG,apartments,0,0,2,0,0,1,FT2,F2,0.16
+IMG_2787.JPG,apartments,1,1,1,0,1,0,FT2,F2,0.16
+IMG_2788.JPG,apartments,0,0,0,0,0,0,FT2,F2,0.16
+IMG_2789.JPG,apartments,0,0,0,0,0,0,FT2,F2,0.16
+IMG_2790.JPG,apartments,1,1,1,0,1,0,FT2,F2,0.16
+IMG_2791.JPG,apartments,3,2,0,1,1,0,FT2,F2,0.16
+IMG_2725.JPG,crossing,1,1,0,0,1,0,FT2,P>=0.3,0.128
+IMG_2726.JPG,crossing,1,1,1,0,1,0,FT2,P>=0.3,0.128
+IMG_2727.JPG,crossing,1,1,1,0,1,0,FT2,P>=0.3,0.128
+IMG_2728.JPG,crossing,2,2,0,0,1,0,FT2,P>=0.3,0.128
+IMG_2729.JPG,parking,2,2,1,0,1,0,FT2,P>=0.3,0.128
+IMG_2730.JPG,parking,0,0,0,0,0,0,FT2,P>=0.3,0.128
+IMG_2731.JPG,parking,1,1,2,0,1,0,FT2,P>=0.3,0.128
+IMG_2732.JPG,parking,0,0,0,0,0,0,FT2,P>=0.3,0.128
+IMG_2733.JPG,taxi,2,2,1,0,1,0,FT2,P>=0.3,0.128
+IMG_2734.JPG,taxi,2,2,0,0,1,0,FT2,P>=0.3,0.128
+IMG_2735.JPG,taxi,2,2,0,0,1,0,FT2,P>=0.3,0.128
+IMG_2736.JPG,taxi,0,0,0,0,0,0,FT2,P>=0.3,0.128
+IMG_2737.JPG,taxi,0,0,2,0,0,1,FT2,P>=0.3,0.128
+IMG_2738.JPG,taxi,0,0,1,0,0,1,FT2,P>=0.3,0.128
+IMG_2739.JPG,taxi,0,0,2,0,0,1,FT2,P>=0.3,0.128
+IMG_2740.JPG,mosque,1,1,1,0,1,0,FT2,P>=0.3,0.128
+IMG_2741.JPG,mosque,1,1,2,0,1,0,FT2,P>=0.3,0.128
+IMG_2742.JPG,mosque,0,0,2,0,0,1,FT2,P>=0.3,0.128
+IMG_2743.JPG,mosque,0,0,3,0,0,1,FT2,P>=0.3,0.128
+IMG_2744.JPG,mosque,0,0,1,0,0,1,FT2,P>=0.3,0.128
+IMG_2745.JPG,mosque,0,0,1,0,0,1,FT2,P>=0.3,0.128
+IMG_2746.JPG,mosque,0,0,1,0,0,1,FT2,P>=0.3,0.128
+IMG_2747.JPG,mosque,0,0,0,0,0,0,FT2,P>=0.3,0.128
+IMG_2748.JPG,mosque,1,0,0,1,0,0,FT2,P>=0.3,0.128
+IMG_2749.JPG,taxi-parking,1,1,3,0,1,0,FT2,P>=0.3,0.128
+IMG_2750.JPG,taxi-parking,0,0,0,0,0,0,FT2,P>=0.3,0.128
+IMG_2751.JPG,taxi-parking,0,0,2,0,0,1,FT2,P>=0.3,0.128
+IMG_2752.JPG,taxi-parking,0,0,3,0,0,1,FT2,P>=0.3,0.128
+IMG_2753.JPG,taxi-parking,0,0,2,0,0,1,FT2,P>=0.3,0.128
+IMG_2754.JPG,brick,1,1,1,0,1,0,FT2,P>=0.3,0.128
+IMG_2755.JPG,brick,3,2,1,1,1,0,FT2,P>=0.3,0.128
+IMG_2756.JPG,brick,3,2,3,1,1,0,FT2,P>=0.3,0.128
+IMG_2757.JPG,brick,3,2,0,1,1,0,FT2,P>=0.3,0.128
+IMG_2758.JPG,brick,2,1,1,1,1,0,FT2,P>=0.3,0.128
+IMG_2759.JPG,brick,0,0,0,0,0,0,FT2,P>=0.3,0.128
+IMG_2760.JPG,brick,0,0,1,0,0,1,FT2,P>=0.3,0.128
+IMG_2761.JPG,brick,0,0,1,0,0,1,FT2,P>=0.3,0.128
+IMG_2762.JPG,apartments,0,0,1,0,0,1,FT2,P>=0.3,0.128
+IMG_2763.JPG,apartments,0,0,2,0,0,1,FT2,P>=0.3,0.128
+IMG_2764.JPG,apartments,0,0,1,0,0,1,FT2,P>=0.3,0.128
+IMG_2765.JPG,apartments,1,1,4,0,1,0,FT2,P>=0.3,0.128
+IMG_2766.JPG,apartments,1,0,1,1,0,0,FT2,P>=0.3,0.128
+IMG_2767.JPG,apartments,2,1,0,1,1,0,FT2,P>=0.3,0.128
+IMG_2768.JPG,apartments,2,2,1,0,1,0,FT2,P>=0.3,0.128
+IMG_2769.JPG,apartments,1,1,1,0,1,0,FT2,P>=0.3,0.128
+IMG_2770.JPG,apartments,1,0,4,1,0,0,FT2,P>=0.3,0.128
+IMG_2771.JPG,apartments,2,2,2,0,1,0,FT2,P>=0.3,0.128
+IMG_2772.JPG,apartments,2,2,2,0,1,0,FT2,P>=0.3,0.128
+IMG_2773.JPG,apartments,1,1,2,0,1,0,FT2,P>=0.3,0.128
+IMG_2774.JPG,apartments,1,1,1,0,1,0,FT2,P>=0.3,0.128
+IMG_2775.JPG,apartments,2,2,2,0,1,0,FT2,P>=0.3,0.128
+IMG_2776.JPG,apartments,0,0,0,0,0,0,FT2,P>=0.3,0.128
+IMG_2777.JPG,apartments,0,0,3,0,0,1,FT2,P>=0.3,0.128
+IMG_2778.JPG,apartments,2,1,1,1,1,0,FT2,P>=0.3,0.128
+IMG_2779.JPG,apartments,2,1,0,1,1,0,FT2,P>=0.3,0.128
+IMG_2780.JPG,apartments,0,0,2,0,0,1,FT2,P>=0.3,0.128
+IMG_2781.JPG,apartments,0,0,4,0,0,1,FT2,P>=0.3,0.128
+IMG_2782.JPG,apartments,2,2,3,0,1,0,FT2,P>=0.3,0.128
+IMG_2783.JPG,apartments,2,1,2,1,1,0,FT2,P>=0.3,0.128
+IMG_2784.JPG,apartments,0,0,1,0,0,1,FT2,P>=0.3,0.128
+IMG_2785.JPG,apartments,1,0,0,1,0,0,FT2,P>=0.3,0.128
+IMG_2786.JPG,apartments,0,0,2,0,0,1,FT2,P>=0.3,0.128
+IMG_2787.JPG,apartments,1,1,1,0,1,0,FT2,P>=0.3,0.128
+IMG_2788.JPG,apartments,0,0,0,0,0,0,FT2,P>=0.3,0.128
+IMG_2789.JPG,apartments,0,0,0,0,0,0,FT2,P>=0.3,0.128
+IMG_2790.JPG,apartments,1,1,1,0,1,0,FT2,P>=0.3,0.128
+IMG_2791.JPG,apartments,3,2,0,1,1,0,FT2,P>=0.3,0.128
+IMG_2725.JPG,crossing,1,1,0,0,1,0,FT2,P>=0.4,0.25
+IMG_2726.JPG,crossing,1,1,1,0,1,0,FT2,P>=0.4,0.25
+IMG_2727.JPG,crossing,1,1,1,0,1,0,FT2,P>=0.4,0.25
+IMG_2728.JPG,crossing,2,2,0,0,1,0,FT2,P>=0.4,0.25
+IMG_2729.JPG,parking,2,2,1,0,1,0,FT2,P>=0.4,0.25
+IMG_2730.JPG,parking,0,0,0,0,0,0,FT2,P>=0.4,0.25
+IMG_2731.JPG,parking,1,1,2,0,1,0,FT2,P>=0.4,0.25
+IMG_2732.JPG,parking,0,0,0,0,0,0,FT2,P>=0.4,0.25
+IMG_2733.JPG,taxi,2,2,0,0,1,0,FT2,P>=0.4,0.25
+IMG_2734.JPG,taxi,2,2,0,0,1,0,FT2,P>=0.4,0.25
+IMG_2735.JPG,taxi,2,2,0,0,1,0,FT2,P>=0.4,0.25
+IMG_2736.JPG,taxi,0,0,0,0,0,0,FT2,P>=0.4,0.25
+IMG_2737.JPG,taxi,0,0,2,0,0,1,FT2,P>=0.4,0.25
+IMG_2738.JPG,taxi,0,0,0,0,0,0,FT2,P>=0.4,0.25
+IMG_2739.JPG,taxi,0,0,2,0,0,1,FT2,P>=0.4,0.25
+IMG_2740.JPG,mosque,1,1,1,0,1,0,FT2,P>=0.4,0.25
+IMG_2741.JPG,mosque,1,0,0,1,0,0,FT2,P>=0.4,0.25
+IMG_2742.JPG,mosque,0,0,1,0,0,1,FT2,P>=0.4,0.25
+IMG_2743.JPG,mosque,0,0,2,0,0,1,FT2,P>=0.4,0.25
+IMG_2744.JPG,mosque,0,0,0,0,0,0,FT2,P>=0.4,0.25
+IMG_2745.JPG,mosque,0,0,1,0,0,1,FT2,P>=0.4,0.25
+IMG_2746.JPG,mosque,0,0,0,0,0,0,FT2,P>=0.4,0.25
+IMG_2747.JPG,mosque,0,0,0,0,0,0,FT2,P>=0.4,0.25
+IMG_2748.JPG,mosque,1,0,0,1,0,0,FT2,P>=0.4,0.25
+IMG_2749.JPG,taxi-parking,1,1,0,0,1,0,FT2,P>=0.4,0.25
+IMG_2750.JPG,taxi-parking,0,0,0,0,0,0,FT2,P>=0.4,0.25
+IMG_2751.JPG,taxi-parking,0,0,1,0,0,1,FT2,P>=0.4,0.25
+IMG_2752.JPG,taxi-parking,0,0,1,0,0,1,FT2,P>=0.4,0.25
+IMG_2753.JPG,taxi-parking,0,0,2,0,0,1,FT2,P>=0.4,0.25
+IMG_2754.JPG,brick,1,1,0,0,1,0,FT2,P>=0.4,0.25
+IMG_2755.JPG,brick,3,0,1,3,0,0,FT2,P>=0.4,0.25
+IMG_2756.JPG,brick,3,1,0,2,1,0,FT2,P>=0.4,0.25
+IMG_2757.JPG,brick,3,1,0,2,1,0,FT2,P>=0.4,0.25
+IMG_2758.JPG,brick,2,0,0,2,0,0,FT2,P>=0.4,0.25
+IMG_2759.JPG,brick,0,0,0,0,0,0,FT2,P>=0.4,0.25
+IMG_2760.JPG,brick,0,0,0,0,0,0,FT2,P>=0.4,0.25
+IMG_2761.JPG,brick,0,0,1,0,0,1,FT2,P>=0.4,0.25
+IMG_2762.JPG,apartments,0,0,0,0,0,0,FT2,P>=0.4,0.25
+IMG_2763.JPG,apartments,0,0,0,0,0,0,FT2,P>=0.4,0.25
+IMG_2764.JPG,apartments,0,0,1,0,0,1,FT2,P>=0.4,0.25
+IMG_2765.JPG,apartments,1,1,1,0,1,0,FT2,P>=0.4,0.25
+IMG_2766.JPG,apartments,1,0,0,1,0,0,FT2,P>=0.4,0.25
+IMG_2767.JPG,apartments,2,1,0,1,1,0,FT2,P>=0.4,0.25
+IMG_2768.JPG,apartments,2,1,0,1,1,0,FT2,P>=0.4,0.25
+IMG_2769.JPG,apartments,1,1,0,0,1,0,FT2,P>=0.4,0.25
+IMG_2770.JPG,apartments,1,0,1,1,0,0,FT2,P>=0.4,0.25
+IMG_2771.JPG,apartments,2,1,0,1,1,0,FT2,P>=0.4,0.25
+IMG_2772.JPG,apartments,2,2,0,0,1,0,FT2,P>=0.4,0.25
+IMG_2773.JPG,apartments,1,1,1,0,1,0,FT2,P>=0.4,0.25
+IMG_2774.JPG,apartments,1,1,0,0,1,0,FT2,P>=0.4,0.25
+IMG_2775.JPG,apartments,2,1,0,1,1,0,FT2,P>=0.4,0.25
+IMG_2776.JPG,apartments,0,0,0,0,0,0,FT2,P>=0.4,0.25
+IMG_2777.JPG,apartments,0,0,2,0,0,1,FT2,P>=0.4,0.25
+IMG_2778.JPG,apartments,2,1,0,1,1,0,FT2,P>=0.4,0.25
+IMG_2779.JPG,apartments,2,0,0,2,0,0,FT2,P>=0.4,0.25
+IMG_2780.JPG,apartments,0,0,1,0,0,1,FT2,P>=0.4,0.25
+IMG_2781.JPG,apartments,0,0,2,0,0,1,FT2,P>=0.4,0.25
+IMG_2782.JPG,apartments,2,1,1,1,1,0,FT2,P>=0.4,0.25
+IMG_2783.JPG,apartments,2,1,1,1,1,0,FT2,P>=0.4,0.25
+IMG_2784.JPG,apartments,0,0,1,0,0,1,FT2,P>=0.4,0.25
+IMG_2785.JPG,apartments,1,0,0,1,0,0,FT2,P>=0.4,0.25
+IMG_2786.JPG,apartments,0,0,1,0,0,1,FT2,P>=0.4,0.25
+IMG_2787.JPG,apartments,1,1,0,0,1,0,FT2,P>=0.4,0.25
+IMG_2788.JPG,apartments,0,0,0,0,0,0,FT2,P>=0.4,0.25
+IMG_2789.JPG,apartments,0,0,0,0,0,0,FT2,P>=0.4,0.25
+IMG_2790.JPG,apartments,1,0,1,1,0,0,FT2,P>=0.4,0.25
+IMG_2791.JPG,apartments,3,2,0,1,1,0,FT2,P>=0.4,0.25
+IMG_2725.JPG,crossing,1,1,0,0,1,0,FT2,P>=0.5,0.339
+IMG_2726.JPG,crossing,1,1,0,0,1,0,FT2,P>=0.5,0.339
+IMG_2727.JPG,crossing,1,1,1,0,1,0,FT2,P>=0.5,0.339
+IMG_2728.JPG,crossing,2,2,0,0,1,0,FT2,P>=0.5,0.339
+IMG_2729.JPG,parking,2,0,0,2,0,0,FT2,P>=0.5,0.339
+IMG_2730.JPG,parking,0,0,0,0,0,0,FT2,P>=0.5,0.339
+IMG_2731.JPG,parking,1,1,1,0,1,0,FT2,P>=0.5,0.339
+IMG_2732.JPG,parking,0,0,0,0,0,0,FT2,P>=0.5,0.339
+IMG_2733.JPG,taxi,2,1,0,1,1,0,FT2,P>=0.5,0.339
+IMG_2734.JPG,taxi,2,2,0,0,1,0,FT2,P>=0.5,0.339
+IMG_2735.JPG,taxi,2,2,0,0,1,0,FT2,P>=0.5,0.339
+IMG_2736.JPG,taxi,0,0,0,0,0,0,FT2,P>=0.5,0.339
+IMG_2737.JPG,taxi,0,0,2,0,0,1,FT2,P>=0.5,0.339
+IMG_2738.JPG,taxi,0,0,0,0,0,0,FT2,P>=0.5,0.339
+IMG_2739.JPG,taxi,0,0,2,0,0,1,FT2,P>=0.5,0.339
+IMG_2740.JPG,mosque,1,0,1,1,0,0,FT2,P>=0.5,0.339
+IMG_2741.JPG,mosque,1,0,0,1,0,0,FT2,P>=0.5,0.339
+IMG_2742.JPG,mosque,0,0,1,0,0,1,FT2,P>=0.5,0.339
+IMG_2743.JPG,mosque,0,0,1,0,0,1,FT2,P>=0.5,0.339
+IMG_2744.JPG,mosque,0,0,0,0,0,0,FT2,P>=0.5,0.339
+IMG_2745.JPG,mosque,0,0,1,0,0,1,FT2,P>=0.5,0.339
+IMG_2746.JPG,mosque,0,0,0,0,0,0,FT2,P>=0.5,0.339
+IMG_2747.JPG,mosque,0,0,0,0,0,0,FT2,P>=0.5,0.339
+IMG_2748.JPG,mosque,1,0,0,1,0,0,FT2,P>=0.5,0.339
+IMG_2749.JPG,taxi-parking,1,1,0,0,1,0,FT2,P>=0.5,0.339
+IMG_2750.JPG,taxi-parking,0,0,0,0,0,0,FT2,P>=0.5,0.339
+IMG_2751.JPG,taxi-parking,0,0,1,0,0,1,FT2,P>=0.5,0.339
+IMG_2752.JPG,taxi-parking,0,0,0,0,0,0,FT2,P>=0.5,0.339
+IMG_2753.JPG,taxi-parking,0,0,2,0,0,1,FT2,P>=0.5,0.339
+IMG_2754.JPG,brick,1,1,0,0,1,0,FT2,P>=0.5,0.339
+IMG_2755.JPG,brick,3,0,0,3,0,0,FT2,P>=0.5,0.339
+IMG_2756.JPG,brick,3,1,0,2,1,0,FT2,P>=0.5,0.339
+IMG_2757.JPG,brick,3,0,0,3,0,0,FT2,P>=0.5,0.339
+IMG_2758.JPG,brick,2,0,0,2,0,0,FT2,P>=0.5,0.339
+IMG_2759.JPG,brick,0,0,0,0,0,0,FT2,P>=0.5,0.339
+IMG_2760.JPG,brick,0,0,0,0,0,0,FT2,P>=0.5,0.339
+IMG_2761.JPG,brick,0,0,0,0,0,0,FT2,P>=0.5,0.339
+IMG_2762.JPG,apartments,0,0,0,0,0,0,FT2,P>=0.5,0.339
+IMG_2763.JPG,apartments,0,0,0,0,0,0,FT2,P>=0.5,0.339
+IMG_2764.JPG,apartments,0,0,1,0,0,1,FT2,P>=0.5,0.339
+IMG_2765.JPG,apartments,1,1,1,0,1,0,FT2,P>=0.5,0.339
+IMG_2766.JPG,apartments,1,0,0,1,0,0,FT2,P>=0.5,0.339
+IMG_2767.JPG,apartments,2,0,0,2,0,0,FT2,P>=0.5,0.339
+IMG_2768.JPG,apartments,2,0,0,2,0,0,FT2,P>=0.5,0.339
+IMG_2769.JPG,apartments,1,1,0,0,1,0,FT2,P>=0.5,0.339
+IMG_2770.JPG,apartments,1,0,0,1,0,0,FT2,P>=0.5,0.339
+IMG_2771.JPG,apartments,2,0,0,2,0,0,FT2,P>=0.5,0.339
+IMG_2772.JPG,apartments,2,1,0,1,1,0,FT2,P>=0.5,0.339
+IMG_2773.JPG,apartments,1,1,0,0,1,0,FT2,P>=0.5,0.339
+IMG_2774.JPG,apartments,1,1,0,0,1,0,FT2,P>=0.5,0.339
+IMG_2775.JPG,apartments,2,1,0,1,1,0,FT2,P>=0.5,0.339
+IMG_2776.JPG,apartments,0,0,0,0,0,0,FT2,P>=0.5,0.339
+IMG_2777.JPG,apartments,0,0,0,0,0,0,FT2,P>=0.5,0.339
+IMG_2778.JPG,apartments,2,0,0,2,0,0,FT2,P>=0.5,0.339
+IMG_2779.JPG,apartments,2,0,0,2,0,0,FT2,P>=0.5,0.339
+IMG_2780.JPG,apartments,0,0,0,0,0,0,FT2,P>=0.5,0.339
+IMG_2781.JPG,apartments,0,0,1,0,0,1,FT2,P>=0.5,0.339
+IMG_2782.JPG,apartments,2,1,0,1,1,0,FT2,P>=0.5,0.339
+IMG_2783.JPG,apartments,2,0,0,2,0,0,FT2,P>=0.5,0.339
+IMG_2784.JPG,apartments,0,0,0,0,0,0,FT2,P>=0.5,0.339
+IMG_2785.JPG,apartments,1,0,0,1,0,0,FT2,P>=0.5,0.339
+IMG_2786.JPG,apartments,0,0,1,0,0,1,FT2,P>=0.5,0.339
+IMG_2787.JPG,apartments,1,0,0,1,0,0,FT2,P>=0.5,0.339
+IMG_2788.JPG,apartments,0,0,0,0,0,0,FT2,P>=0.5,0.339
+IMG_2789.JPG,apartments,0,0,0,0,0,0,FT2,P>=0.5,0.339
+IMG_2790.JPG,apartments,1,0,0,1,0,0,FT2,P>=0.5,0.339
+IMG_2791.JPG,apartments,3,2,0,1,1,0,FT2,P>=0.5,0.339

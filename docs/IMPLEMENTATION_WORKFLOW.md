@@ -1,12 +1,12 @@
 # Implementation Workflow
 
-This document describes what the team did at each stage, why, and who did it. Charts and confusion matrices for the public-dataset runs are in [RESULTS.md](RESULTS.md). Details of individual stages are in [TRAINING_V2.md](TRAINING_V2.md), [TRAINING_V3.md](TRAINING_V3.md), [FINE_TUNING_V1.md](FINE_TUNING_V1.md), [FINE_TUNING_V2.md](FINE_TUNING_V2.md) and [TRAINING_V4.md](TRAINING_V4.md).
+This document describes what the team did at each stage, why, and who did it. Charts and confusion matrices for the public-dataset runs are in [RESULTS.md](RESULTS.md). Details of individual stages are in [TRAINING_V2.md](TRAINING_V2.md), [TRAINING_V3.md](TRAINING_V3.md), [FINE_TUNING_V1.md](FINE_TUNING_V1.md), [FINE_TUNING_V2.md](FINE_TUNING_V2.md), [TRAINING_V3_RECALL_OPTIMIZATION.md](TRAINING_V3_RECALL_OPTIMIZATION.md), [YOLOv8 Version 1](YOLOV8_V1.md) and [YOLOv8 Version 2](YOLOV8_V2.md).
 
 ## Team
 
 | Name | Main contributions |
 | --- | --- |
-| Amir Hastor | Problem definition, evaluation on deduplicated data, annotation editor, fine-tuning on Sarajevo photos (Fine-tuning V1), recall optimisation (V4) |
+| Amir Hastor | Problem definition, evaluation on deduplicated data, annotation editor, fine-tuning on Sarajevo photos (Fine-tuning V1), Training V3 Recall Optimization, YOLOv8 Versions 1 and 2 |
 | Emina Sirbubalo | First training, full pipeline with pothole size classification (V1), project documentation and results analysis |
 | Amer Mujalo | Training V2: data repair, test split, experiment A and its visual review |
 | Armin Begić | Training V3: larger model and first fine-tuning recipe; Fine-tuning V2 on Sarajevo photos (higher-resolution frozen-backbone tuning and validation threshold selection) |
@@ -25,7 +25,9 @@ This document describes what the team did at each stage, why, and who did it. Ch
 | 22–23 Dec 2026 | Documentation, results analysis and testing in the Rupolov app | Emina |
 | 23 Dec 2026 | Fine-tuning V1 on Sarajevo photos | Amir |
 | 23 Dec 2026 | Fine-tuning V2 on Sarajevo photos | Armin |
-| 23 Dec 2026 | Training V4: recall optimisation on Kaggle and evaluation in Sarajevo | Amir |
+| 23 Dec 2026 | Training V3 Recall Optimization | Amir |
+| 24 Dec 2026 | YOLOv8 Version 1, joint training | Amir |
+| 24 Dec 2026 | YOLOv8 Version 2, staged training and model comparison | Amir |
 
 ## 1. Problem definition
 
@@ -221,7 +223,7 @@ In Fine-tuning V1, local 4 GB GPU memory required `batch=2` and training all 9.5
 
 The full experiment record and Colab notebook link are in [FINE_TUNING_V2.md](FINE_TUNING_V2.md).
 
-## 11. Training V4: recall optimisation with Armin's V3 model
+## 11. Training V3 Recall Optimization
 
 **Who:** Amir
 
@@ -239,17 +241,49 @@ At 25% confidence the original model missed 162 of 593 labelled potholes on Kagg
 
 **Results**
 
-| Test set | Default recall | V4 recall | Extra potholes found | Extra incorrect boxes |
+| Test set | Default recall | Optimized recall | Extra potholes found | Extra incorrect boxes |
 | --- | ---: | ---: | ---: | ---: |
 | Kaggle | 72.68% | **75.89%** | 19 | 53 |
 | Sarajevo | 28.33% | **43.33%** | 9 | 52 |
 
 **Findings**
 
-- On Kaggle, V4 found four more potholes and produced 14 fewer incorrect boxes than lowering confidence alone.
-- In Sarajevo, all nine additional detections came from two road sections, `apartments` and `brick`. False alarms on the 30 negative photos rose from 15 to 22. This limits the usefulness of V4 for automatic reporting in Rupolov.
+- On Kaggle, Optimized inference found four more potholes and produced 14 fewer incorrect boxes than lowering confidence alone.
+- In Sarajevo, all nine additional detections came from two road sections, `apartments` and `brick`. False alarms on the 30 negative photos rose from 15 to 22. This limits the usefulness of V3 optimized for automatic reporting in Rupolov.
 
-The full experiment record and notebook link are in [TRAINING_V4.md](TRAINING_V4.md).
+The full experiment record and notebook link are in [TRAINING_V3_RECALL_OPTIMIZATION.md](TRAINING_V3_RECALL_OPTIMIZATION.md).
+
+## 12. Pothole Detection YOLOv8 Version 1
+
+**Who:** Amir
+
+**Why.** Test whether training YOLOv8s on public and local examples together could cover both datasets in one run.
+
+**Changes.** The COCO-pretrained detector trained for 100 epochs at 640 px on 1,423 Kaggle and 109 Sarajevo photos. The 67 Sarajevo test photos remained separate by road section.
+
+**Results.** At 25% confidence the model found 434 of 593 Kaggle boxes. On Sarajevo at 960 px it found 25 of 60 potholes. Armin's Fine-tuning V2 found 35 with the same 34 false detections. This motivated a second experiment with a dedicated local training stage.
+
+[Version 1 training history, confusion matrices and road sections](YOLOV8_V1.md)
+
+## 13. Pothole Detection YOLOv8 Version 2
+
+**Who:** Amir
+
+**Why.** Measure how well YOLOv8s adapts when local examples come after public training.
+
+**Changes.** Kaggle training preceded two Sarajevo stages at 960 px. The frozen-backbone checkpoint won the validation comparison. A follow-up sweep tested 500 confidence settings per model on 33 validation photos.
+
+**Results.** Version 2 achieved the highest Sarajevo mAP50 (48.32%) but found only nine potholes at 25% confidence. The validation F1 settings gave the following results on the same 67 compressed test photos.
+
+| Detector | Confidence | Found / 60 | False boxes | Recall | F1 |
+|---|---:|---:|---:|---:|---:|
+| YOLOv8 Version 1 | 0.154 | 38 | 56 | 63.33% | 49.35% |
+| YOLOv8 Version 2 | 0.063 | 46 | 64 | 76.67% | 54.12% |
+| Armin's Fine-tuning V2 | 0.171 | 42 | 52 | 70.00% | 54.55% |
+
+Version 2 found four more potholes than Fine-tuning V2 at the cost of 12 more incorrect boxes. The small test set leaves the F1 difference inconclusive.
+
+[Version 2 training and comparison plots](YOLOV8_V2.md)
 
 ## Results summary for the public dataset
 
@@ -260,11 +294,11 @@ The full experiment record and notebook link are in [TRAINING_V4.md](TRAINING_V4
 
 Both models were evaluated on the same 158 test images. The deduplicated evaluation (section 5) used a different, smaller test set, so its numbers are not directly comparable. Charts and confusion matrices for the public-dataset runs are in [RESULTS.md](RESULTS.md).
 
-The table uses the original Ultralytics scores. V4 measured the same V3 weights again at a fixed 25% confidence for its baseline. The recall comparison in section 11 uses that measurement. V4 did not measure mAP.
+The table uses the original Ultralytics scores. The recall experiment measured the same V3 weights again at a fixed 25% confidence for its baseline. The recall comparison in section 11 uses that measurement. The recall experiment did not measure mAP.
 
 ## Next steps
 
 1. **Balance false alarms with recall on local roads:** Fine-tuning V2 nearly doubled Sarajevo recall (30.0% → 56.7% at 25% confidence, 63.3% at `val` max-F1) but increased false alarms on negative photos (14/30 vs 5/30 in V1). Test a slightly higher operating threshold (`0.29–0.33`), optional Kaggle experience replay, and more negative/hard-section (`brick`, `apartments`, `mosque`) local photos.
 2. **Check the centimetre size estimates** against tape measurements of real potholes.
 3. **Evaluate on photos from a new Sarajevo drive** with independently prepared labels using the validation-selected confidence threshold.
-4. Test whether the V4 method can recover more of model D's 42 missed annotations while keeping false alarms low. Select settings on validation photos and measure the cost of processing three views per photo.
+4. Test whether the V3 recall optimization method can recover more of model D's 42 missed annotations while keeping false alarms low. Select settings on validation photos and measure the cost of processing three views per photo.

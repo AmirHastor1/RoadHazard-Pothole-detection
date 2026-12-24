@@ -16,3 +16,10 @@ runs/
 /Originalne_slike/**/*.[jJ][pP][gG]
 /Originalne_slike/**/*.[jJ][pP][eE][gG]
 /Originalne_slike/**/*.[pP][nN][gG]
+
+# Local experiment inputs and Drive export
+/drive_upload/
+/209_Pictures_from_Sarajevo_anotated_split/
+/209_Sarajevo_photos_with_annotations/
+/Armins_new_models_from_finetuning_v2_weights/
+/best_model_armin.pt
